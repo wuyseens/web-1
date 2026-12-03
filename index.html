@@ -1,1319 +1,2103 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn tập SQL Server — Lớp CNTT</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --primary: #1e3c72;
-    --accent: #667eea;
-    --accent2: #764ba2;
-    --success: #28a745;
-    --danger: #dc3545;
-    --warning: #ffc107;
-    --bg: #f5f7fb;
-  }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg);
-    color: #333;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Pháp Luật Đại Cương</title>
+  <style>
+    /* CSS độc lập không phụ thuộc thư viện ngoài, chạy tốt trên GitHub Pages */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #047857;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #be123c;
+    }
 
-  /* ============ HERO / CHÀO MỪNG ============ */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
-    background-size: 40px 40px;
-    animation: moveBg 30s linear infinite;
-  }
-  @keyframes moveBg {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(40px, 40px); }
-  }
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    text-align: center;
-    color: #fff;
-    animation: slideUp 0.9s ease-out;
-  }
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero-icon {
-    font-size: 90px;
-    display: inline-block;
-    animation: bounce 2.5s ease-in-out infinite;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-  .hero h1 {
-    font-size: 42px;
-    margin: 20px 0 12px;
-    line-height: 1.2;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  }
-  .hero .subtitle {
-    font-size: 18px;
-    opacity: 0.95;
-    margin-bottom: 25px;
-    font-weight: 400;
-  }
-  .hero-meta {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 25px 0;
-  }
-  .hero-meta span {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(10px);
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    max-width: 500px;
-    margin: 30px auto;
-  }
-  .hero-stat {
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(10px);
-    padding: 18px 10px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.15);
-    transition: all 0.3s;
-  }
-  .hero-stat:hover {
-    background: rgba(255,255,255,0.2);
-    transform: translateY(-4px);
-  }
-  .hero-stat .num {
-    font-size: 28px;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 4px;
-  }
-  .hero-stat .lbl {
-    font-size: 12px;
-    opacity: 0.9;
-  }
-  .scroll-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #fff;
-    color: var(--primary);
-    padding: 14px 32px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 16px;
-    margin-top: 15px;
-    transition: all 0.3s;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    border: none;
-    cursor: pointer;
-  }
-  .scroll-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
-  }
-  .scroll-arrow {
-    animation: arrowDown 1.5s ease-in-out infinite;
-  }
-  @keyframes arrowDown {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(4px); }
-  }
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: #10b981;
+      --success-text: #34d399;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: #f43f5e;
+      --danger-text: #fb7185;
+    }
 
-  /* ============ SECTION BÀI TẬP ============ */
-  .lessons-section {
-    padding: 60px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .section-header {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .section-header h2 {
-    font-size: 32px;
-    color: var(--primary);
-    margin-bottom: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-header p {
-    color: #666;
-    font-size: 16px;
-  }
-  .toolbar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-  }
-  .tool-btn {
-    padding: 10px 20px;
-    border: 2px solid var(--primary);
-    background: #fff;
-    color: var(--primary);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tool-btn:hover {
-    background: var(--primary);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-  .tool-btn.primary {
-    background: var(--primary);
-    color: #fff;
-  }
-  .tool-btn.primary:hover {
-    background: #152a52;
-  }
-  .tool-btn.danger {
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-  .tool-btn.danger:hover {
-    background: var(--danger);
-    color: #fff;
-  }
+    * { box-sizing: border-box; }
 
-  /* ============ CARDS GRID ============ */
-  .lessons-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  .lesson-card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    transition: all 0.3s;
-    cursor: pointer;
-    border: 2px solid transparent;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 220px;
-    animation: cardIn 0.4s ease-out backwards;
-  }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .lesson-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
-    border-color: var(--accent);
-  }
-  .lesson-card .icon {
-    font-size: 48px;
-    margin-bottom: 15px;
-    display: block;
-  }
-  .lesson-card .title {
-    font-size: 19px;
-    color: var(--primary);
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .lesson-card .desc {
-    color: #666;
-    font-size: 14px;
-    flex-grow: 1;
-    margin-bottom: 15px;
-  }
-  .lesson-card .meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: 12px;
-  }
-  .lesson-card .meta span {
-    background: #f0f4ff;
-    color: var(--accent);
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-weight: 600;
-  }
-  .lesson-card .actions {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
-    gap: 6px;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .lesson-card:hover .actions { opacity: 1; }
-  .action-btn {
-    background: rgba(255,255,255,0.95);
-    border: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    transition: all 0.2s;
-  }
-  .action-btn:hover {
-    transform: scale(1.15);
-  }
-  .action-btn.delete:hover { background: var(--danger); color: #fff; }
-  .action-btn.toggle:hover { background: var(--warning); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-  .lesson-card.hidden {
-    opacity: 0.4;
-    background: #f0f0f0;
-  }
-  .lesson-card.hidden::after {
-    content: '🙈 ĐÃ ẨN';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%) rotate(-8deg);
-    font-size: 20px;
-    font-weight: 700;
-    color: #999;
-    letter-spacing: 2px;
-    pointer-events: none;
-  }
+    .hidden { display: none !important; }
 
-  .empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: #999;
-    grid-column: 1 / -1;
-  }
-  .empty-state .icon { font-size: 80px; margin-bottom: 15px; display: block; opacity: 0.5; }
-  .empty-state p { font-size: 16px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
 
-  /* ============ MODAL ============ */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: 1000;
-    padding: 20px;
-    overflow-y: auto;
-    animation: fadeIn 0.2s ease-out;
-  }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .modal-overlay.show { display: block; }
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
 
-  .modal {
-    background: #fff;
-    max-width: 900px;
-    margin: 30px auto;
-    border-radius: 16px;
-    overflow: hidden;
-    animation: modalIn 0.3s ease-out;
-  }
-  @keyframes modalIn {
-    from { opacity: 0; transform: translateY(30px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .modal-header {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #fff;
-    padding: 24px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .modal-header h3 {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .modal-close {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: #fff;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  .modal-close:hover {
-    background: rgba(255,255,255,0.35);
-    transform: rotate(90deg);
-  }
-  .modal-tabs {
-    display: flex;
-    background: #f0f2f5;
-    border-bottom: 2px solid #e0e0e0;
-    position: sticky;
-    top: 84px;
-    z-index: 9;
-  }
-  .modal-tab {
-    flex: 1;
-    padding: 14px 10px;
-    text-align: center;
-    cursor: pointer;
-    font-weight: 600;
-    color: #666;
-    font-size: 14px;
-    transition: all 0.2s;
-    border-bottom: 3px solid transparent;
-  }
-  .modal-tab:hover { background: #e8eaed; }
-  .modal-tab.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-    background: #fff;
-  }
-  .modal-body {
-    padding: 25px 30px;
-    max-height: calc(100vh - 250px);
-    overflow-y: auto;
-  }
-  .modal-panel { display: none; }
-  .modal-panel.active { display: block; }
+    .header-inner {
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-  /* Nội dung trong modal */
-  .modal-body h3 {
-    color: var(--primary);
-    margin: 20px 0 10px;
-    font-size: 17px;
-    border-left: 4px solid var(--accent);
-    padding-left: 12px;
-  }
-  .modal-body h3:first-child { margin-top: 0; }
-  .modal-body table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 14px;
-  }
-  .modal-body th {
-    background: var(--primary);
-    color: #fff;
-    padding: 10px;
-    text-align: left;
-    font-size: 13px;
-  }
-  .modal-body td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #e0e0e0;
-  }
-  .modal-body tr:nth-child(even) { background: #f8f9fa; }
-  .modal-body code {
-    background: #f4f4f4;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-family: 'Consolas', monospace;
-    color: #c7254e;
-    font-size: 13px;
-  }
-  .modal-body ol { padding-left: 25px; line-height: 2; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-  /* Tự luận */
-  .essay-item {
-    background: #f8f9fa;
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 14px;
-    border-left: 4px solid var(--success);
-  }
-  .essay-item .q-text {
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: var(--primary);
-  }
-  .toggle-answer {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 7px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.2s;
-  }
-  .toggle-answer:hover { background: #152a52; }
-  .answer {
-    display: none;
-    margin-top: 12px;
-    padding: 14px;
-    background: #d4edda;
-    border-radius: 8px;
-    border-left: 4px solid var(--success);
-    font-size: 14px;
-  }
-  .answer.show { display: block; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-  /* Trắc nghiệm */
-  .quiz-question {
-    background: #f8f9fa;
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    border-left: 4px solid var(--primary);
-  }
-  .quiz-question .q-text {
-    font-weight: 600;
-    margin-bottom: 12px;
-    color: var(--primary);
-  }
-  .option {
-    display: block;
-    padding: 10px 14px;
-    margin: 6px 0;
-    background: #fff;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 14px;
-  }
-  .option:hover { border-color: var(--accent); background: #f0f4ff; }
-  .option input { margin-right: 8px; }
-  .option.correct {
-    background: #d4edda;
-    border-color: var(--success);
-    color: #155724;
-    font-weight: 600;
-  }
-  .option.wrong {
-    background: #f8d7da;
-    border-color: var(--danger);
-    color: #721c24;
-  }
-  .option.disabled { pointer-events: none; opacity: 0.75; }
-  .explanation {
-    display: none;
-    margin-top: 10px;
-    padding: 10px;
-    background: #fff3cd;
-    border-left: 4px solid var(--warning);
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  .explanation.show { display: block; }
-  .progress-bar {
-    height: 6px;
-    background: #e0e0e0;
-    border-radius: 3px;
-    margin: 12px 0;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--success), #20c997);
-    transition: width 0.3s;
-    width: 0%;
-  }
-  .btn-group { text-align: center; margin-top: 20px; }
-  .btn {
-    padding: 10px 24px;
-    border-radius: 8px;
-    border: none;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin: 4px;
-  }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-  }
-  .btn-primary:hover { background: #152a52; transform: translateY(-2px); }
-  .btn-danger {
-    background: var(--danger);
-    color: #fff;
-  }
-  .btn-danger:hover { background: #a71d2a; }
-  .result-box {
-    display: none;
-    margin-top: 20px;
-    padding: 20px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff;
-    border-radius: 12px;
-    text-align: center;
-  }
-  .result-box.show { display: block; }
-  .result-box .score {
-    font-size: 42px;
-    font-weight: 700;
-    margin: 8px 0;
-  }
-  .result-box .best {
-    background: rgba(255,255,255,0.15);
-    padding: 8px 14px;
-    border-radius: 8px;
-    margin-top: 10px;
-    font-size: 13px;
-  }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-  /* Modal thêm bài */
-  .form-group { margin-bottom: 16px; }
-  .form-group label {
-    display: block;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 6px;
-    font-size: 14px;
-  }
-  .form-group input,
-  .form-group textarea {
-    width: 100%;
-    padding: 10px 14px;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    transition: border-color 0.2s;
-  }
-  .form-group input:focus,
-  .form-group textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .form-group textarea {
-    min-height: 120px;
-    resize: vertical;
-    font-family: 'Consolas', monospace;
-    font-size: 13px;
-  }
-  .form-hint {
-    font-size: 12px;
-    color: #999;
-    margin-top: 4px;
-  }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
 
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--primary);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 2000;
-    pointer-events: none;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-  /* Footer */
-  footer {
-    background: var(--primary);
-    color: #fff;
-    padding: 25px 20px;
-    text-align: center;
-    font-size: 13px;
-    margin-top: 40px;
-  }
-  footer p { opacity: 0.9; }
-  footer p + p { margin-top: 6px; opacity: 0.7; font-size: 12px; }
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .hero h1 { font-size: 30px; }
-    .hero-icon { font-size: 68px; }
-    .hero .subtitle { font-size: 15px; }
-    .hero-stats { grid-template-columns: 1fr; gap: 10px; max-width: 100%; }
-    .hero-stat { padding: 14px 10px; }
-    .hero-stat .num { font-size: 22px; }
-    .section-header h2 { font-size: 24px; }
-    .lessons-section { padding: 40px 15px; }
-    .lessons-grid { grid-template-columns: 1fr; }
-    .modal { margin: 10px auto; border-radius: 12px; }
-    .modal-header { padding: 16px 18px; }
-    .modal-header h3 { font-size: 16px; }
-    .modal-tabs { top: 68px; }
-    .modal-tab { padding: 12px 5px; font-size: 12px; }
-    .modal-body { padding: 18px 15px; max-height: calc(100vh - 200px); }
-    .modal-body table { font-size: 12px; }
-    .modal-body th, .modal-body td { padding: 6px 4px; }
-    .scroll-btn { padding: 12px 24px; font-size: 14px; }
-    .tool-btn { padding: 8px 14px; font-size: 13px; }
-  }
-</style>
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+    }
+
+    .topic-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .topic-tabs::-webkit-scrollbar { display: none; }
+
+    .topic-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .quiz-bar {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-correct { color: var(--success-text); }
+    .stat-wrong { color: var(--danger-text); }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn-shuffle {
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-shuffle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 0 36px;
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-index {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn.interactive {
+      cursor: pointer;
+    }
+
+    .opt-btn.interactive:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.72;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .opt-tag {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .opt-btn.correct .opt-tag { color: var(--success-text); }
+    .opt-btn.wrong .opt-tag { color: var(--danger-text); }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .empty-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-link {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero-content">
-    <span class="hero-icon">📚</span>
-    <h1>Chào mừng đến với<br>Trang Ôn Tập SQL Server</h1>
-    <p class="subtitle">Kiểu dữ liệu — Tự luận & Trắc nghiệm</p>
-
-    <div class="hero-meta">
-      <span>🎓 Lớp CNTT</span>
-      <span>🏫 Trung cấp Bách Nghệ</span>
-      <span>📖 Trang 15–19</span>
-    </div>
-
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="num" id="stat-lessons">0</span>
-        <span class="lbl">Bài tập</span>
-      </div>
-      <div class="hero-stat">
-        <span class="num" id="stat-essay">0</span>
-        <span class="lbl">Câu tự luận</span>
-      </div>
-      <div class="hero-stat">
-        <span class="num" id="stat-quiz">0</span>
-        <span class="lbl">Câu trắc nghiệm</span>
-      </div>
-    </div>
-
-    <button class="scroll-btn" onclick="scrollToLessons()">
-      🚀 Bắt đầu học
-      <span class="scroll-arrow">↓</span>
-    </button>
-  </div>
-</section>
-
-<!-- ============ DANH SÁCH BÀI TẬP ============ -->
-<section class="lessons-section" id="lessons">
-  <div class="section-header">
-    <h2>📖 Danh sách bài tập</h2>
-    <p>Nhấn vào bài để xem chi tiết — Nhấn nút 🔧 để thêm/xóa bài</p>
-  </div>
-
-  <div class="toolbar">
-    <button class="tool-btn" id="adminToggle" onclick="toggleAdmin()">
-      🔧 Bật chế độ quản lý
-    </button>
-    <button class="tool-btn primary" id="addBtn" onclick="openAddModal()" style="display:none">
-      ➕ Thêm bài tập
-    </button>
-    <button class="tool-btn danger" id="resetBtn" onclick="resetAll()" style="display:none">
-      🔄 Khôi phục mặc định
-    </button>
-  </div>
-
-  <div class="lessons-grid" id="lessonsGrid"></div>
-</section>
-
-<footer>
-  <p>📚 Trang ôn tập SQL Server — Made with ❤️ by Lớp CNTT</p>
-  <p>Nguồn: Giáo trình Hệ QTCSDL SQL Server — Trường Trung cấp Bách Nghệ TP.HCM</p>
-</footer>
-
-<!-- ============ MODAL XEM BÀI ============ -->
-<div class="modal-overlay" id="viewModal" onclick="closeModal(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h3 id="modalTitle">📚 Bài tập</h3>
-      <button class="modal-close" onclick="closeViewModal()">×</button>
-    </div>
-    <div class="modal-tabs" id="modalTabs"></div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<!-- ============ MODAL THÊM BÀI ============ -->
-<div class="modal-overlay" id="addModal" onclick="closeAddModal(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h3>➕ Thêm bài tập mới</h3>
-      <button class="modal-close" onclick="closeAddModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label>📌 Tiêu đề bài tập</label>
-        <input type="text" id="newTitle" placeholder="Ví dụ: Ràng buộc dữ liệu">
-      </div>
-      <div class="form-group">
-        <label>📝 Mô tả ngắn</label>
-        <input type="text" id="newDesc" placeholder="Mô tả ngắn về bài tập">
-      </div>
-      <div class="form-group">
-        <label>🎨 Icon (emoji)</label>
-        <input type="text" id="newIcon" placeholder="📚" value="📚" maxlength="4">
-      </div>
-      <div class="form-group">
-        <label>📖 Nội dung lý thuyết (HTML)</label>
-        <textarea id="newContent" placeholder="<h3>Tiêu đề</h3><p>Nội dung...</p>"></textarea>
-        <div class="form-hint">💡 Có thể paste HTML: &lt;h3&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;...</div>
-      </div>
-      <div class="form-group">
-        <label>✍️ Câu hỏi tự luận (mỗi dòng 1 câu, dạng: Câu hỏi | Đáp án)</label>
-        <textarea id="newEssay" placeholder="Câu 1 là gì? | Đáp án câu 1
-Câu 2 là gì? | Đáp án câu 2"></textarea>
-        <div class="form-hint">💡 Mỗi câu 1 dòng, ngăn cách giữa câu hỏi và đáp án bằng dấu |</div>
-      </div>
-      <div class="form-group">
-        <label>🎯 Câu hỏi trắc nghiệm (mỗi dòng 1 câu, dạng: Câu hỏi | A | B | C | D | Đáp án đúng | Giải thích)</label>
-        <textarea id="newQuiz" placeholder="Câu hỏi? | Đáp án A | Đáp án B | Đáp án C | Đáp án D | A | Giải thích"></textarea>
-        <div class="form-hint">💡 Đáp án đúng ghi A/B/C/D. Có thể bỏ trống phần giải thích</div>
-      </div>
-
-      <div class="btn-group">
-        <button class="btn btn-primary" onclick="saveNewLesson()">💾 Lưu bài tập</button>
-        <button class="btn btn-danger" onclick="closeAddModal()">❌ Hủy</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Toast -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ============ DỮ LIỆU MẶC ĐỊNH ============
-const DEFAULT_LESSONS = [
-  {
-    id: 'bai1',
-    icon: '📚',
-    title: 'Kiểu dữ liệu SQL Server',
-    desc: 'Tổng hợp kiểu dữ liệu từ trang 15–19: BINARY, TEXT, DATE/TIME, NUMERIC, MONETARY...',
-    visible: true,
-    content: `
-      <h3>1. Nhóm BINARY (Nhị phân)</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước tối đa</th><th>Giải thích</th></tr>
-        <tr><td><code>BINARY(n)</code></td><td>n byte (1–8000)</td><td>Nhị phân cố định, pad 0x00</td></tr>
-        <tr><td><code>VARBINARY(n)</code></td><td>≤ n byte (1–8000)</td><td>Nhị phân biến đổi</td></tr>
-        <tr><td><code>VARBINARY(MAX)</code></td><td>2 GB</td><td>Nhị phân lớn</td></tr>
-        <tr><td><code>IMAGE</code></td><td>~2 GB</td><td>⚠️ Deprecated</td></tr>
-      </table>
-      <h3>2. Nhóm TEXT (Chuỗi ký tự) — QUAN TRỌNG NHẤT</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước tối đa</th><th>Giải thích</th></tr>
-        <tr><td><code>CHAR(n)</code></td><td>8,000 ký tự (n byte)</td><td>ASCII, cố định, pad khoảng trắng</td></tr>
-        <tr><td><code>NCHAR(n)</code></td><td>4,000 ký tự (2n byte)</td><td>Unicode, cố định</td></tr>
-        <tr><td><code>VARCHAR(n)</code></td><td>8,000 ký tự</td><td>ASCII, biến đổi ⭐</td></tr>
-        <tr><td><code>NVARCHAR(n)</code></td><td>4,000 ký tự</td><td>Unicode, biến đổi ⭐</td></tr>
-        <tr><td><code>VARCHAR(MAX)</code></td><td>~2 GB</td><td>Thay TEXT</td></tr>
-        <tr><td><code>NVARCHAR(MAX)</code></td><td>~2 GB</td><td>Thay NTEXT</td></tr>
-        <tr><td><code>TEXT</code></td><td>2,147,483,647 ký tự</td><td>⚠️ Deprecated</td></tr>
-        <tr><td><code>NTEXT</code></td><td>1,073,741,823 ký tự</td><td>⚠️ Deprecated</td></tr>
-      </table>
-      <h3>3. Nhóm DATE/TIME (Ngày – Tháng – Thời gian)</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước</th><th>Miền giá trị</th><th>Giải thích</th></tr>
-        <tr><td><code>DATE</code></td><td>3 byte</td><td>0001-01-01 → 9999-12-31</td><td>Chỉ ngày</td></tr>
-        <tr><td><code>TIME(n)</code></td><td>3–5 byte</td><td>00:00:00 → 23:59:59.9999999</td><td>Chỉ giờ</td></tr>
-        <tr><td><code>DATETIME</code></td><td>8 byte</td><td>1753 → 9999</td><td>3.33 ms</td></tr>
-        <tr><td><code>DATETIME2(n)</code></td><td>6–8 byte</td><td>0001 → 9999</td><td>100 ns ⭐</td></tr>
-        <tr><td><code>SMALLDATETIME</code></td><td>4 byte</td><td>1900 → 2079</td><td>1 phút</td></tr>
-        <tr><td><code>DATETIMEOFFSET</code></td><td>8–10 byte</td><td>0001 → 9999</td><td>Có múi giờ</td></tr>
-      </table>
-      <h3>4. Nhóm NUMERIC – Số nguyên</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước</th><th>Miền giá trị</th></tr>
-        <tr><td><code>BIT</code></td><td>1 bit</td><td>0, 1, NULL</td></tr>
-        <tr><td><code>TINYINT</code></td><td>1 byte</td><td>0 → 255</td></tr>
-        <tr><td><code>SMALLINT</code></td><td>2 byte</td><td>-32,768 → 32,767</td></tr>
-        <tr><td><code>INT</code></td><td>4 byte</td><td>-2,147,483,648 → 2,147,483,647</td></tr>
-        <tr><td><code>BIGINT</code></td><td>8 byte</td><td>±9,223,372,036,854,775,807</td></tr>
-      </table>
-      <h3>5. Nhóm NUMERIC – Số thực</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước</th><th>Miền giá trị</th></tr>
-        <tr><td><code>DECIMAL(m,d)</code></td><td>5–17 byte</td><td>±10^38-1 (chính xác)</td></tr>
-        <tr><td><code>DEC(m,d)</code></td><td>5–17 byte</td><td>= DECIMAL</td></tr>
-        <tr><td><code>NUMERIC(m,d)</code></td><td>5–17 byte</td><td>= DECIMAL</td></tr>
-        <tr><td><code>FLOAT(n)</code></td><td>4 hoặc 8 byte</td><td>±1.79E+308 (sai số)</td></tr>
-        <tr><td><code>REAL</code></td><td>4 byte</td><td>±3.40E+38 (sai số)</td></tr>
-      </table>
-      <h3>6. Nhóm MONETARY (Tiền tệ)</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước</th><th>Miền giá trị</th></tr>
-        <tr><td><code>SMALLMONEY</code></td><td>4 byte</td><td>-214,748.3648 → 214,748.3647</td></tr>
-        <tr><td><code>MONEY</code></td><td>8 byte</td><td>±922,337,203,685,477.5807</td></tr>
-      </table>
-      <h3>7. Các kiểu khác</h3>
-      <table>
-        <tr><th>Cú pháp</th><th>Kích thước</th><th>Giải thích</th></tr>
-        <tr><td><code>SQL_VARIANT</code></td><td>≤ 8,016 byte</td><td>Đa kiểu</td></tr>
-        <tr><td><code>TIMESTAMP</code></td><td>8 byte</td><td>⚠️ KHÔNG phải ngày giờ!</td></tr>
-        <tr><td><code>UNIQUEIDENTIFIER</code></td><td>16 byte</td><td>GUID</td></tr>
-        <tr><td><code>XML</code></td><td>2 GB</td><td>Dữ liệu XML</td></tr>
-        <tr><td><code>GEOMETRY</code> / <code>GEOGRAPHY</code></td><td>2 GB</td><td>Không gian</td></tr>
-      </table>
-      <h3>⚠️ 5 BẪY KINH ĐIỂN</h3>
-      <ol>
-        <li>Tiếng Việt → phải dùng <code>NVARCHAR</code> + tiền tố <code>N</code></li>
-        <li>Tiền tệ → <code>DECIMAL(m,d)</code>, KHÔNG dùng <code>FLOAT</code></li>
-        <li><code>TIMESTAMP</code> KHÔNG phải ngày giờ</li>
-        <li><code>DEC</code> = <code>DECIMAL</code> = <code>NUMERIC</code></li>
-        <li><code>NVARCHAR(n)</code> max = 4,000</li>
-      </ol>
-    `,
-    essay: [
-      { q: "Trình bày sự khác nhau giữa kiểu CHAR và VARCHAR.",
-        a: "<b>CHAR(n):</b> chuỗi ASCII <b>cố định</b>, luôn chiếm n byte, pad khoảng trắng. Max 8,000.<br><b>VARCHAR(n):</b> chuỗi ASCII <b>biến đổi</b>, chỉ chiếm đúng byte thực tế. Max 8,000." },
-      { q: "Vì sao khi lưu tiếng Việt có dấu phải dùng NVARCHAR?",
-        a: "<b>VARCHAR</b> chỉ lưu ASCII (1 byte/ký tự) → không hỗ trợ tiếng Việt.<br><b>NVARCHAR</b> lưu Unicode (2 byte/ký tự) → hỗ trợ mọi ngôn ngữ. Phải có tiền tố <code>N</code> khi gán." },
-      { q: "Nêu kích thước và miền giá trị của TINYINT, SMALLINT, INT, BIGINT.",
-        a: "<b>TINYINT:</b> 1 byte, 0→255<br><b>SMALLINT:</b> 2 byte, ±32,767<br><b>INT:</b> 4 byte, ±2.1 tỷ<br><b>BIGINT:</b> 8 byte, ±9.2×10^18" },
-      { q: "So sánh DATETIME và DATETIME2.",
-        a: "<b>DATETIME:</b> 8 byte, 1753→9999, ~3.33 ms.<br><b>DATETIME2(n):</b> 6–8 byte, 0001→9999, 100 ns (n=7). Khuyên dùng DATETIME2." },
-      { q: "Vì sao TIMESTAMP KHÔNG phải kiểu ngày giờ?",
-        a: "TIMESTAMP (ROWVERSION) là <b>số nhị phân 8 byte</b> hệ thống tự sinh mỗi khi dòng INSERT/UPDATE. Đánh dấu phiên bản dòng, không phải ngày giờ." },
-      { q: "Vì sao nên dùng DECIMAL thay FLOAT khi lưu tiền?",
-        a: "FLOAT <b>có sai số làm tròn</b>. DECIMAL <b>chính xác tuyệt đối</b>. Ví dụ: 0.1+0.2 FLOAT = 0.30000000000000004 (SAI)." },
-      { q: "Trình bày MONEY và SMALLMONEY.",
-        a: "<b>SMALLMONEY:</b> 4 byte, ±214,748.3647.<br><b>MONEY:</b> 8 byte, ±922,337,203,685,477.5807.<br>MONEY = BIGINT ÷ 10,000." },
-      { q: "Kể tên các kiểu deprecated và thay thế.",
-        a: "TEXT → <code>VARCHAR(MAX)</code><br>NTEXT → <code>NVARCHAR(MAX)</code><br>IMAGE → <code>VARBINARY(MAX)</code>" },
-      { q: "UNIQUEIDENTIFIER có kích thước bao nhiêu?",
-        a: "<b>16 byte</b>. Định dạng GUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. Dùng cho khóa chính phân tán." },
-      { q: "SQL_VARIANT dùng để làm gì?",
-        a: "Lưu <b>nhiều kiểu khác nhau</b> trong 1 cột. Không chứa: text, ntext, image, timestamp. Max 8,016 byte." }
-    ],
-    quiz: [
-      { q: "Kiểu nào lưu được tiếng Việt có dấu?", options: ["CHAR","VARCHAR","NVARCHAR","TEXT"], correct: 2, explain: "NVARCHAR là Unicode (2 byte/ký tự)." },
-      { q: "NVARCHAR(n) tối đa bao nhiêu ký tự?", options: ["8,000","4,000","2,000","2 GB"], correct: 1, explain: "4000 × 2 = 8000 byte." },
-      { q: "Kiểu nào lưu tiền CHÍNH XÁC?", options: ["FLOAT","REAL","DECIMAL(18,2)","SMALLMONEY"], correct: 2, explain: "DECIMAL chính xác tuyệt đối." },
-      { q: "TIMESTAMP thực chất là gì?", options: ["Ngày giờ","Số nhị phân 8 byte tự sinh","Chuỗi","Số nguyên 4 byte"], correct: 1, explain: "TIMESTAMP = ROWVERSION, không phải ngày giờ." },
-      { q: "Miền giá trị của TINYINT?", options: ["-128→127","0→255","±32,767","0→65,535"], correct: 1, explain: "TINYINT: 1 byte, 0→255." },
-      { q: "Kiểu chính xác 100 nano-giây?", options: ["DATETIME","SMALLDATETIME","DATETIME2","DATE"], correct: 2, explain: "DATETIME2(n) chính xác 100ns khi n=7." },
-      { q: "Kiểu nào đã DEPRECATED?", options: ["VARCHAR(MAX)","NVARCHAR(MAX)","TEXT","VARBINARY(MAX)"], correct: 2, explain: "TEXT, NTEXT, IMAGE deprecated." },
-      { q: "BIGINT chiếm bao nhiêu byte?", options: ["2","4","8","16"], correct: 2, explain: "BIGINT = 8 byte." },
-      { q: "Kiểu TRUE/FALSE trong SQL Server?", options: ["BOOLEAN","BIT","TINYINT","CHAR(1)"], correct: 1, explain: "SQL Server không có BOOLEAN, dùng BIT." },
-      { q: "UNIQUEIDENTIFIER chiếm bao nhiêu byte?", options: ["8","16","32","36"], correct: 1, explain: "16 byte (GUID)." },
-      { q: "Kiểu nào TƯƠNG ĐƯƠNG DECIMAL?", options: ["FLOAT","REAL","NUMERIC","MONEY"], correct: 2, explain: "DEC = DECIMAL = NUMERIC." },
-      { q: "SMALLMONEY có kích thước và miền?", options: ["4 byte, ±214,748.3647","8 byte, ±214,748.3647","4 byte, ±32,767","8 byte, ±922 tỷ"], correct: 0, explain: "SMALLMONEY: 4 byte." }
-    ]
-  }
-];
-
-// ============ QUẢN LÝ DỮ LIỆU ============
-const STORAGE_KEY = 'sql_lessons_v1';
-
-function loadLessons() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch(e) { console.error(e); }
-  return JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-}
-
-function saveLessons() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(lessons));
-}
-
-let lessons = loadLessons();
-let adminMode = false;
-
-// ============ RENDER ============
-function renderLessons() {
-  const grid = document.getElementById('lessonsGrid');
-  if (!lessons.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <span class="icon">📭</span>
-        <p>Chưa có bài tập nào. Nhấn "🔧 Bật chế độ quản lý" để thêm bài!</p>
-      </div>
-    `;
-    updateStats();
-    return;
-  }
-
-  grid.innerHTML = lessons.map((lesson, idx) => `
-    <div class="lesson-card ${lesson.visible ? '' : 'hidden'}" 
-         style="animation-delay: ${idx * 0.05}s"
-         onclick="openLesson('${lesson.id}')">
-      <div class="actions" onclick="event.stopPropagation()">
-        <button class="action-btn toggle" title="Ẩn/Hiện" onclick="toggleVisible('${lesson.id}')">
-          ${lesson.visible ? '👁️' : '🙈'}
-        </button>
-        <button class="action-btn delete" title="Xóa" onclick="deleteLesson('${lesson.id}')">🗑️</button>
-      </div>
-      <span class="icon">${lesson.icon || '📚'}</span>
-      <div class="title">${escapeHtml(lesson.title)}</div>
-      <div class="desc">${escapeHtml(lesson.desc || '')}</div>
-      <div class="meta">
-        <span>✍️ ${lesson.essay?.length || 0} tự luận</span>
-        <span>🎯 ${lesson.quiz?.length || 0} trắc nghiệm</span>
-      </div>
-    </div>
-  `).join('');
-
-  updateStats();
-}
-
-function updateStats() {
-  const visibleLessons = lessons.filter(l => l.visible);
-  document.getElementById('stat-lessons').textContent = visibleLessons.length;
-  document.getElementById('stat-essay').textContent = visibleLessons.reduce((s, l) => s + (l.essay?.length || 0), 0);
-  document.getElementById('stat-quiz').textContent = visibleLessons.reduce((s, l) => s + (l.quiz?.length || 0), 0);
-}
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-// ============ ADMIN MODE ============
-function toggleAdmin() {
-  adminMode = !adminMode;
-  const btn = document.getElementById('adminToggle');
-  const addBtn = document.getElementById('addBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const actions = document.querySelectorAll('.lesson-card .actions');
-
-  if (adminMode) {
-    btn.textContent = '✅ Đang bật quản lý';
-    btn.classList.add('primary');
-    addBtn.style.display = 'inline-flex';
-    resetBtn.style.display = 'inline-flex';
-    actions.forEach(a => a.style.opacity = '1');
-    showToast('🔧 Đã bật chế độ quản lý');
-  } else {
-    btn.textContent = '🔧 Bật chế độ quản lý';
-    btn.classList.remove('primary');
-    addBtn.style.display = 'none';
-    resetBtn.style.display = 'none';
-    actions.forEach(a => a.style.opacity = '');
-    showToast('✅ Đã tắt chế độ quản lý');
-  }
-}
-
-function toggleVisible(id) {
-  const lesson = lessons.find(l => l.id === id);
-  if (!lesson) return;
-  lesson.visible = !lesson.visible;
-  saveLessons();
-  renderLessons();
-  showToast(lesson.visible ? '👁️ Đã hiện bài' : '🙈 Đã ẩn bài');
-}
-
-function deleteLesson(id) {
-  const lesson = lessons.find(l => l.id === id);
-  if (!lesson) return;
-  if (!confirm(`Bạn chắc chắn muốn XÓA bài "${lesson.title}"?\n\nHành động này không thể hoàn tác!`)) return;
-  lessons = lessons.filter(l => l.id !== id);
-  saveLessons();
-  renderLessons();
-  showToast('🗑️ Đã xóa bài tập');
-}
-
-function resetAll() {
-  if (!confirm('Khôi phục tất cả bài tập về mặc định?\n\nMọi thay đổi của bạn sẽ mất!')) return;
-  lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-  saveLessons();
-  renderLessons();
-  showToast('🔄 Đã khôi phục mặc định');
-}
-
-// ============ MODAL XEM BÀI ============
-let currentLesson = null;
-let currentTab = 'content';
-
-function openLesson(id) {
-  currentLesson = lessons.find(l => l.id === id);
-  if (!currentLesson) return;
-
-  document.getElementById('modalTitle').innerHTML = `${currentLesson.icon || '📚'} ${escapeHtml(currentLesson.title)}`;
-
-  // Render tabs
-  const tabs = document.getElementById('modalTabs');
-  tabs.innerHTML = `
-    <div class="modal-tab active" onclick="switchModalTab('content', this)">📖 Lý thuyết</div>
-    <div class="modal-tab" onclick="switchModalTab('essay', this)">✍️ Tự luận (${currentLesson.essay?.length || 0})</div>
-    <div class="modal-tab" onclick="switchModalTab('quiz', this)">🎯 Trắc nghiệm (${currentLesson.quiz?.length || 0})</div>
-  `;
-
-  // Render nội dung
-  renderModalContent();
-
-  document.getElementById('viewModal').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-
-function switchModalTab(tab, el) {
-  currentTab = tab;
-  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  renderModalContent();
-}
-
-function renderModalContent() {
-  const body = document.getElementById('modalBody');
-  if (currentTab === 'content') {
-    body.innerHTML = `<div class="modal-panel active">${currentLesson.content || '<p>Chưa có nội dung.</p>'}</div>`;
-  } else if (currentTab === 'essay') {
-    if (!currentLesson.essay?.length) {
-      body.innerHTML = '<div class="modal-panel active"><p style="text-align:center;color:#999;padding:30px">Chưa có câu hỏi tự luận.</p></div>';
-    } else {
-      body.innerHTML = `<div class="modal-panel active">${
-        currentLesson.essay.map((item, i) => `
-          <div class="essay-item">
-            <div class="q-text">Câu ${i+1}: ${escapeHtml(item.q)}</div>
-            <button class="toggle-answer" onclick="toggleAnswer(${i})">👁️ Xem đáp án</button>
-            <div class="answer" id="ans-${i}">${item.a}</div>
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
           </div>
-        `).join('')
-      }</div>`;
-    }
-  } else if (currentTab === 'quiz') {
-    if (!currentLesson.quiz?.length) {
-      body.innerHTML = '<div class="modal-panel active"><p style="text-align:center;color:#999;padding:30px">Chưa có câu hỏi trắc nghiệm.</p></div>';
-    } else {
-      body.innerHTML = `
-        <div class="modal-panel active">
-          <div class="progress-bar"><div class="progress-fill" id="progress-${currentLesson.id}"></div></div>
-          ${currentLesson.quiz.map((item, i) => `
-            <div class="quiz-question">
-              <div class="q-text">Câu ${i+1}: ${escapeHtml(item.q)}</div>
-              ${item.options.map((opt, j) => `
-                <label class="option" id="opt-${currentLesson.id}-${i}-${j}" onclick="selectQuizOption(${i}, ${j})">
-                  <input type="radio" name="q-${currentLesson.id}-${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${escapeHtml(opt)}
-                </label>
-              `).join('')}
-              <div class="explanation" id="exp-${currentLesson.id}-${i}">
-                <b>💡 Giải thích:</b> ${escapeHtml(item.explain || '')}
-              </div>
-            </div>
-          `).join('')}
-          <div class="btn-group">
-            <button class="btn btn-primary" onclick="submitLessonQuiz()">📊 Nộp bài</button>
-            <button class="btn btn-danger" onclick="resetLessonQuiz()">🔄 Làm lại</button>
-          </div>
-          <div class="result-box" id="result-${currentLesson.id}">
-            <h3>Kết quả của bạn</h3>
-            <div class="score" id="score-${currentLesson.id}">0/0</div>
-            <p id="feedback-${currentLesson.id}"></p>
-            <div class="best" id="best-${currentLesson.id}"></div>
-          </div>
+          <h1>Trắc Nghiệm Pháp Luật Đại Cương</h1>
         </div>
-      `;
-      // Reset
-      if (!window.quizState) window.quizState = {};
-      window.quizState[currentLesson.id] = { answered: new Set(), correct: 0 };
+
+        <div class="controls-row">
+          <div class="mode-switch">
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi</button>
+          </div>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc nội dung đáp án..."
+        />
+        <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
+      </div>
+
+      <div id="topicTabs" class="topic-tabs"></div>
+
+      <div id="quizStatsBar" class="quiz-bar hidden">
+        <div class="quiz-stats">
+          <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
+          <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+          <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+        </div>
+
+        <div class="quiz-actions">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Đảo / Random lại</button>
+          <button id="resetQuizBtn" type="button" class="btn-reset">Làm lại bài</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="meta-bar">
+        <p id="resultCountText" style="margin:0;">Đang hiển thị 76 câu hỏi</p>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại bài học khác.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Xóa bộ lọc</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Ngân hàng câu hỏi trắc nghiệm Pháp luật Việt Nam</span>
+      <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // CƠ SỞ DỮ LIỆU CÂU HỎI ĐẦY ĐỦ 5 BÀI (76 CÂU)
+    // ==========================================
+    const TOPICS = [
+      { id: 'all', name: 'Tất cả (76)', shortName: 'Tất cả' },
+      { id: 1, name: 'Bài 1: Nhà nước & Pháp luật (15)', shortName: 'Bài 1: Nhà nước & PL' },
+      { id: 2, name: 'Bài 2: Hiến pháp (15)', shortName: 'Bài 2: Hiến pháp' },
+      { id: 3, name: 'Bài 3: Pháp luật Lao động (24)', shortName: 'Bài 3: Luật Lao động' },
+      { id: 4, name: 'Bài 4: Phòng, chống tham nhũng (15)', shortName: 'Bài 4: PCTN' },
+      { id: 5, name: 'Bài 5: Bảo vệ NTD (7)', shortName: 'Bài 5: Bảo vệ NTD' }
+    ];
+
+    const QUESTIONS = [
+      // ================= BÀI 1: MỘT SỐ VẤN ĐỀ CHUNG VỀ NHÀ NƯỚC VÀ PHÁP LUẬT (15 câu) =================
+      {
+        id: 'B1-1',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 1',
+        question: 'Khái niệm Nhà nước được hiểu như thế nào?',
+        options: {
+          A: 'Nhà nước là một tổ chức xã hội.',
+          B: 'Nhà nước là một tổ chức chính trị.',
+          C: 'Nhà nước là một tổ chức chính trị - xã hội.',
+          D: 'Nhà nước là bộ máy quyền lực đặc biệt, được tổ chức chặt chẽ để thực thi chủ quyền quốc gia, tổ chức và quản lý xã hội bằng pháp luật, phục vụ lợi ích giai cấp, lợi ích xã hội và thực thi các cam kết quốc tế.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-2',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 2',
+        question: 'Nhà nước xã hội chủ nghĩa được hiểu như thế nào?',
+        options: {
+          A: 'Là tổ chức mà thông qua đó, Đảng của giai cấp công nhân thực hiện vai trò lãnh đạo của mình đối với toàn xã hội.',
+          B: 'Là một tổ chức chính trị thuộc kiến trúc thượng tầng dựa trên cơ sở kinh tế của chủ nghĩa xã hội.',
+          C: 'Là một Nhà nước kiểu mới, thay thế Nhà nước tư sản nhờ kết quả của cuộc cách mạng xã hội chủ nghĩa.',
+          D: 'Là hệ thống các cơ quan Nhà nước từ trung ương đến địa phương, thực hiện được mọi chức năng, nhiệm vụ của mình và thực sự là công cụ quyền lực của Nhân dân, do Nhân dân và vì Nhân dân.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-3',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 3',
+        question: 'Nguyên tắc chính trong tổ chức và hoạt động của bộ máy Nhà nước Việt Nam là:',
+        options: {
+          A: 'Đảng lãnh đạo.',
+          B: 'Tập trung - dân chủ.',
+          C: 'Đảm bảo sự tham gia của nhân dân vào việc quản lý Nhà nước.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-4',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 4',
+        question: 'Trong hệ thống chính trị nước ta, cơ quan lập pháp là cơ quan nào?',
+        options: {
+          A: 'Quốc hội.',
+          B: 'Chính phủ.',
+          C: 'Tòa án nhân dân.',
+          D: 'Viện kiểm sát nhân dân.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-5',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 5',
+        question: 'Trong hệ thống chính trị nước ta, cơ quan hành pháp của Nhà nước là cơ quan nào?',
+        options: {
+          A: 'Quốc hội và Hội đồng nhân dân các cấp.',
+          B: 'Chủ tịch nước.',
+          C: 'Tòa án nhân dân và Viện kiểm sát nhân dân.',
+          D: 'Chính phủ và Ủy ban nhân dân các cấp.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-6',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 6',
+        question: 'Trong hệ thống chính trị nước ta, cơ quan nào đóng vai trò quan trọng nhất trong việc bảo vệ pháp luật?',
+        options: {
+          A: 'Quốc hội.',
+          B: 'Chính phủ.',
+          C: 'Tòa án.',
+          D: 'Viện Kiểm sát.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-7',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 7',
+        question: 'Cơ quan Thường trực của Quốc hội là:',
+        options: {
+          A: 'Chính phủ.',
+          B: 'Ủy ban Thường vụ Quốc hội.',
+          C: 'Hội đồng nhân dân các cấp.',
+          D: 'Ủy ban nhân dân các cấp.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-8',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 8',
+        question: 'Cơ quan quản lý Nhà nước địa phương là:',
+        options: {
+          A: 'Ủy ban nhân dân các cấp.',
+          B: 'Hội đồng nhân dân các cấp.',
+          C: 'Tòa án nhân dân cấp tỉnh, thành phố thuộc trung ương.',
+          D: 'Viện kiểm sát nhân dân cấp tỉnh, thành phố thuộc trung ương.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-9',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 9',
+        question: 'Quy phạm pháp luật là những quy tắc xử sự mang tính bắt buộc thể hiện ý chí của:',
+        options: {
+          A: 'Nhà nước.',
+          B: 'Tổ chức xã hội.',
+          C: 'Tổ chức chính trị - xã hội.',
+          D: 'Tổ chức kinh tế.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-10',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 10',
+        question: 'Các bộ phận hợp thành quy phạm pháp luật, đó là:',
+        options: {
+          A: 'Giả định, quy định và chế tài.',
+          B: 'Giả định, quy định và chế định.',
+          C: 'Giả sử, quy định và chế định.',
+          D: 'Giả sử, quy định và chế tài.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-11',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 11',
+        question: 'Bộ phận nào của quy phạm pháp luật dự kiến trước những điều kiện, hoàn cảnh có thể xảy ra trong cuộc sống mà chủ thể sẽ gặp phải hoặc dự kiến trước những điều kiện, hoàn cảnh, để áp dụng các biện pháp tác động của Nhà nước?',
+        options: {
+          A: 'Giả định.',
+          B: 'Quy định.',
+          C: 'Chế tài.',
+          D: 'Chế định pháp luật.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-12',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 12',
+        question: 'Bộ phận nào của quy phạm pháp luật nêu lên cách thức xử sự cho chủ thể được làm, không được làm, phải làm?',
+        options: {
+          A: 'Giả định.',
+          B: 'Quy định.',
+          C: 'Chế tài.',
+          D: 'Chế định pháp luật.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-13',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 13',
+        question: 'Bộ phận đảm bảo cho quy phạm pháp luật được thực hiện nghiêm chỉnh:',
+        options: {
+          A: 'Giả định.',
+          B: 'Quy định.',
+          C: 'Chế tài.',
+          D: 'Chế định pháp luật.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-14',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 14',
+        question: 'Tập hợp một nhóm quy phạm pháp luật có đặc điểm giống nhau để điều chỉnh nhóm quan hệ xã hội tương ứng trong phạm vi một ngành luật hoặc nhiều ngành luật, đó chính là:',
+        options: {
+          A: 'Quy phạm pháp luật.',
+          B: 'Chế định pháp luật.',
+          C: 'Ngành luật.',
+          D: 'Hệ thống pháp luật.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-15',
+        topic: 1,
+        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
+        qNum: 'Câu 15',
+        question: 'Nhà nước pháp quyền là:',
+        options: {
+          A: 'Nhà nước cai trị bằng pháp luật và không chịu sự ràng buộc bởi pháp luật.',
+          B: 'Nhà nước quản lý xã hội bằng pháp luật và không bị hạn chế bởi pháp luật.',
+          C: 'Nhà nước chịu sự ràng buộc bởi pháp luật và không cai trị bằng pháp luật.',
+          D: 'Nhà nước quản lý xã hội bằng pháp luật và bị ràng buộc bởi luật pháp.'
+        },
+        answer: 'D'
+      },
+
+      // ================= BÀI 2: HIẾN PHÁP (15 câu) =================
+      {
+        id: 'B2-1',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 1',
+        question: 'Bản Hiến pháp đầu tiên của nước ta được ban hành năm nào?',
+        options: {
+          A: '1945.',
+          B: '1946.',
+          C: '1947.',
+          D: '1948.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-2',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 2',
+        question: 'Hiến pháp Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 được Quốc hội khóa XIII thông qua ngày 28 tháng 11 năm 2013 và có hiệu lực từ ngày nào?',
+        options: {
+          A: '28 tháng 11 năm 2013.',
+          B: '01 tháng 01 năm 2014.',
+          C: '01 tháng 06 năm 2014.',
+          D: '01 tháng 12 năm 2014.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-3',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 3',
+        question: 'Người ký bản Hiến pháp là:',
+        options: {
+          A: 'Chủ tịch Quốc hội.',
+          B: 'Chủ tịch nước.',
+          C: 'Tổng Bí thư.',
+          D: 'Thủ tướng Chính phủ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-4',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 4',
+        question: 'Hiệu lực của Hiến pháp được quy định như thế nào?',
+        options: {
+          A: 'Hiến pháp là luật cơ bản của nước Cộng hòa xã hội chủ nghĩa Việt Nam, có hiệu lực pháp lý cao nhất.',
+          B: 'Mọi văn bản pháp luật khác phải phù hợp với Hiến pháp.',
+          C: 'Mọi hành vi vi phạm Hiến pháp đều bị xử lý.',
+          D: 'Tất cả các ý trên.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-5',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 5',
+        question: 'Hiến pháp do cơ quan nào xây dựng?',
+        options: {
+          A: 'Quốc hội.',
+          B: 'Chủ tịch nước.',
+          C: 'Tổng Bí thư.',
+          D: 'Chính phủ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-6',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 6',
+        question: 'Hiến pháp được sửa đổi khi có bao nhiêu đại biểu Quốc hội biểu quyết tán thành?',
+        options: {
+          A: '1/3.',
+          B: '2/3.',
+          C: 'Ít nhất 1/3.',
+          D: 'Ít nhất 2/3.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-7',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 7',
+        question: 'Theo Hiến pháp năm 2013, tổ chức nào tập hợp, phát huy sức mạnh đại đoàn kết dân tộc, thực hiện dân chủ, tăng cường đồng thuận xã hội?',
+        options: {
+          A: 'Hội Nông dân Việt Nam.',
+          B: 'Hội Liên hiệp phụ nữ Việt Nam.',
+          C: 'Mặt trận Tổ quốc Việt Nam.',
+          D: 'Công đoàn Việt Nam.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-8',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 8',
+        question: 'Theo Hiến pháp năm 2013, cơ quan quyền lực Nhà nước cao nhất của nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam là cơ quan nào?',
+        options: {
+          A: 'Chính phủ.',
+          B: 'Quốc hội.',
+          C: 'Viện kiểm sát nhân dân tối cao.',
+          D: 'Tòa án nhân dân tối cao.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-9',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 9',
+        question: 'Hiến pháp là ngành luật độc lập trong hệ thống pháp luật Việt Nam vì:',
+        options: {
+          A: 'Có đối tượng điều chỉnh riêng.',
+          B: 'Có phương pháp điều chỉnh riêng.',
+          C: 'Có đối tượng điều chỉnh riêng và phương pháp điều chỉnh riêng.',
+          D: 'Hiến pháp chi phối các ngành luật khác.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-10',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 10',
+        question: 'Đối tượng điều chỉnh của ngành luật Hiến pháp là:',
+        options: {
+          A: 'Tất cả các quan hệ xã hội.',
+          B: 'Các quan hệ xã hội liên quan đến Nhà nước.',
+          C: 'Các quan hệ xã hội cơ bản nhất, quan trọng nhất liên quan đến việc tổ chức quyền lực Nhà nước.',
+          D: 'Các quan hệ xã hội có một bên trong quan hệ là cơ quan Nhà nước.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-11',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 11',
+        question: 'Hiến pháp Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 có bao nhiêu chương và bao nhiêu điều?',
+        options: {
+          A: '11 chương, 120 điều.',
+          B: '12 chương, 121 điều.',
+          C: '13 chương, 122 điều.',
+          D: '14 chương, 123 điều.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-12',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 12',
+        question: 'Theo Hiến pháp năm 2013, công dân có quyền khiếu nại, tố cáo với cơ quan nhà nước có thẩm quyền về những việc làm trái pháp luật của cơ quan nhà nước, tổ chức kinh tế, tổ chức xã hội, đơn vị vũ trang nhân dân hoặc bất cứ cá nhân nào được quy định tại:',
+        options: {
+          A: 'Điều 20, 21 Hiến pháp 2013.',
+          B: 'Điều 30, 31 Hiến pháp 2013.',
+          C: 'Điều 40, 41 Hiến pháp 2013.',
+          D: 'Điều 50, 51 Hiến pháp 2013.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-13',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 13',
+        question: 'Theo Hiến pháp năm 2013, công dân có quyền học tập, quyền nghiên cứu khoa học và công nghệ, quyền sáng tạo văn học nghệ thuật và thụ hưởng lợi ích từ hoạt động đó; có quyền xác định dân tộc của mình, sử dụng ngôn ngữ mẹ đẻ, lựa chọn ngôn ngữ để giao tiếp được quy định tại:',
+        options: {
+          A: 'Điều 19 đến Điều 23 Hiến pháp 2013.',
+          B: 'Điều 29 đến Điều 33 Hiến pháp 2013.',
+          C: 'Điều 39 đến Điều 43 Hiến pháp 2013.',
+          D: 'Điều 49 đến Điều 53 Hiến pháp 2013.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-14',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 14',
+        question: 'Theo Hiến pháp năm 2013, công dân có nghĩa vụ: Trung thành với Tổ quốc. Thực hiện nghĩa vụ quân sự và tham gia xây dựng quốc phòng toàn dân. Tuân theo Hiến pháp và pháp luật. Tham gia bảo vệ an ninh quốc gia, trật tự, an toàn xã hội và chấp hành những quy tắc sinh hoạt công cộng. Bảo vệ môi trường. Nộp thuế theo luật định được quy định tại:',
+        options: {
+          A: 'Điều 15 đến Điều 18 Hiến pháp 2013.',
+          B: 'Điều 25 đến Điều 28 Hiến pháp 2013.',
+          C: 'Điều 35 đến Điều 38 Hiến pháp 2013.',
+          D: 'Điều 43 đến Điều 47 Hiến pháp 2013.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-15',
+        topic: 2,
+        topicLabel: 'Bài 2: Hiến pháp',
+        qNum: 'Câu 15',
+        question: 'Chính phủ chịu trách nhiệm và báo cáo trước:',
+        options: {
+          A: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Chủ tịch Quốc hội.',
+          B: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội.',
+          C: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội, Chủ tịch nước.',
+          D: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Ủy ban thường vụ Quốc hội.'
+        },
+        answer: 'C'
+      },
+
+      // ================= BÀI 3: PHÁP LUẬT LAO ĐỘNG (24 câu đầy đủ từ tài liệu) =================
+      {
+        id: 'B3-1',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 1',
+        question: 'Trình bày khái niệm Luật Lao động:',
+        options: {
+          A: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực lao động.',
+          B: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực kinh tế.',
+          C: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực dân sự.',
+          D: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực hình sự.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-2',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 2',
+        question: 'Các nguyên tắc của Bộ Luật Lao động năm 2019 là gì?',
+        options: {
+          A: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động.',
+          B: 'Tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ luật lao động, khuyến khích những thỏa thuận có lợi hơn cho người lao động; trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.',
+          C: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động, tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ luật lao động, khuyến khích những thỏa thuận có lợi hơn cho người lao động; trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.',
+          D: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động, trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-3',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 3',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, "Người lao động" được hiểu như thế nào?',
+        options: {
+          A: 'Là người từ đủ 14 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động theo sự thỏa thuận với người sử dụng lao động.',
+          B: 'Là người từ đủ 15 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động, được trả lương và chịu sự quản lý, điều hành của người sử dụng lao động.',
+          C: 'Là người từ đủ 16 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động, được trả lương và chịu sự quản lý, điều hành của người sử dụng lao động.',
+          D: 'Là người từ đủ 18 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động theo sự thỏa thuận với người sử dụng lao động.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-4',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 4',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, "Người sử dụng lao động" được hiểu như thế nào?',
+        options: {
+          A: 'Là doanh nghiệp, cơ quan, tổ chức, hợp tác xã, hộ gia đình, cá nhân có thuê mướn, sử dụng lao động theo hợp đồng lao động; nếu là cá nhân thì phải có năng lực hành vi dân sự đầy đủ.',
+          B: 'Là tập hợp có tổ chức của người lao động cùng làm việc cho một người sử dụng lao động hoặc trong một bộ phận thuộc cơ cấu tổ chức của người sử dụng lao động.',
+          C: 'Là doanh nghiệp, cơ quan, tổ chức, hợp tác xã có thuê mướn, sử dụng lao động theo hợp đồng lao động.',
+          D: 'Là cá nhân có thuê mướn, sử dụng lao động theo hợp đồng lao động và phải có năng lực hành vi dân sự đầy đủ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-5',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 5',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động có hiệu lực khi nào?',
+        options: {
+          A: 'Có hiệu lực kể từ ngày các bên giao kết, trừ trường hợp hai bên có thỏa thuận khác hoặc pháp luật có quy định khác.',
+          B: 'Có hiệu lực sau 07 ngày kể từ ngày ký kết.',
+          C: 'Có hiệu lực sau 15 ngày kể từ ngày ký kết.',
+          D: 'Có hiệu lực kể từ ngày người lao động bắt đầu thử việc.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-13',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 13',
+        question: 'Trong những trường hợp sau, trường hợp nào là tạm hoãn thực hiện hợp đồng lao động?',
+        options: {
+          A: 'Người lao động thực hiện nghĩa vụ quân sự, nghĩa vụ tham gia Dân quân tự vệ.',
+          B: 'Người lao động bị tạm giữ, tạm giam theo quy định của pháp luật về tố tụng hình sự.',
+          C: 'Lao động nữ mang thai theo quy định tại Điều 138 của Bộ luật Lao động hiện hành.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-14',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 14',
+        question: 'Trong trường hợp nào người lao động được quyền đơn phương chấm dứt hợp đồng lao động?',
+        options: {
+          A: 'Bản thân hoặc gia đình thật sự có hoàn cảnh khó khăn không thể tiếp tục thực hiện hợp đồng.',
+          B: 'Được bầu làm nhiệm vụ chuyên trách ở các cơ quan dân cử hoặc được bổ nhiệm giữ chức vụ trong bộ máy Nhà nước.',
+          C: 'Người lao động nữ có thai phải nghỉ việc theo chỉ định của thầy thuốc.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-15',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 15',
+        question: 'Trong trường hợp nào người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động?',
+        options: {
+          A: 'Người lao động thường xuyên không hoàn thành công việc theo hợp đồng.',
+          B: 'Người lao động nữ có thai phải nghỉ việc theo chỉ định của thầy thuốc.',
+          C: 'Người lao động thực hiện nghĩa vụ quân sự.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-16',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 16',
+        question: 'Điều kiện để người sử dụng lao động đơn phương chấm dứt hợp đồng lao động:',
+        options: {
+          A: 'Trước khi đơn phương chấm dứt hợp đồng lao động thì người sử dụng lao động phải trao đổi, nhất trí với Ban chấp hành công đoàn cơ sở.',
+          B: 'Người sử dụng lao động phải báo cho người lao động biết trước một khoảng thời gian luật định.',
+          C: 'Cả hai điều kiện A và B.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-17',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 17',
+        question: 'Trong trường hợp nào thì người sử dụng lao động không được đơn phương chấm dứt hợp đồng lao động?',
+        options: {
+          A: 'Người lao động nữ đang nuôi con từ đủ 12 tháng tuổi đến dưới 36 tháng tuổi.',
+          B: 'Người lao động đang nghỉ hàng năm, nghỉ việc riêng và những trường hợp nghỉ khác được người sử dụng lao động cho phép.',
+          C: 'Cả A và B đều đúng.',
+          D: 'Cả A và B đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-18',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 18',
+        question: 'Hậu quả pháp lý trong trường hợp người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật:',
+        options: {
+          A: 'Người lao động không được trợ cấp thôi việc và phải bồi thường cho người sử dụng lao động nửa tháng tiền lương và phụ cấp lương (nếu có).',
+          B: 'Bồi thường chi phí đào tạo (nếu có) cho người sử dụng lao động.',
+          C: 'Nếu vi phạm quy định về thời hạn báo trước, phải bồi thường cho người sử dụng lao động một khoản tiền lương tương ứng với tiền lương của người lao động trong những ngày không báo trước.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-19',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 19',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, tiền lương của người lao động được trả như thế nào?',
+        options: {
+          A: 'Do hai bên thỏa thuận trong hợp đồng, mức lương không được thấp hơn mức lương tối thiểu do Nhà nước quy định.',
+          B: 'Trả theo năng suất lao động, chất lượng, hiệu quả công việc, do hai bên thỏa thuận.',
+          C: 'Trả theo năng suất, chất lượng, hiệu quả công việc, mức lương không thể thấp hơn mức tối thiểu do Nhà nước quy định.',
+          D: 'Theo năng suất, chất lượng, hiệu quả công việc do hai bên thỏa thuận trong hợp đồng nhưng không được thấp hơn mức tối thiểu do Nhà nước quy định.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-20',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 20',
+        question: 'Người lao động làm việc vào ban đêm được trả lương như thế nào?',
+        options: {
+          A: 'Được trả thêm ít nhất bằng 10% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
+          B: 'Được trả thêm ít nhất bằng 20% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
+          C: 'Được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
+          D: 'Được trả thêm ít nhất bằng 40% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-21',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 21',
+        question: 'Người lao động làm thêm giờ vào ngày lễ, ngày nghỉ có hưởng lương thì được trả lương như thế nào?',
+        options: {
+          A: 'Ít nhất bằng 150% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
+          B: 'Ít nhất bằng 200% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
+          C: 'Ít nhất bằng 250% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
+          D: 'Ít nhất bằng 300% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-22',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 22',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người lao động (làm công việc trong điều kiện bình thường) có đủ 12 tháng làm việc cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động bao nhiêu ngày?',
+        options: {
+          A: '12 ngày làm việc.',
+          B: '14 ngày làm việc.',
+          C: '16 ngày làm việc.',
+          D: '18 ngày làm việc.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-23',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 23',
+        question: 'Các chế độ bảo hiểm xã hội hiện hành?',
+        options: {
+          A: 'Ốm đau, tai nạn lao động, nghỉ mất sức, thai sản, hưu trí, tử tuất.',
+          B: 'Ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hưu trí, nghỉ mát.',
+          C: 'Nghỉ ốm, nghỉ thai sản, nghỉ mát, tai nạn lao động, nghỉ hưu.',
+          D: 'Ốm đau, tai nạn lao động, bệnh nghề nghiệp, thai sản, hưu trí, tử tuất.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-24',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 24',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, những hình thức xử lý kỷ luật lao động nào?',
+        options: {
+          A: 'Cảnh cáo; kéo dài thời gian nâng lương và sa thải.',
+          B: 'Khiển trách; hạ bậc lương hoặc chuyển sang làm công việc khác có mức lương thấp hơn và sa thải.',
+          C: 'Khiển trách; kéo dài thời hạn nâng lương không quá 06 tháng; cách chức và sa thải.',
+          D: 'Khiển trách; kéo dài thời gian nâng lương không quá sáu tháng hoặc cách chức.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-25',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 25',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, thời hiệu xử lý vi phạm kỷ luật lao động được quy định như thế nào?',
+        options: {
+          A: 'Tối đa là 03 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 06 tháng.',
+          B: 'Tối đa là 03 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 09 tháng.',
+          C: 'Tối đa là 06 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 09 tháng.',
+          D: 'Tối đa là 06 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 12 tháng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-26',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 26',
+        question: 'Thủ tục xem xét kỷ luật lao động:',
+        options: {
+          A: 'Phải ghi thành văn bản, có đại diện công đoàn và cơ quan thương binh xã hội tham dự.',
+          B: 'Phải có hồ sơ xử lý kỷ luật, phải ghi thành văn bản, có đại diện công đoàn tham dự và sự có mặt của đương sự.',
+          C: 'Phải ghi thành văn bản, có mặt đương sự, đại diện công đoàn và cơ quan thương binh xã hội tham dự.',
+          D: 'Phải có mặt đương sự, đại diện công đoàn, đại diện cơ quan thương binh xã hội tham dự.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-27',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 27',
+        question: 'Có mấy loại tranh chấp lao động trong quan hệ giữa người lao động với người sử dụng lao động?',
+        options: {
+          A: 'Hai loại: Tranh chấp lao động cá nhân và tranh chấp lao động tập thể.',
+          B: 'Ba loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động ngành.',
+          C: 'Bốn loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động giản đơn, tranh chấp lao động phức tạp.',
+          D: 'Năm loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động ngành, tranh chấp lao động liên ngành, tranh chấp lao động vùng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-28',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 28',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hình thức hợp đồng bao gồm:',
+        options: {
+          A: 'Hợp đồng lao động phải được giao kết bằng văn bản trong mọi trường hợp.',
+          B: 'Hợp đồng lao động phải được giao kết bằng lời nói trong mọi trường hợp.',
+          C: 'Hợp đồng lao động phải được giao kết bằng văn bản trừ trường hợp công việc tạm thời có thời hạn dưới 01 tháng.',
+          D: 'Hợp đồng lao động phải được giao kết bằng văn bản trừ trường hợp công việc tạm thời có thời hạn dưới 03 tháng.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-29',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 29',
+        question: 'Trong những trường hợp sau, trường hợp nào là đương nhiên chấm dứt hợp đồng lao động?',
+        options: {
+          A: 'Người lao động bị kết án tù giam.',
+          B: 'Người lao động bị tạm giữ, tạm giam.',
+          C: 'Người lao động đi làm nghĩa vụ quân sự.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-30',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 30',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, thời giờ làm việc của người lao động được quy định như sau:',
+        options: {
+          A: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nặng nhọc, độc hại nguy hiểm 6 đến 7 giờ một ngày, hai bên có thể thỏa thuận làm thêm giờ.',
+          B: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nặng nhọc 6 đến 7 giờ một ngày, hai bên có thể thỏa thuận làm thêm giờ nhưng không quá 200 giờ một năm.',
+          C: 'Trong điều kiện độc hại từ 6 đến 7 giờ một ngày, điều kiện bình thường 8 giờ một ngày, điều kiện khác hai bên có thể thỏa thuận nhưng không quá 200 giờ.',
+          D: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nguy hiểm 6 đến 7 giờ một ngày, điều kiện khác thì hai bên thỏa thuận.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-31',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 31',
+        question: 'Thời gian thử việc của người lao động đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ được quy định như thế nào?',
+        options: {
+          A: 'Không quá 180 ngày làm việc.',
+          B: 'Không quá 60 ngày làm việc.',
+          C: 'Không quá 30 ngày làm việc.',
+          D: 'Không quá 06 ngày làm việc.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-32',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 32',
+        question: 'Người lao động làm việc theo ca được nghỉ ít nhất bao nhiêu giờ trước khi chuyển sang ca làm việc khác?',
+        options: {
+          A: '8 giờ.',
+          B: '10 giờ.',
+          C: '12 giờ.',
+          D: '16 giờ.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-33',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 33',
+        question: 'Những công việc nào sau đây không được sử dụng lao động nữ?',
+        options: {
+          A: 'Công việc có ảnh hưởng xấu tới chức năng sinh đẻ và nuôi con theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành.',
+          B: 'Công việc phải ngâm mình thường xuyên dưới nước, nơi ô nhiễm môi trường.',
+          C: 'Công việc làm thường xuyên dưới hầm mỏ.',
+          D: 'Công việc có ảnh hưởng xấu tới chức năng sinh đẻ và nuôi con theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành; công việc phải ngâm mình thường xuyên dưới nước; công việc làm thường xuyên dưới hầm mỏ.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-34',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 34',
+        question: 'Các hình thức xử lý vi phạm pháp luật Lao động đối với người sử dụng lao động:',
+        options: {
+          A: 'Phạt tiền, đình chỉ thu hồi giấy phép, buộc bồi thường, đóng cửa doanh nghiệp, khiển trách.',
+          B: 'Cảnh cáo, phạt tiền, đình chỉ thu hồi giấy phép, đóng cửa doanh nghiệp.',
+          C: 'Đình chỉ thu hồi giấy phép, đóng cửa doanh nghiệp, cảnh cáo, khiển trách, phạt tiền.',
+          D: 'Cảnh cáo, phạt tiền, đình chỉ thu hồi giấy phép, buộc bồi thường thiệt hại, đóng cửa doanh nghiệp.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-35',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 35',
+        question: 'Nguồn thu của quỹ bảo hiểm xã hội:',
+        options: {
+          A: 'Người lao động đóng 10,5% tiền lương, người sử dụng lao động đóng 21,5% tổng quỹ lương, ngân sách Nhà nước, các nguồn thu khác.',
+          B: 'Người lao động đóng tối đa 5% tiền lương, người sử dụng lao động đóng 15% tổng quỹ lương, ngân sách Nhà nước, các nguồn thu khác.',
+          C: 'Người lao động đóng 5% tiền lương, người sử dụng lao động đóng tối đa 15%, các nguồn thu khác.',
+          D: 'Người lao động đóng 5% tiền lương, người sử dụng lao động đóng 15%, ngân sách Nhà nước, các nguồn thu khác.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-36',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 36',
+        question: 'Trường hợp phải ngừng việc, người lao động được trả lương thế nào?',
+        options: {
+          A: 'Nếu do lỗi của người sử dụng lao động thì người lao động được trả đủ lương, nếu do lỗi của người lao động thì hai bên thỏa thuận.',
+          B: 'Nếu do lỗi của người lao động thì người lao động không được trả lương, nếu do lỗi của người sử dụng lao động thì người lao động được trả đủ lương, do khách quan (mất điện, nước...) thì hai bên thỏa thuận.',
+          C: 'Nếu do lỗi của người lao động thì người lao động không được trả lương, do khách quan thì không được hưởng lương.',
+          D: 'Nếu do sự cố điện nước hoặc các nguyên nhân bất khả kháng thì người sử dụng lao động phải trả đủ lương.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-37',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 37',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người sử dụng lao động phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng lao động xác định thời hạn trước khi hợp đồng lao động hết hạn bao nhiêu ngày?',
+        options: {
+          A: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 15 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
+          B: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 30 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
+          C: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 45 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
+          D: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 60 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-38',
+        topic: 3,
+        topicLabel: 'Bài 3: Pháp luật Lao động',
+        qNum: 'Câu 38',
+        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người sử dụng lao động và người lao động đóng bảo hiểm xã hội trong trường hợp nào?',
+        options: {
+          A: 'Loại bắt buộc áp dụng cho tất cả các doanh nghiệp sử dụng 10 lao động trở lên, loại không bắt buộc áp dụng cho các doanh nghiệp từ 10 lao động trở xuống.',
+          B: 'Loại bắt buộc và loại không bắt buộc. Đối với loại bắt buộc thì người sử dụng lao động và người lao động đều phải đóng bảo hiểm.',
+          C: 'Loại bắt buộc và loại không bắt buộc. Đối với loại không bắt buộc thì người lao động tự lo về bảo hiểm.',
+          D: 'Loại bắt buộc có 10 lao động trở lên thì người sử dụng lao động, người lao động phải đóng bảo hiểm; không bắt buộc có 10 lao động trở xuống thì bảo hiểm được tính vào lương, do người lao động tự đóng.'
+        },
+        answer: 'B'
+      },
+
+      // ================= BÀI 4: PHÁP LUẬT PHÒNG, CHỐNG THAM NHŨNG (15 câu) =================
+      {
+        id: 'B4-1',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 1',
+        question: 'Luật Phòng, chống tham nhũng năm 2018 có hiệu lực khi nào?',
+        options: {
+          A: 'Từ ngày 01 tháng 01 năm 2019.',
+          B: 'Từ ngày 01 tháng 7 năm 2019.',
+          C: 'Từ ngày 01 tháng 09 năm 2019.',
+          D: 'Từ ngày 01 tháng 12 năm 2019.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-2',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 2',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, tham nhũng được hiểu như thế nào?',
+        options: {
+          A: 'Tham nhũng là hành vi của một cá nhân đã lợi dụng vị trí công tác của mình để vụ lợi.',
+          B: 'Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.',
+          C: 'Tham nhũng là hành vi vi phạm chế độ công vụ để hưởng lợi bất chính.',
+          D: 'Tham nhũng là hành vi cửa quyền, hách dịch, đòi hỏi, gây khó khăn, phiền hà của người có chức vụ, quyền hạn trong khi thực hiện nhiệm vụ, công vụ.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-3',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 3',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thế nào là vụ lợi?',
+        options: {
+          A: 'Vụ lợi là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó để tham nhũng.',
+          B: 'Vụ lợi là việc công chức lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
+          C: 'Vụ lợi là việc người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
+          D: 'Vụ lợi là hành vi lợi dụng chức vụ, quyền hạn đó để tham nhũng.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-4',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 4',
+        question: 'Chủ thể nào sau đây không được quy định là người có chức vụ, quyền hạn?',
+        options: {
+          A: 'Cán bộ, công chức, viên chức.',
+          B: 'Sĩ quan, quân nhân chuyên nghiệp, công nhân, viên chức quốc phòng trong cơ quan, đơn vị thuộc Quân đội nhân dân.',
+          C: 'Người đại diện phần vốn Nhà nước tại doanh nghiệp.',
+          D: 'Người lao động trong cơ quan, đơn vị, doanh nghiệp.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-5',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 5',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, hành vi nào sau đây không phải là hành vi tham nhũng?',
+        options: {
+          A: 'Tham ô tài sản.',
+          B: 'Nhận hối lộ; đưa hối lộ, môi giới hối lộ để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi.',
+          C: 'Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản.',
+          D: 'Không thực hiện kịp thời trách nhiệm giải trình.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-6',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 6',
+        question: 'Công dân có quyền gì trong công tác phòng, chống tham nhũng?',
+        options: {
+          A: 'Công dân chỉ có quyền phát hiện và báo tin về hành vi tham nhũng.',
+          B: 'Công dân chỉ có quyền giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
+          C: 'Công dân chỉ có quyền phát hiện, kiến nghị với cơ quan Nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
+          D: 'Công dân có quyền phát hiện, phản ánh, tố cáo, tố giác, báo tin về hành vi tham nhũng và được bảo vệ, khen thưởng theo quy định của pháp luật; có quyền kiến nghị với cơ quan nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-7',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 7',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, khi phát hiện có dấu hiệu tham nhũng trong cơ quan, tổ chức, đơn vị thì cán bộ, công chức, viên chức phải báo cáo với ai?',
+        options: {
+          A: 'Báo cáo ngay cho cơ quan thanh tra.',
+          B: 'Báo cáo ngay với người đứng đầu cơ quan, tổ chức, đơn vị đó; trường hợp người đứng đầu cơ quan, tổ chức, đơn vị có liên quan đến hành vi tham nhũng thì phải báo cáo với người đứng đầu cơ quan, tổ chức, đơn vị có thẩm quyền quản lý cán bộ.',
+          C: 'Báo cáo ngay cho cơ quan cảnh sát điều tra.',
+          D: 'Báo cáo ngay cho lãnh đạo trực tiếp của mình.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-8',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 8',
+        question: 'Trong phòng chống tham nhũng, công tác kiểm tra của cơ quan, tổ chức, đơn vị bao gồm những hình thức nào?',
+        options: {
+          A: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng.',
+          B: 'Chỉ kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
+          C: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng; kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
+          D: 'Kiểm tra thường xuyên và kiểm tra đột xuất.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-9',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 9',
+        question: 'Khi phát hiện có hành vi tham nhũng, người đứng đầu cơ quan quản lý Nhà nước phải làm gì?',
+        options: {
+          A: 'Kịp thời xử lý theo thẩm quyền hoặc báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
+          B: 'Kịp thời xử lý theo thẩm quyền.',
+          C: 'Báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
+          D: 'Họp cơ quan và xử lý nội bộ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-10',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 10',
+        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định, việc xử lý tài sản tham nhũng như thế nào?',
+        options: {
+          A: 'Tài sản tham nhũng phải được thu hồi theo quy định của pháp luật.',
+          B: 'Tài sản tham nhũng phải được trả lại cho chủ sở hữu, người quản lý hợp pháp theo quy định của pháp luật.',
+          C: 'Tài sản tham nhũng phải được tịch thu theo quy định của pháp luật.',
+          D: 'Tài sản tham nhũng phải được thu hồi, trả lại cho chủ sở hữu, người quản lý hợp pháp hoặc tịch thu theo quy định của pháp luật.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-11',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 11',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người kê khai tài sản, thu nhập phải có nghĩa vụ gì?',
+        options: {
+          A: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình.',
+          B: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng.',
+          C: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, con chưa thành niên.',
+          D: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng, con chưa thành niên.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-12',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 12',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người đứng đầu, cấp phó của người đứng đầu cơ quan, tổ chức, đơn vị không được bố trí những người nào giữ chức vụ quản lý về tổ chức nhân sự, kế toán, làm thủ quỹ, thủ kho trong cơ quan, tổ chức, đơn vị hoặc giao dịch, mua bán hàng hóa, dịch vụ, ký kết hợp đồng cho cơ quan, tổ chức, đơn vị đó?',
+        options: {
+          A: 'Vợ hoặc chồng.',
+          B: 'Vợ hoặc chồng, bố, mẹ, con, anh, chị, em ruột.',
+          C: 'Bố, mẹ, con, anh, chị, em ruột.',
+          D: 'Bố, mẹ, con, anh, chị, em vợ.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-13',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 13',
+        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định việc tặng quà của cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được hiểu như thế nào?',
+        options: {
+          A: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn không được sử dụng tài chính công, tài sản công làm quà tặng, trừ trường hợp tặng quà vì mục đích từ thiện, đối ngoại và trong trường hợp cần thiết khác theo quy định của pháp luật.',
+          B: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng vì mục đích từ thiện và đối ngoại.',
+          C: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng.',
+          D: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn tuyệt đối không được sử dụng tài chính công, tài sản công làm quà tặng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-14',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 14',
+        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thời hạn định kỳ chuyển đổi vị trí công tác là bao nhiêu năm?',
+        options: {
+          A: 'Từ đủ 02 năm đến 05 năm theo đặc thù của từng ngành, lĩnh vực.',
+          B: 'Từ đủ 03 năm đến 06 năm theo đặc thù của từng ngành, lĩnh vực.',
+          C: 'Từ đủ 04 năm đến 07 năm theo đặc thù của từng ngành, lĩnh vực.',
+          D: 'Từ đủ 05 năm đến 08 năm theo đặc thù của từng ngành, lĩnh vực.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-15',
+        topic: 4,
+        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
+        qNum: 'Câu 15',
+        question: 'Tài sản, thu nhập phải kê khai bao gồm những gì?',
+        options: {
+          A: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên.',
+          B: 'Chỉ kê khai quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng.',
+          C: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên; tài sản, tài khoản ở nước ngoài; tổng thu nhập giữa 02 lần kê khai.',
+          D: 'Chỉ kê khai tài sản, tài khoản ở nước ngoài.'
+        },
+        answer: 'C'
+      },
+
+      // ================= BÀI 5: PHÁP LUẬT BẢO VỆ QUYỀN LỢI NGƯỜI TIÊU DÙNG (7 câu) =================
+      {
+        id: 'B5-1',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 1',
+        question: 'Luật Bảo vệ quyền lợi người tiêu dùng 2023 đã được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam khóa XV, kỳ họp thứ 5 thông qua ngày tháng năm nào?',
+        options: {
+          A: 'Ngày 20/06/2023.',
+          B: 'Ngày 01/07/2024.',
+          C: 'Ngày 20/07/2023.',
+          D: 'Ngày 20/08/2013.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B5-2',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 2',
+        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, nguyên tắc bảo vệ quyền lợi người tiêu dùng được quy định bao gồm:',
+        options: {
+          A: 'Bảo vệ quyền lợi người tiêu dùng là trách nhiệm của Nhà nước, tổ chức, cá nhân và toàn xã hội.',
+          B: 'Quyền, lợi ích hợp pháp của người tiêu dùng được công nhận, tôn trọng, bảo đảm và bảo vệ theo quy định của pháp luật.',
+          C: 'Bảo vệ quyền lợi người tiêu dùng phải được chủ động thực hiện kịp thời, công bằng, minh bạch, đúng pháp luật.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-3',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 3',
+        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, người tiêu dùng là những ai?',
+        options: {
+          A: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân.',
+          B: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của gia đình.',
+          C: 'Người tiêu dùng là người mua, sử dụng sản phẩm, hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, cơ quan, tổ chức và không vì mục đích thương mại.',
+          D: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của tổ chức.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B5-4',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 4',
+        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, quyền của người tiêu dùng được quy định như thế nào?',
+        options: {
+          A: 'Được bảo đảm an toàn tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, bảo vệ thông tin, quyền, lợi ích hợp pháp khác khi tham gia giao dịch, sử dụng sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh cung cấp.',
+          B: 'Được cung cấp hóa đơn, chứng từ, tài liệu liên quan đến giao dịch; thông tin kịp thời, chính xác, đầy đủ về sản phẩm, hàng hóa, dịch vụ, nội dung giao dịch, nguồn gốc, xuất xứ sản phẩm, hàng hóa, dịch vụ và về tổ chức, cá nhân kinh doanh.',
+          C: 'Lựa chọn sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh theo nhu cầu, điều kiện thực tế của mình; quyết định tham gia hoặc không tham gia giao dịch; thỏa thuận các nội dung giao dịch với tổ chức, cá nhân kinh doanh; được cung cấp sản phẩm, hàng hóa, dịch vụ đúng với nội dung đã giao kết.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-5',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 5',
+        question: 'Theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, người tiêu dùng có nghĩa vụ gì?',
+        options: {
+          A: 'Kiểm tra sản phẩm, hàng hóa trước khi nhận theo quy định của pháp luật; lựa chọn tiêu dùng sản phẩm, hàng hóa có nguồn gốc, xuất xứ rõ ràng.',
+          B: 'Tiêu dùng không vi phạm pháp luật, không trái với thuần phong mỹ tục và đạo đức xã hội, không xâm phạm đến lợi ích quốc gia, dân tộc, lợi ích công cộng, không gây nguy hại đến tính mạng, sức khỏe, tài sản của mình và của người khác.',
+          C: 'Chịu trách nhiệm về việc cung cấp không chính xác hoặc không đầy đủ về thông tin liên quan đến giao dịch giữa người tiêu dùng và tổ chức, cá nhân kinh doanh theo quy định của pháp luật.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-6',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 6',
+        question: 'Khi giao dịch, sử dụng hàng hóa, dịch vụ, người tiêu dùng được quyền cung cấp những thông tin nào?',
+        options: {
+          A: 'Được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ.',
+          B: 'Được quyền cung cấp nội dung giao dịch hàng hóa, dịch vụ; nguồn gốc, xuất xứ hàng hóa.',
+          C: 'Câu A, B đều đúng.',
+          D: 'Câu A, B đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B5-7',
+        topic: 5,
+        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
+        qNum: 'Câu 7',
+        question: 'Luật Bảo vệ quyền lợi người tiêu dùng quy định về trách nhiệm của tổ chức, cá nhân kinh doanh với người tiêu dùng trong giao dịch trên không gian mạng:',
+        options: {
+          A: 'Xây dựng, công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng, trong đó phân định rõ trách nhiệm của các bên tham gia giao dịch.',
+          B: 'Cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu.',
+          C: 'Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán.',
+          D: 'Cả A và B đều đúng.'
+        },
+        answer: 'D'
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Hàm trộn mảng Fisher-Yates (không làm biến đổi mảng gốc)
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
-  }
-  // Scroll modal body to top
-  body.scrollTop = 0;
-}
 
-function closeViewModal() {
-  document.getElementById('viewModal').classList.remove('show');
-  document.body.style.overflow = '';
-  currentLesson = null;
-}
+    // Tạo bản trình bày câu hỏi: ở chế độ luyện thi thì trộn cả thứ tự câu và thứ tự 4 đáp án,
+    // đồng thời gắn cờ isCorrect theo nội dung đáp án đúng gốc.
+    function buildQuizSessionQuestions(baseList) {
+      const shuffledQuestions = shuffleArray(baseList);
+      return shuffledQuestions.map(q => {
+        const correctOriginalText = q.options[q.answer];
+        const rawEntries = LETTERS.map(origKey => ({
+          text: q.options[origKey],
+          isCorrect: q.options[origKey] === correctOriginalText
+        }));
+        const shuffledEntries = shuffleArray(rawEntries);
+        const mappedOptions = shuffledEntries.map((entry, idx) => ({
+          letter: LETTERS[idx],
+          text: entry.text,
+          isCorrect: entry.isCorrect
+        }));
+        return {
+          ...q,
+          shuffledOptions: mappedOptions
+        };
+      });
+    }
 
-function closeModal(e) {
-  if (e.target.id === 'viewModal') closeViewModal();
-}
-
-// ============ ESSAY ============
-function toggleAnswer(i) {
-  const el = document.getElementById('ans-' + i);
-  const btn = el.previousElementSibling;
-  el.classList.toggle('show');
-  btn.textContent = el.classList.contains('show') ? '🙈 Ẩn đáp án' : '👁️ Xem đáp án';
-}
-
-// ============ QUIZ ============
-function selectQuizOption(qIdx, optIdx) {
-  const state = window.quizState[currentLesson.id];
-  if (state.answered.has(qIdx)) return;
-  state.answered.add(qIdx);
-
-  const item = currentLesson.quiz[qIdx];
-  const isCorrect = optIdx === item.correct;
-
-  document.querySelectorAll(`[id^="opt-${currentLesson.id}-${qIdx}-"]`).forEach(el => {
-    el.classList.add('disabled');
-    el.querySelector('input').disabled = true;
-  });
-
-  document.getElementById(`opt-${currentLesson.id}-${qIdx}-${optIdx}`).classList.add(isCorrect ? 'correct' : 'wrong');
-  document.getElementById(`opt-${currentLesson.id}-${qIdx}-${item.correct}`).classList.add('correct');
-  document.getElementById(`exp-${currentLesson.id}-${qIdx}`).classList.add('show');
-
-  const progress = document.getElementById(`progress-${currentLesson.id}`);
-  if (progress) progress.style.width = (state.answered.size / currentLesson.quiz.length * 100) + '%';
-}
-
-function submitLessonQuiz() {
-  const state = window.quizState[currentLesson.id];
-  let score = 0;
-  currentLesson.quiz.forEach((item, i) => {
-    const sel = document.querySelector(`input[name="q-${currentLesson.id}-${i}"]:checked`);
-    if (sel && parseInt(sel.value) === item.correct) score++;
-  });
-
-  const result = document.getElementById(`result-${currentLesson.id}`);
-  result.classList.add('show');
-  document.getElementById(`score-${currentLesson.id}`).textContent = `${score}/${currentLesson.quiz.length}`;
-
-  const percent = (score / currentLesson.quiz.length) * 100;
-  let fb = '';
-  if (percent >= 90) fb = '🏆 Xuất sắc!';
-  else if (percent >= 70) fb = '👍 Khá tốt!';
-  else if (percent >= 50) fb = '📖 Cần ôn thêm.';
-  else fb = '💪 Hãy đọc lại lý thuyết!';
-  document.getElementById(`feedback-${currentLesson.id}`).textContent = fb;
-
-  const bestKey = 'best_' + currentLesson.id;
-  const best = parseInt(localStorage.getItem(bestKey) || '0');
-  if (score > best) {
-    localStorage.setItem(bestKey, score);
-    document.getElementById(`best-${currentLesson.id}`).textContent = `🎉 Kỷ lục mới: ${score}/${currentLesson.quiz.length}`;
-  } else {
-    document.getElementById(`best-${currentLesson.id}`).textContent = `📈 Cao nhất: ${best}/${currentLesson.quiz.length}`;
-  }
-
-  result.scrollIntoView({ behavior: 'smooth' });
-}
-
-function resetLessonQuiz() {
-  window.quizState[currentLesson.id] = { answered: new Set(), correct: 0 };
-  renderModalContent();
-}
-
-// ============ MODAL THÊM BÀI ============
-function openAddModal() {
-  document.getElementById('addModal').classList.add('show');
-  document.body.style.overflow = 'hidden';
-  // Clear form
-  ['newTitle','newDesc','newContent','newEssay','newQuiz'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('newIcon').value = '📚';
-}
-
-function closeAddModal(e) {
-  if (e && e.target.id !== 'addModal') return;
-  document.getElementById('addModal').classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-function saveNewLesson() {
-  const title = document.getElementById('newTitle').value.trim();
-  const desc = document.getElementById('newDesc').value.trim();
-  const icon = document.getElementById('newIcon').value.trim() || '📚';
-  const content = document.getElementById('newContent').value.trim();
-  const essayRaw = document.getElementById('newEssay').value.trim();
-  const quizRaw = document.getElementById('newQuiz').value.trim();
-
-  if (!title) {
-    showToast('⚠️ Vui lòng nhập tiêu đề!');
-    return;
-  }
-
-  // Parse essay
-  const essay = essayRaw ? essayRaw.split('\n').filter(l => l.trim()).map(line => {
-    const parts = line.split('|').map(s => s.trim());
-    return { q: parts[0] || '', a: parts[1] || '' };
-  }) : [];
-
-  // Parse quiz
-  const quiz = quizRaw ? quizRaw.split('\n').filter(l => l.trim()).map(line => {
-    const parts = line.split('|').map(s => s.trim());
-    const correctLetter = (parts[5] || 'A').toUpperCase();
-    const correctIdx = 'ABCD'.indexOf(correctLetter);
-    return {
-      q: parts[0] || '',
-      options: [parts[1] || '', parts[2] || '', parts[3] || '', parts[4] || ''],
-      correct: correctIdx >= 0 ? correctIdx : 0,
-      explain: parts[6] || ''
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      selectedTopic: 'all',
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      quizSession: []
     };
-  }) : [];
 
-  const newLesson = {
-    id: 'bai' + Date.now(),
-    icon,
-    title,
-    desc,
-    content: content || '<p>Chưa có nội dung lý thuyết.</p>',
-    essay,
-    quiz,
-    visible: true
-  };
+    const questionsContainer = document.getElementById('questionsContainer');
+    const topicTabsContainer = document.getElementById('topicTabs');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const modeReviewBtn = document.getElementById('modeReviewBtn');
+    const modeQuizBtn = document.getElementById('modeQuizBtn');
+    const quizStatsBar = document.getElementById('quizStatsBar');
+    const statAnswered = document.getElementById('statAnswered');
+    const statCorrect = document.getElementById('statCorrect');
+    const statWrong = document.getElementById('statWrong');
+    const progressBar = document.getElementById('progressBar');
+    const shuffleQuizBtn = document.getElementById('shuffleQuizBtn');
+    const resetQuizBtn = document.getElementById('resetQuizBtn');
+    const resultCountText = document.getElementById('resultCountText');
+    const emptyState = document.getElementById('emptyState');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeLabel = document.getElementById('themeLabel');
 
-  lessons.push(newLesson);
-  saveLessons();
-  renderLessons();
-  closeAddModal();
-  showToast('✅ Đã thêm bài tập mới!');
-}
+    function syncThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeLabel.textContent = isDark ? 'Giao diện Sáng' : 'Giao diện Tối';
+    }
 
-// ============ TOAST ============
-let toastTimer;
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-}
+    function initTheme() {
+      const savedTheme = localStorage.getItem('law_quiz_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      syncThemeLabel();
+    }
 
-// ============ SCROLL ============
-function scrollToLessons() {
-  document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' });
-}
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('law_quiz_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      syncThemeLabel();
+    });
 
-// ============ INIT ============
-renderLessons();
-</script>
+    function renderTopicTabs() {
+      topicTabsContainer.innerHTML = TOPICS.map(t => {
+        const isActive = state.selectedTopic === t.id;
+        return `<button type="button" data-topic="${t.id}" class="topic-tab ${isActive ? 'active' : ''}">${t.name}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.topic-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-topic');
+          state.selectedTopic = val === 'all' ? 'all' : Number(val);
+          if (state.mode === 'quiz') {
+            startNewQuizSession();
+          } else {
+            renderTopicTabs();
+            renderQuestions();
+          }
+        });
+      });
+    }
+
+    function getSourceListForCurrentMode() {
+      if (state.mode === 'quiz') {
+        return state.quizSession;
+      }
+      return QUESTIONS.map(q => ({
+        ...q,
+        shuffledOptions: LETTERS.map(letter => ({
+          letter,
+          text: q.options[letter],
+          isCorrect: letter === q.answer
+        }))
+      }));
+    }
+
+    function getFilteredQuestions() {
+      const keyword = state.searchQuery.trim().toLowerCase();
+      const source = getSourceListForCurrentMode();
+      return source.filter(item => {
+        const matchTopic = state.selectedTopic === 'all' || item.topic === state.selectedTopic;
+        if (!matchTopic) return false;
+        if (!keyword) return true;
+
+        const inQuestion = item.question.toLowerCase().includes(keyword) || item.qNum.toLowerCase().includes(keyword);
+        const inOptions = item.shuffledOptions.some(opt => opt.text.toLowerCase().includes(keyword));
+        return inQuestion || inOptions;
+      });
+    }
+
+    function startNewQuizSession() {
+      state.userAnswers = {};
+      state.quizSession = buildQuizSessionQuestions(QUESTIONS);
+      renderTopicTabs();
+      renderQuestions();
+    }
+
+    function updateQuizStats(filteredList) {
+      const total = filteredList.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredList.forEach(q => {
+        const userLetter = state.userAnswers[q.id];
+        if (userLetter) {
+          answered++;
+          const chosenOpt = q.shuffledOptions.find(o => o.letter === userLetter);
+          if (chosenOpt && chosenOpt.isCorrect) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      statAnswered.textContent = `${answered}/${total}`;
+      statCorrect.textContent = correct;
+      statWrong.textContent = wrong;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      resultCountText.textContent = `Đang hiển thị ${filtered.length} câu hỏi`;
+
+      if (state.mode === 'quiz') {
+        updateQuizStats(filtered);
+      }
+
+      if (filtered.length === 0) {
+        questionsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const isReview = state.mode === 'review';
+
+      questionsContainer.innerHTML = filtered.map((q, index) => {
+        const userChoice = state.userAnswers[q.id];
+
+        const optionsHtml = q.shuffledOptions.map(opt => {
+          const isUserSelected = userChoice === opt.letter;
+          let extraClass = '';
+          let tagHtml = '';
+
+          if (isReview) {
+            if (opt.isCorrect) {
+              extraClass = 'correct';
+              tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
+            } else {
+              extraClass = 'dimmed';
+            }
+          } else {
+            extraClass = 'interactive';
+            if (userChoice) {
+              if (opt.isCorrect) {
+                extraClass = 'correct';
+                tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
+              } else if (isUserSelected && !opt.isCorrect) {
+                extraClass = 'wrong';
+                tagHtml = `<span class="opt-tag">✕ Bạn chọn</span>`;
+              } else {
+                extraClass = 'dimmed';
+              }
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              data-qid="${q.id}"
+              data-opt="${opt.letter}"
+              ${isReview ? 'disabled' : ''}
+              class="opt-btn ${extraClass}"
+            >
+              <span class="opt-letter">${opt.letter}</span>
+              <span class="opt-text">${opt.text}</span>
+              ${tagHtml}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="q-card">
+            <div class="q-header">
+              <span class="q-badge">${q.topicLabel}</span>
+              <span class="q-index">#${index + 1}</span>
+            </div>
+            <h2 class="q-title">
+              <span class="q-num">${q.qNum}:</span>${q.question}
+            </h2>
+            <div class="options-list">
+              ${optionsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (!isReview) {
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qId = btn.getAttribute('data-qid');
+            const optLetter = btn.getAttribute('data-opt');
+            state.userAnswers[qId] = optLetter;
+            renderQuestions();
+          });
+        });
+      }
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      if (newMode === 'review') {
+        modeReviewBtn.classList.add('active');
+        modeQuizBtn.classList.remove('active');
+        quizStatsBar.classList.add('hidden');
+        renderQuestions();
+      } else {
+        modeQuizBtn.classList.add('active');
+        modeReviewBtn.classList.remove('active');
+        quizStatsBar.classList.remove('hidden');
+        startNewQuizSession();
+      }
+    }
+
+    modeReviewBtn.addEventListener('click', () => setMode('review'));
+    modeQuizBtn.addEventListener('click', () => setMode('quiz'));
+
+    shuffleQuizBtn.addEventListener('click', () => {
+      startNewQuizSession();
+    });
+
+    resetQuizBtn.addEventListener('click', () => {
+      state.userAnswers = {};
+      renderQuestions();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      state.selectedTopic = 'all';
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      if (state.mode === 'quiz') {
+        startNewQuizSession();
+      } else {
+        renderTopicTabs();
+        renderQuestions();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderTopicTabs();
+      renderQuestions();
+    });
+  </script>
 </body>
 </html>
