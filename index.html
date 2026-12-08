@@ -3,81 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trắc Nghiệm Pháp Luật Đại Cương</title>
+  <title>Ôn Tập Trắc Nghiệm</title>
   <style>
-    /* CSS độc lập không phụ thuộc thư viện ngoài, chạy tốt trên GitHub Pages */
+    /* =======================================================================
+       BIẾN MÀU GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
+       ======================================================================= */
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f7fb;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
+      --surface-2: #f1f3f8;
+      --text: #111827;
+      --text-muted: #525866;
+      --border: #dfe3ec;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
       --success-bg: #ecfdf5;
       --success-border: #10b981;
       --success-text: #047857;
       --danger-bg: #fff1f2;
       --danger-border: #f43f5e;
       --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
     }
 
     html.dark {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #1e293b;
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1d2330;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #6366f1;
-      --primary-hover: #818cf8;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --success-bg: rgba(16, 185, 129, 0.14);
+      --text-muted: #9ca3af;
+      --border: #2a3140;
+      --primary: #ef4444;
+      --primary-hover: #f87171;
+      --primary-soft: rgba(239, 68, 68, 0.16);
+      --accent: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --success-bg: rgba(16, 185, 129, 0.15);
       --success-border: #10b981;
       --success-text: #34d399;
-      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-bg: rgba(244, 63, 94, 0.15);
       --danger-border: #f43f5e;
       --danger-text: #fb7185;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
+    /* =======================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH TRÊN CÙNG (MOBILE-FIRST)
+       ======================================================================= */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding-top: env(safe-area-inset-top);
     }
 
     .container {
-      max-width: 980px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
     }
 
     .header-inner {
-      padding: 14px 0;
+      padding: 10px 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 14px 0;
+        gap: 10px;
+      }
     }
 
     .header-top {
@@ -85,80 +128,129 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-icon {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .brand h1 {
+        font-size: 18px;
+      }
     }
 
     .controls-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+      }
     }
 
     .mode-switch {
-      display: inline-grid;
+      display: grid;
       grid-template-columns: 1fr 1fr;
-      padding: 4px;
+      flex: 1;
+      padding: 3px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        flex: initial;
+        padding: 4px;
+      }
     }
 
     .mode-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 14px;
+      padding: 9px 10px;
+      min-height: 44px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mode-btn {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 13px;
+      }
     }
 
     .mode-btn.active {
       background: var(--surface);
       color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 9px 12px;
+      min-height: 44px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 13px;
+      }
     }
 
     .icon-btn:hover {
@@ -166,6 +258,9 @@
       color: var(--primary);
     }
 
+    /* =======================================================================
+       Ô TÌM KIẾM & BỘ LỌC PHẦN / BÀI HỌC
+       ======================================================================= */
     .search-wrap {
       position: relative;
       width: 100%;
@@ -173,14 +268,22 @@
 
     .search-input {
       width: 100%;
-      padding: 10px 38px 10px 38px;
+      min-height: 44px;
+      padding: 10px 42px 10px 38px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        font-size: 14px;
+        min-height: 40px;
+      }
     }
 
     .search-input:focus {
@@ -200,39 +303,57 @@
 
     .clear-btn {
       position: absolute;
-      right: 10px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px;
-      display: flex;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
     }
 
     .topic-tabs {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 4px;
       scrollbar-width: none;
     }
 
-    .topic-tabs::-webkit-scrollbar { display: none; }
+    .topic-tabs::-webkit-scrollbar {
+      display: none;
+    }
 
     .topic-tab {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 8px 13px;
+      min-height: 42px;
+      border-radius: 11px;
+      font-size: 12.5px;
       font-weight: 500;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .topic-tab {
+        padding: 7px 14px;
+        min-height: 36px;
+        font-size: 13px;
+      }
     }
 
     .topic-tab.active {
@@ -242,40 +363,83 @@
       font-weight: 600;
     }
 
+    /* =======================================================================
+       THANH THỐNG KÊ CHẾ ĐỘ LUYỆN THI
+       ======================================================================= */
     .quiz-bar {
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
     }
 
     .quiz-stats {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12.5px;
       font-weight: 600;
     }
 
-    .stat-correct { color: var(--success-text); }
-    .stat-wrong { color: var(--danger-text); }
+    @media (min-width: 640px) {
+      .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
+
+    .stat-rate {
+      color: var(--primary);
+    }
 
     .quiz-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-actions {
+        width: auto;
+      }
     }
 
     .progress-track {
-      width: 130px;
+      flex: 1 1 100%;
       height: 8px;
       border-radius: 999px;
       background: var(--surface-2);
       overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .progress-track {
+        flex: 0 0 110px;
+      }
     }
 
     .progress-fill {
@@ -286,15 +450,26 @@
     }
 
     .btn-shuffle {
+      flex: 1;
       border: 1px solid var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-shuffle {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
     }
 
     .btn-shuffle:hover {
@@ -302,44 +477,97 @@
       color: #ffffff;
     }
 
-    .btn-reset {
-      border: 1px solid var(--danger-border);
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      padding: 7px 12px;
-      border-radius: 10px;
+    .btn-wrong-retry {
+      flex: 1;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
+    @media (min-width: 768px) {
+      .btn-wrong-retry {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-wrong-retry:hover {
+      background: var(--warn-border);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =======================================================================
+       NỘI DUNG CÂU HỎI & PHƯƠNG ÁN TRẢ LỜI
+       ======================================================================= */
     main {
       flex: 1;
-      padding: 24px 0 36px;
+      padding: 16px 0 32px;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding: 22px 0 36px;
+      }
     }
 
     .meta-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .meta-bar {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
     }
 
     .questions-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .questions-list {
+        gap: 16px;
+      }
     }
 
     .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      border-radius: 15px;
+      padding: 15px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (min-width: 640px) {
+      .q-card {
+        border-radius: 16px;
+        padding: 20px;
+      }
     }
 
     .q-header {
@@ -348,28 +576,50 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .q-badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       background: var(--primary-soft);
       color: var(--primary);
     }
 
+    .q-badge.part-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .q-index {
       font-size: 12px;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     .q-title {
-      margin: 0 0 16px;
-      font-size: 16px;
+      margin: 0 0 14px;
+      font-size: 15px;
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
     }
 
     .q-num {
@@ -378,33 +628,83 @@
       margin-right: 4px;
     }
 
+    .passage-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .passage-quote {
+      margin: 0;
+      font-style: italic;
+    }
+
+    .passage-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .passage-source {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: right;
+    }
+
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        gap: 10px;
+      }
     }
 
     .opt-btn {
       width: 100%;
+      min-height: 48px;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .opt-btn {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 12px;
+      }
     }
 
     .opt-btn.interactive {
       cursor: pointer;
     }
 
-    .opt-btn.interactive:hover {
+    .opt-btn.interactive:hover,
+    .opt-btn.interactive:active {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
@@ -430,6 +730,8 @@
     .opt-letter {
       width: 28px;
       height: 28px;
+      min-width: 28px;
+      min-height: 28px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -455,22 +757,162 @@
     }
 
     .opt-text {
-      flex: 1;
+      flex: 1 1 calc(100% - 42px);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .opt-text {
+        flex: 1;
+      }
     }
 
     .opt-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
-      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      margin-left: 38px;
     }
 
-    .opt-btn.correct .opt-tag { color: var(--success-text); }
-    .opt-btn.wrong .opt-tag { color: var(--danger-text); }
+    @media (min-width: 640px) {
+      .opt-tag {
+        font-size: 12px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
+    }
+
+    /* Phần II: Câu hỏi Đúng - Sai */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .tf-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        gap: 14px;
+      }
+    }
+
+    .tf-row.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .tf-row.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .tf-statement {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .tf-key {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .tf-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-pill {
+      flex: 1;
+      min-width: 78px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .tf-pill {
+        flex: initial;
+        min-height: 38px;
+        padding: 6px 14px;
+      }
+    }
+
+    .tf-pill.interactive:hover,
+    .tf-pill.interactive:active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tf-pill:disabled {
+      cursor: default;
+    }
+
+    .tf-pill.pill-correct {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .tf-pill.pill-wrong {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .tf-pill.pill-dimmed {
+      opacity: 0.55;
+    }
 
     .empty-state {
       text-align: center;
-      padding: 56px 20px;
+      padding: 44px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -481,36 +923,41 @@
       border: none;
       background: var(--primary);
       color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    /* =======================================================================
+       CHÂN TRANG CHỈ GIỮ NÚT LÊN ĐẦU TRANG
+       ======================================================================= */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 18px 0;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
+      padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
     }
 
     .top-link {
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--primary);
+      border-radius: 11px;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 13px;
+      min-height: 44px;
+      padding: 9px 18px;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
   </style>
 </head>
@@ -520,18 +967,18 @@
     <div class="container header-inner">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-icon">
+          <div class="brand-icon" aria-hidden="true">
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
           </div>
-          <h1>Trắc Nghiệm Pháp Luật Đại Cương</h1>
+          <h1>Ôn Tập Trắc Nghiệm</h1>
         </div>
 
         <div class="controls-row">
           <div class="mode-switch">
-            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập</button>
-            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi</button>
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập (Xem đáp án)</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi (Ngẫu nhiên)</button>
           </div>
 
           <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
@@ -540,7 +987,7 @@
         </div>
       </div>
 
-      <div class="search-wrap">
+      <div id="searchWrap" class="search-wrap">
         <span class="search-icon">
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -550,7 +997,7 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="Tìm kiếm từ khóa câu hỏi hoặc nội dung đáp án..."
+          placeholder="Tìm kiếm từ khóa câu hỏi, tư liệu hoặc đáp án..."
         />
         <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
       </div>
@@ -562,14 +1009,15 @@
           <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
           <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
           <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+          <span class="stat-rate">Tỷ lệ đúng: <strong id="statRate">0%</strong></span>
         </div>
 
         <div class="quiz-actions">
           <div class="progress-track">
             <div id="progressBar" class="progress-fill"></div>
           </div>
-          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Đảo / Random lại</button>
-          <button id="resetQuizBtn" type="button" class="btn-reset">Làm lại bài</button>
+          <button id="retryWrongBtn" type="button" class="btn-wrong-retry" disabled>Ôn lại các câu làm sai (0)</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Làm lại (Xáo trộn mới)</button>
         </div>
       </div>
     </div>
@@ -578,1216 +1026,691 @@
   <main>
     <div class="container">
       <div class="meta-bar">
-        <p id="resultCountText" style="margin:0;">Đang hiển thị 76 câu hỏi</p>
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
+        <span id="wrongModeBanner" class="hidden" style="color:var(--warn-text);font-weight:600;">Đang làm lại các câu trả lời sai</span>
       </div>
 
       <div id="questionsContainer" class="questions-list"></div>
 
       <div id="emptyState" class="empty-state hidden">
         <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
-        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại bài học khác.</div>
-        <button id="resetFilterBtn" type="button" class="empty-btn">Xóa bộ lọc</button>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại chủ đề khác.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại bộ lọc</button>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>Ngân hàng câu hỏi trắc nghiệm Pháp luật Việt Nam</span>
-      <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
-    </div>
+    <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
   </footer>
 
   <script>
-    // ==========================================
-    // CƠ SỞ DỮ LIỆU CÂU HỎI ĐẦY ĐỦ 5 BÀI (76 CÂU)
-    // ==========================================
-    const TOPICS = [
-      { id: 'all', name: 'Tất cả (76)', shortName: 'Tất cả' },
-      { id: 1, name: 'Bài 1: Nhà nước & Pháp luật (15)', shortName: 'Bài 1: Nhà nước & PL' },
-      { id: 2, name: 'Bài 2: Hiến pháp (15)', shortName: 'Bài 2: Hiến pháp' },
-      { id: 3, name: 'Bài 3: Pháp luật Lao động (24)', shortName: 'Bài 3: Luật Lao động' },
-      { id: 4, name: 'Bài 4: Phòng, chống tham nhũng (15)', shortName: 'Bài 4: PCTN' },
-      { id: 5, name: 'Bài 5: Bảo vệ NTD (7)', shortName: 'Bài 5: Bảo vệ NTD' }
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU 40 CÂU HỎI ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 12 (PHẦN I & PHẦN II)
+    // =========================================================================
+    const QUESTIONS = [
+      // ----------------- PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (32 CÂU) -----------------
+      {
+        id: 'P1-1',
+        part: 1,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 1 (Bài 6)',
+        question: 'Sự kiện quốc tế nào sau đây tạo ra thời cơ khách quan thuận lợi để nhân dân Việt Nam vùng lên Tổng khởi nghĩa giành chính quyền vào tháng 8 năm 1945?',
+        options: {
+          A: 'Phát xít Đức đầu hàng quân Đồng minh không điều kiện.',
+          B: 'Quân phiệt Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.',
+          C: 'Hồng quân Liên Xô mở chiến dịch công phá thủ đô Béc-lin.',
+          D: 'Quân đội Trung Hoa Dân quốc tiến vào miền Bắc Việt Nam.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-2',
+        part: 1,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 2 (Bài 6)',
+        question: 'Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp tại Tân Trào (Tuyên Quang) từ ngày 14 đến ngày 15-8-1945 đã thông qua quyết định quan trọng nào?',
+        options: {
+          A: 'Phát động cao trào kháng Nhật cứu nước trên cả nước.',
+          B: 'Thành lập Ủy ban Dân tộc Giải phóng Việt Nam.',
+          C: 'Phát động Tổng khởi nghĩa giành chính quyền trong cả nước.',
+          D: 'Thông qua đường lối kháng chiến toàn dân, toàn diện.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-3',
+        part: 1,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 3 (Bài 6)',
+        question: 'Trong Cách mạng tháng Tám năm 1945, thắng lợi ở những đô thị lớn nào có ý nghĩa quyết định đối với sự thành công của Tổng khởi nghĩa trên phạm vi cả nước?',
+        options: {
+          A: 'Hà Nội, Huế, Sài Gòn.',
+          B: 'Hải Phòng, Đà Nẵng, Cần Thơ.',
+          C: 'Thái Nguyên, Bắc Giang, Hải Dương.',
+          D: 'Vinh, Quy Nhơn, Nha Trang.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-4',
+        part: 1,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 4 (Bài 6)',
+        question: 'Nguyên nhân chủ quan mang tính quyết định nhất làm nên thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam là',
+        options: {
+          A: 'tinh thần đoàn kết chiến đấu của nhân dân ba nước Đông Dương.',
+          B: 'sự ủng hộ và giúp đỡ trực tiếp về vũ khí của phe Đồng minh.',
+          C: 'truyền thống yêu nước nồng nàn của các tầng lớp địa chủ phong kiến.',
+          D: 'sự lãnh đạo sáng suốt của Đảng Cộng sản Đông Dương, đứng đầu là Hồ Chí Minh.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-5',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 5 (Bài 7)',
+        question: 'Sau Cách mạng tháng Tám năm 1945, thực dân Pháp đã có hành động nào nhằm quay trở lại xâm lược Việt Nam lần thứ hai?',
+        options: {
+          A: 'Đổ bộ quân trực tiếp lên cảng Hải Phòng và đánh chiếm Hà Nội.',
+          B: 'Gửi tối hậu thư đòi giải tán lực lượng tự vệ chiến đấu ở Bắc Bộ.',
+          C: 'Ký với Chính phủ Trung Hoa Dân quốc Hiệp ước Hoa - Pháp.',
+          D: 'Nổ súng đánh chiếm trụ sở Ủy ban nhân dân Nam Bộ ở Sài Gòn.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-6',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 6 (Bài 7)',
+        question: 'Đường lối kháng chiến chống thực dân Pháp (1945 - 1954) của Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa được xác định là',
+        options: {
+          A: 'toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.',
+          B: 'đánh nhanh thắng nhanh, tập trung lực lượng vào các đô thị lớn.',
+          C: 'chỉ sử dụng đấu tranh ngoại giao để buộc thực dân Pháp rút quân.',
+          D: 'dựa hoàn toàn vào viện trợ quân sự từ các nước xã hội chủ nghĩa.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-7',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 7 (Bài 7)',
+        question: 'Chiến dịch quân sự nào của quân dân Việt Nam trong năm 1947 đã làm phá sản hoàn toàn chiến lược “đánh nhanh thắng nhanh” của thực dân Pháp?',
+        options: {
+          A: 'Chiến dịch Biên giới thu - đông.',
+          B: 'Chiến dịch Việt Bắc thu - đông.',
+          C: 'Chiến dịch Thượng Lào xuân - hè.',
+          D: 'Chiến dịch Điện Biên Phủ.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-8',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 8 (Bài 7)',
+        question: 'Thắng lợi của chiến dịch Biên giới thu - đông năm 1950 có ý nghĩa chiến lược nào đối với cuộc kháng chiến chống thực dân Pháp?',
+        options: {
+          A: 'Buộc thực dân Pháp phải ký Hiệp định Giơ-ne-vơ chấm dứt chiến tranh.',
+          B: 'Làm sụp đổ hoàn toàn kế hoạch Na-va của Pháp và Mỹ.',
+          C: 'Mở đường liên lạc quốc tế và giúp quân dân Việt Nam giành quyền chủ động trên chiến trường chính Bắc Bộ.',
+          D: 'Giải phóng hoàn toàn các tỉnh đồng bằng Bắc Bộ và khu vực Tây Nguyên.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-9',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 9 (Bài 7)',
+        question: 'Thắng lợi quân sự đỉnh cao nào của quân dân Việt Nam đã giáng đòn quyết định, làm xoay chuyển cục diện chiến tranh và tạo cơ sở cho việc ký kết Hiệp định Giơ-ne-vơ năm 1954?',
+        options: {
+          A: 'Chiến dịch Hòa Bình đông - xuân 1951 - 1952.',
+          B: 'Chiến dịch Tây Bắc thu - đông năm 1952.',
+          C: 'Chiến dịch Điện Biên Phủ năm 1954.',
+          D: 'Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-10',
+        part: 1,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 10 (Bài 7)',
+        question: 'Một trong những ý nghĩa quốc tế tiêu biểu của cuộc kháng chiến chống thực dân Pháp (1945 - 1954) của nhân dân Việt Nam là',
+        options: {
+          A: 'trực tiếp làm sụp đổ hoàn toàn chế độ phân biệt chủng tộc ở châu Phi.',
+          B: 'mở đầu thời kỳ sụp đổ của chủ nghĩa thực dân mới trên phạm vi toàn thế giới.',
+          C: 'giúp Việt Nam hoàn thành triệt để cuộc cách mạng dân tộc dân chủ trên cả nước.',
+          D: 'giáng đòn nặng nề vào tham vọng xâm lược và nô dịch của chủ nghĩa thực dân cũ.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-11',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 11 (Bài 8)',
+        question: 'Sau Hiệp định Giơ-ne-vơ năm 1954 về Đông Dương, đặc điểm lớn nhất của tình hình Việt Nam là',
+        options: {
+          A: 'đất nước tạm thời bị chia cắt làm hai miền với hai chế độ chính trị - xã hội khác nhau.',
+          B: 'cả nước cùng bước vào thời kỳ quá độ lên chủ nghĩa xã hội.',
+          C: 'miền Nam được hoàn toàn giải phóng, miền Bắc tiếp tục kháng chiến chống Pháp.',
+          D: 'quân đội Mỹ rút toàn bộ khỏi miền Nam, chấm dứt can thiệp vào Đông Dương.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-12',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 12 (Bài 8)',
+        question: 'Phong trào “Đồng khởi” (1959 - 1960) ở miền Nam Việt Nam bùng nổ mạnh mẽ nhất ở tỉnh nào sau đây?',
+        options: {
+          A: 'Tây Ninh.',
+          B: 'Bến Tre.',
+          C: 'Quảng Trị.',
+          D: 'Bình Định.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-13',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 13 (Bài 8)',
+        question: 'Chiến thắng quân sự nào của quân dân miền Nam trong năm 1963 đã mở ra khả năng đánh bại chiến lược “Chiến tranh đặc biệt” của đế quốc Mỹ?',
+        options: {
+          A: 'Chiến thắng Ấp Bắc (Mĩ Tho).',
+          B: 'Chiến thắng Vạn Tường (Quảng Ngãi).',
+          C: 'Chiến thắng Núi Thành (Quảng Nam).',
+          D: 'Chiến thắng Đường 14 - Phước Long.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-14',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 14 (Bài 8)',
+        question: 'Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 đã tạo ra bước ngoặt quan trọng nào cho cuộc kháng chiến chống Mỹ, cứu nước?',
+        options: {
+          A: 'Buộc Mỹ phải ký Hiệp định Pa-ri và rút hết quân viễn chinh về nước.',
+          B: 'Làm lung lay ý chí xâm lược của quân Mỹ, buộc Mỹ phải xuống thang chiến tranh và chấp nhận đàm phán ở Pa-ri.',
+          C: 'Giải phóng hoàn toàn miền Nam, thống nhất đất nước về mặt lãnh thổ.',
+          D: 'Đánh bại hoàn toàn chiến lược “Việt Nam hóa chiến tranh” của chính quyền Ních-xơn.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-15',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 15 (Bài 8)',
+        question: 'Thắng lợi của quân dân miền Bắc trong trận “Điện Biên Phủ trên không” cuối năm 1972 có ý nghĩa trực tiếp là',
+        options: {
+          A: 'làm phá sản hoàn toàn chiến lược “Chiến tranh cục bộ” của đế quốc Mỹ.',
+          B: 'mở ra thời cơ chiến lược để giải phóng hoàn toàn Tây Nguyên và Huế - Đà Nẵng.',
+          C: 'buộc Mỹ phải ngừng viện trợ kinh tế cho chính quyền Sài Gòn ngay lập tức.',
+          D: 'buộc chính quyền Mỹ phải ký Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-16',
+        part: 1,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 16 (Bài 8)',
+        question: 'Chiến dịch nào đã kết thúc thắng lợi hoàn toàn cuộc Tổng tiến công và nổi dậy Xuân 1975, giải phóng miền Nam, thống nhất đất nước?',
+        options: {
+          A: 'Chiến dịch Tây Nguyên.',
+          B: 'Chiến dịch Huế - Đà Nẵng.',
+          C: 'Chiến dịch Hồ Chí Minh.',
+          D: 'Chiến dịch Đường 9 - Nam Lào.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-17',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 17 (Bài 9)',
+        question: 'Sau đại thắng mùa Xuân năm 1975, quân dân Việt Nam phải tiến hành cuộc chiến đấu bảo vệ biên giới Tây Nam chống lại sự xâm lược của lực lượng nào?',
+        options: {
+          A: 'Quân đội thực dân Pháp.',
+          B: 'Tập đoàn Pôn Pốt (Khơ-me Đỏ).',
+          C: 'Quân đội viễn chinh Mỹ.',
+          D: 'Lực lượng phỉ Vàng Pao.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-18',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 18 (Bài 9)',
+        question: 'Ngày 17-2-1979, cuộc chiến đấu bảo vệ biên giới phía Bắc của quân dân Việt Nam bùng nổ khi quân đội Trung Quốc mở cuộc tấn công vào',
+        options: {
+          A: 'các tỉnh duyên hải miền Trung từ Thanh Hóa đến Bình Thuận.',
+          B: 'khu vực biên giới Tây Nam thuộc tỉnh Tây Ninh và An Giang.',
+          C: 'vùng đồng bằng châu thổ sông Hồng và thủ đô Hà Nội.',
+          D: 'toàn tuyến biên giới phía Bắc từ Lai Châu đến Quảng Ninh.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-19',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 19 (Bài 9)',
+        question: 'Cuộc chiến đấu của quân dân Việt Nam ở biên giới Tây Nam và biên giới phía Bắc (1975 - 1979) đều mang tính chất là',
+        options: {
+          A: 'cuộc chiến tranh giải phóng dân tộc nhằm lật đổ ách thống trị của chủ nghĩa thực dân.',
+          B: 'cuộc xung đột sắc tộc nội bộ diễn ra ở các tỉnh vùng núi biên giới.',
+          C: 'cuộc chiến tranh tự vệ chính nghĩa nhằm bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ của Tổ quốc.',
+          D: 'cuộc chiến tranh giành ảnh hưởng về kinh tế tại khu vực Đông Nam Á.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-20',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 20 (Bài 9)',
+        question: 'Trong công cuộc bảo vệ chủ quyền biển, đảo từ sau năm 1975 đến nay, chủ trương nhất quán của Nhà nước Việt Nam là',
+        options: {
+          A: 'giải quyết các tranh chấp bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế.',
+          B: 'sử dụng vũ lực để giải quyết dứt điểm mọi tranh chấp trên Biển Đông.',
+          C: 'từ bỏ chủ quyền đối với các quần đảo xa bờ để giữ gìn ổn định khu vực.',
+          D: 'liên minh quân sự với các cường quốc bên ngoài để đối đầu trên biển.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-21',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 21 (Bài 9)',
+        question: 'Một trong những bài học lịch sử xuyên suốt làm nên thắng lợi của các cuộc kháng chiến bảo vệ Tổ quốc ở Việt Nam từ năm 1945 đến nay là',
+        options: {
+          A: 'luôn ưu tiên phát triển kinh tế đối ngoại trước khi củng cố quốc phòng.',
+          B: 'tập trung toàn bộ lực lượng quân sự tại các đô thị lớn để phòng thủ.',
+          C: 'phát huy sức mạnh khối đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại.',
+          D: 'chỉ tiến hành đấu tranh vũ trang, không kết hợp với đấu tranh ngoại giao.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-22',
+        part: 1,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 22 (Bài 9)',
+        question: 'Việc vận dụng bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại trong giai đoạn hiện nay có ý nghĩa như thế nào đối với sự nghiệp bảo vệ Tổ quốc?',
+        options: {
+          A: 'Giúp Việt Nam tranh thủ nguồn lực bên ngoài để phát triển kinh tế, nâng cao tiềm lực quốc phòng và vị thế quốc tế.',
+          B: 'Giúp Việt Nam phụ thuộc hoàn toàn vào hệ thống an ninh của các tổ chức quốc tế.',
+          C: 'Cho phép Việt Nam cắt giảm toàn bộ ngân sách dành cho quốc phòng và an ninh.',
+          D: 'Hạn chế sự giao lưu văn hóa với các nước để giữ gìn bản sắc truyền thống.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-23',
+        part: 1,
+        lesson: 10,
+        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
+        qNum: 'Câu 23 (Bài 10)',
+        question: 'Công cuộc Đổi mới ở Việt Nam được Đảng Cộng sản Việt Nam chính thức đề ra tại Đại hội đại biểu toàn quốc lần thứ mấy?',
+        options: {
+          A: 'Đại hội lần thứ IV (năm 1976).',
+          B: 'Đại hội lần thứ V (năm 1982).',
+          C: 'Đại hội lần thứ VII (năm 1991).',
+          D: 'Đại hội lần thứ VI (năm 1986).'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-24',
+        part: 1,
+        lesson: 10,
+        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
+        qNum: 'Câu 24 (Bài 10)',
+        question: 'Bối cảnh lịch sử nào ở trong nước đã đặt ra yêu cầu cấp bách buộc Đảng và Nhà nước Việt Nam phải tiến hành công cuộc Đổi mới từ năm 1986?',
+        options: {
+          A: 'Nền kinh tế phát triển quá nóng dẫn đến dư thừa hàng hóa tiêu dùng.',
+          B: 'Đất nước lâm vào tình trạng khủng hoảng kinh tế - xã hội trầm trọng.',
+          C: 'Việt Nam đã hoàn thành sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.',
+          D: 'Việt Nam vừa gia nhập Tổ chức Thương mại Thế giới (WTO).'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-25',
+        part: 1,
+        lesson: 10,
+        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
+        qNum: 'Câu 25 (Bài 10)',
+        question: 'Theo đường lối Đổi mới được đề ra từ năm 1986, trọng tâm của công cuộc Đổi mới ở Việt Nam được xác định là đổi mới về',
+        options: {
+          A: 'quốc phòng.',
+          B: 'văn hóa.',
+          C: 'thể chế chính trị.',
+          D: 'kinh tế.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'P1-26',
+        part: 1,
+        lesson: 10,
+        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
+        qNum: 'Câu 26 (Bài 10)',
+        question: 'Trong giai đoạn từ năm 1996 đến năm 2006, công cuộc Đổi mới ở Việt Nam bước vào thời kỳ đẩy mạnh',
+        options: {
+          A: 'cơ chế quản lý tập trung quan liêu bao cấp.',
+          B: 'cải cách ruộng đất trên phạm vi cả nước.',
+          C: 'công nghiệp hóa, hiện đại hóa đất nước.',
+          D: 'kinh tế tự cung tự cấp ở khu vực nông thôn.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-27',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 27 (Bài 11)',
+        question: 'Một trong những thành tựu nổi bật về kinh tế của Việt Nam sau gần 40 năm thực hiện công cuộc Đổi mới là',
+        options: {
+          A: 'trở thành quốc gia có quy mô GDP đứng đầu khu vực châu Á - Thái Bình Dương.',
+          B: 'thoát khỏi tình trạng kém phát triển, vươn lên trở thành nước đang phát triển có thu nhập trung bình.',
+          C: 'xóa bỏ hoàn toàn sự chênh lệch mức sống giữa các vùng miền trên cả nước.',
+          D: 'chuyển dịch cơ cấu kinh tế theo hướng tăng nhanh tỉ trọng ngành nông nghiệp.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-28',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 28 (Bài 11)',
+        question: 'Về đối ngoại và hội nhập quốc tế, từ năm 1995 đến năm 2007, Việt Nam đã đạt được những dấu mốc quan trọng nào sau đây?',
+        options: {
+          A: 'Gia nhập ASEAN (1995) và trở thành thành viên của Tổ chức Thương mại Thế giới WTO (2007).',
+          B: 'Gia nhập Liên hợp quốc (1977) và ký kết Hiệp định thương mại Việt - Mỹ (2000).',
+          C: 'Thiết lập quan hệ ngoại giao với Liên Xô (1950) và gia nhập Phong trào Không liên kết (1976).',
+          D: 'Trở thành Ủy viên thường trực Hội đồng Bảo an Liên hợp quốc (2008).'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-29',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 29 (Bài 11)',
+        question: 'Thành tựu cơ bản về văn hóa - xã hội của Việt Nam trong thời kỳ Đổi mới được thể hiện rõ nét qua việc',
+        options: {
+          A: 'công tác xóa đói giảm nghèo đạt kết quả ấn tượng, chỉ số phát triển con người (HDI) không ngừng nâng cao.',
+          B: 'miễn toàn bộ học phí cho tất cả các bậc học từ mầm non đến sau đại học từ năm 1986.',
+          C: 'xóa bỏ hoàn toàn các hình thức khám chữa bệnh tư nhân trên cả nước.',
+          D: 'tỉ lệ dân số sống ở khu vực nông thôn tăng lên trên 80% tổng dân số.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'P1-30',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 30 (Bài 11)',
+        question: 'Về chính trị, thành tựu quan trọng của Việt Nam trong quá trình thực hiện công cuộc Đổi mới từ năm 1986 đến nay là',
+        options: {
+          A: 'thực hiện chế độ đa nguyên chính trị, đa đảng đối lập trong quản lý nhà nước.',
+          B: 'xóa bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam đối với hệ thống chính trị.',
+          C: 'giữ vững ổn định chính trị - xã hội, củng cố quốc phòng - an ninh và xây dựng Nhà nước pháp quyền xã hội chủ nghĩa.',
+          D: 'tách rời nhiệm vụ phát triển kinh tế với nhiệm vụ củng cố an ninh quốc phòng.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'P1-31',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 31 (Bài 11)',
+        question: 'Bài học kinh nghiệm hàng đầu được rút ra từ thực tiễn công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay là',
+        options: {
+          A: 'thực hiện đổi mới toàn diện nhưng ưu tiên xóa bỏ hoàn toàn kinh tế nhà nước.',
+          B: 'kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác - Lê-nin và tư tưởng Hồ Chí Minh.',
+          C: 'sao chép nguyên mẫu mô hình phát triển kinh tế của các nước phương Tây.',
+          D: 'chỉ tập trung thu hút vốn đầu tư nước ngoài, hạn chế phát triển nội lực trong nước.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'P1-32',
+        part: 1,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 32 (Bài 11)',
+        question: 'Phương châm “dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng” phản ánh bài học kinh nghiệm nào của công cuộc Đổi mới ở Việt Nam?',
+        options: {
+          A: 'Đổi mới phải đi đôi với việc mở rộng quan hệ đối ngoại đa phương hóa.',
+          B: 'Đổi mới phải kết hợp chặt chẽ giữa tăng trưởng kinh tế và bảo vệ môi trường.',
+          C: 'Đổi mới phải dựa trên việc hiện đại hóa lực lượng vũ trang nhân dân.',
+          D: 'Đổi mới phải luôn quán triệt quan điểm “lấy dân làm gốc”, vì lợi ích của nhân dân.'
+        },
+        answer: 'D'
+      },
+
+      // ----------------- PHẦN II: CÂU HỎI TRẮC NGHIỆM ĐÚNG - SAI (8 CÂU) -----------------
+      {
+        id: 'P2-1',
+        part: 2,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 1 (Bài 6)',
+        question: 'Đọc đoạn tư liệu sau đây về Cách mạng tháng Tám năm 1945:',
+        passageType: 'quote',
+        passage: '“Giờ quyết định cho vận mệnh dân tộc ta đã đến. Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta... Chúng ta không thể chậm trễ. Tiến lên! Tiến lên! Dưới lá cờ Việt Minh, đồng bào hãy dũng cảm tiến lên!”',
+        source: '(Hồ Chí Minh, Thư kêu gọi Tổng khởi nghĩa, tháng 8-1945)',
+        statements: [
+          { key: 'a', text: 'Thư kêu gọi Tổng khởi nghĩa được Hồ Chí Minh viết ngay sau khi Nhật Bản tuyên bố đầu hàng quân Đồng minh.', answer: true },
+          { key: 'b', text: 'Nội dung đoạn trích thể hiện tinh thần chủ động, tự lực tự cường của dân tộc Việt Nam trong việc giành lấy độc lập.', answer: true },
+          { key: 'c', text: 'Thời cơ “ngàn năm có một” của Cách mạng tháng Tám xuất hiện khi quân đội Đồng minh đã tiến vào giải giáp quân Nhật ở Việt Nam.', answer: false },
+          { key: 'd', text: 'Cách mạng tháng Tám năm 1945 diễn ra trong bối cảnh nước Việt Nam Dân chủ Cộng hòa đã nhận được sự công nhận ngoại giao của các cường quốc.', answer: false }
+        ]
+      },
+      {
+        id: 'P2-2',
+        part: 2,
+        lesson: 6,
+        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
+        qNum: 'Câu 2 (Bài 6)',
+        question: 'Cho bảng tóm tắt một số sự kiện tiêu biểu trong Tổng khởi nghĩa tháng Tám năm 1945:',
+        passageType: 'list',
+        passageItems: [
+          'Ngày 16-8-1945: Một đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy tiến về giải phóng thị xã Thái Nguyên.',
+          'Ngày 19-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Hà Nội.',
+          'Ngày 23-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Huế.',
+          'Ngày 25-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Sài Gòn.',
+          'Ngày 2-9-1945: Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.'
+        ],
+        source: '(Nguồn: Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
+        statements: [
+          { key: 'a', text: 'Tổng khởi nghĩa tháng Tám năm 1945 diễn ra và giành thắng lợi trên phạm vi cả nước chỉ trong vòng nửa tháng.', answer: true },
+          { key: 'b', text: 'Sự kiện ngày 2-9-1945 đánh dấu việc hoàn thành triệt để cuộc cách mạng ruộng đất trên phạm vi cả nước.', answer: false },
+          { key: 'c', text: 'Thắng lợi ở Hà Nội, Huế, Sài Gòn đã đánh sụp bộ máy đầu não của chính quyền tay sai, tạo điều kiện cho các địa phương khác giành chính quyền.', answer: true },
+          { key: 'd', text: 'Tổng khởi nghĩa tháng Tám năm 1945 chỉ sử dụng hình thức đấu tranh vũ trang thuần túy, không có sự tham gia của quần chúng chính trị.', answer: false }
+        ]
+      },
+      {
+        id: 'P2-3',
+        part: 2,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 3 (Bài 7)',
+        question: 'Đọc đoạn tư liệu sau đây về cuộc kháng chiến chống thực dân Pháp (1945 - 1954):',
+        passageType: 'quote',
+        passage: '“Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa! Không! Chúng ta thà hi sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.”',
+        source: '(Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến, ngày 19-12-1946)',
+        statements: [
+          { key: 'a', text: 'Trước ngày 19-12-1946, Chính phủ Việt Nam Dân chủ Cộng hòa chưa từng có bất kỳ biện pháp ngoại giao hòa hoãn nào với Pháp.', answer: false },
+          { key: 'b', text: 'Lời kêu gọi toàn quốc kháng chiến ra đời khi mọi khả năng hòa hoãn với thực dân Pháp đã không còn.', answer: true },
+          { key: 'c', text: 'Cuộc kháng chiến chống thực dân Pháp bùng nổ xuất phát từ hành động bội ước và dã tâm xâm lược trở lại của thực dân Pháp.', answer: true },
+          { key: 'd', text: 'Ngay từ những ngày đầu toàn quốc kháng chiến, quân dân Việt Nam đã mở các chiến dịch tiến công quy mô lớn để tiêu diệt toàn bộ quân Pháp ở Đông Dương.', answer: false }
+        ]
+      },
+      {
+        id: 'P2-4',
+        part: 2,
+        lesson: 7,
+        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
+        qNum: 'Câu 4 (Bài 7)',
+        question: 'Đọc đoạn tư liệu sau đây về chiến thắng Điện Biên Phủ năm 1954:',
+        passageType: 'quote',
+        passage: '“Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi của các lực lượng hòa bình, dân chủ và xã hội chủ nghĩa trên thế giới.”',
+        source: '(Hồ Chí Minh, Ba mươi năm hoạt động của Đảng)',
+        statements: [
+          { key: 'a', text: 'Chiến dịch Điện Biên Phủ năm 1954 đã đập tan hoàn toàn kế hoạch quân sự Na-va của thực dân Pháp và can thiệp Mỹ.', answer: true },
+          { key: 'b', text: 'Thắng lợi của chiến dịch Điện Biên Phủ trực tiếp đưa đến việc thực dân Pháp phải rút quân ngay lập tức mà không cần đàm phán ngoại giao.', answer: false },
+          { key: 'c', text: 'Trong chiến dịch Điện Biên Phủ, thực dân Pháp không nhận được bất kỳ sự viện trợ quân sự và tài chính nào từ đế quốc Mỹ.', answer: false },
+          { key: 'd', text: 'Thắng lợi này đã cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở các nước thuộc địa trên thế giới, đặc biệt là ở châu Á và châu Phi.', answer: true }
+        ]
+      },
+      {
+        id: 'P2-5',
+        part: 2,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 5 (Bài 8)',
+        question: 'Đọc đoạn tư liệu sau đây về cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975):',
+        passageType: 'quote',
+        passage: '“Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa. Hà Nội, Hải Phòng và một số thành phố, xí nghiệp có thể bị tàn phá, song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập, tự do. Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn!”',
+        source: '(Hồ Chí Minh, Lời kêu gọi đồng bào và chiến sĩ cả nước, ngày 17-7-1966)',
+        statements: [
+          { key: 'a', text: 'Trong giai đoạn 1965 - 1968, miền Bắc hoàn toàn không chịu tác động của chiến tranh phá hoại từ không quân và hải quân Mỹ.', answer: false },
+          { key: 'b', text: 'Lời kêu gọi được ban hành trong bối cảnh đế quốc Mỹ đang đẩy mạnh chiến lược “Chiến tranh cục bộ” ở miền Nam và leo thang đánh phá miền Bắc.', answer: true },
+          { key: 'c', text: 'Lời kêu gọi trên được Chủ tịch Hồ Chí Minh đọc ngay sau khi Hiệp định Pa-ri về Việt Nam được ký kết.', answer: false },
+          { key: 'd', text: 'Chân lý “Không có gì quý hơn độc lập, tự do” trở thành nguồn sức mạnh tinh thần to lớn cổ vũ nhân dân hai miền Nam - Bắc vượt qua gian khổ.', answer: true }
+        ]
+      },
+      {
+        id: 'P2-6',
+        part: 2,
+        lesson: 8,
+        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
+        qNum: 'Câu 6 (Bài 8)',
+        question: 'Cho bảng tóm tắt các chiến lược chiến tranh của đế quốc Mỹ thực hiện ở miền Nam Việt Nam (1954 - 1975):',
+        passageType: 'list',
+        passageItems: [
+          'Giai đoạn 1954 - 1960: Chiến lược “Chiến tranh đơn phương” (sử dụng bộ máy chính quyền Ngô Đình Diệm và quân đội Sài Gòn).',
+          'Giai đoạn 1961 - 1965: Chiến lược “Chiến tranh đặc biệt” (quân đội Sài Gòn là chủ yếu, kết hợp cố vấn, vũ khí Mỹ và hệ thống “ấp chiến lược”).',
+          'Giai đoạn 1965 - 1968: Chiến lược “Chiến tranh cục bộ” (quân đội Mỹ trực tiếp tham chiến giữ vai trò nòng cốt).',
+          'Giai đoạn 1969 - 1973: Chiến lược “Việt Nam hóa chiến tranh” (rút dần quân Mỹ, tăng cường quân đội Sài Gòn và mở rộng chiến tranh ra toàn Đông Dương).'
+        ],
+        source: '(Nguồn: Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
+        statements: [
+          { key: 'a', text: 'Trong chiến lược “Chiến tranh đặc biệt”, quân đội viễn chinh Mỹ giữ vai trò nòng cốt trực tiếp mở các cuộc hành quân “tìm diệt”.', answer: false },
+          { key: 'b', text: 'Chiến lược “Việt Nam hóa chiến tranh” chỉ được đế quốc Mỹ triển khai giới hạn trong phạm vi lãnh thổ miền Nam Việt Nam.', answer: false },
+          { key: 'c', text: 'Điểm giống nhau cơ bản giữa các chiến lược chiến tranh của Mỹ ở miền Nam Việt Nam là đều nhằm biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự của Mỹ.', answer: true },
+          { key: 'd', text: 'Sự thay đổi liên tiếp các chiến lược chiến tranh cho thấy sự bị động, lúng túng và thất bại từng bước của đế quốc Mỹ trước cuộc kháng chiến của nhân dân Việt Nam.', answer: true }
+        ]
+      },
+      {
+        id: 'P2-7',
+        part: 2,
+        lesson: 9,
+        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
+        qNum: 'Câu 7 (Bài 9)',
+        question: 'Đọc đoạn tư liệu sau đây về cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay:',
+        passageType: 'quote',
+        passage: '“Việc bảo vệ vững chắc độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Tổ quốc, bảo vệ chế độ xã hội chủ nghĩa và thành quả cách mạng từ sau năm 1975 là điều kiện tiên quyết để đất nước bước vào thời kỳ xây dựng và phát triển.”',
+        source: '(Tổng hợp từ Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
+        statements: [
+          { key: 'a', text: 'Ngay sau khi đất nước thống nhất năm 1975, nhân dân Việt Nam tiếp tục phải đương đầu với các cuộc chiến tranh xâm lược ở biên giới Tây Nam và biên giới phía Bắc.', answer: true },
+          { key: 'b', text: 'Cuộc chiến đấu bảo vệ biên giới Tây Nam của quân dân Việt Nam đồng thời giúp nhân dân Cam-pu-chia thoát khỏi họa diệt chủng của tập đoàn Pôn Pốt.', answer: true },
+          { key: 'c', text: 'Sau năm 1975, vấn đề chủ quyền biển, đảo của Việt Nam trên Biển Đông hoàn toàn không còn bất kỳ tranh chấp nào.', answer: false },
+          { key: 'd', text: 'Trong cuộc đấu tranh bảo vệ biên giới phía Bắc (1979 - 1989), Việt Nam chủ trương từ bỏ con đường đàm phán ngoại giao để giải quyết xung đột.', answer: false }
+        ]
+      },
+      {
+        id: 'P2-8',
+        part: 2,
+        lesson: 11,
+        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
+        qNum: 'Câu 8 (Bài 11)',
+        question: 'Đọc đoạn tư liệu sau đây về thành tựu của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay:',
+        passageType: 'quote',
+        passage: '“Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay.”',
+        source: '(Văn kiện Đại hội đại biểu toàn quốc lần thứ XIII của Đảng Cộng sản Việt Nam, năm 2021)',
+        statements: [
+          { key: 'a', text: 'Thành tựu của công cuộc Đổi mới chứng minh việc xóa bỏ hoàn toàn kinh tế tư nhân là động lực chính giúp tăng trưởng GDP.', answer: false },
+          { key: 'b', text: 'Từ một nước thiếu lương thực triền miên trước năm 1986, Việt Nam đã vươn lên trở thành một trong những nước xuất khẩu gạo hàng đầu thế giới.', answer: true },
+          { key: 'c', text: 'Đến nay, Việt Nam đã thiết lập quan hệ ngoại giao với hầu hết các quốc gia trên thế giới và có quan hệ Đối tác chiến lược toàn diện với nhiều cường quốc.', answer: true },
+          { key: 'd', text: 'Công cuộc Đổi mới từ năm 1986 đến nay đã giúp Việt Nam hoàn thành toàn bộ mục tiêu trở thành nước công nghiệp phát triển theo hướng hiện đại.', answer: false }
+        ]
+      }
     ];
 
-    const QUESTIONS = [
-      // ================= BÀI 1: MỘT SỐ VẤN ĐỀ CHUNG VỀ NHÀ NƯỚC VÀ PHÁP LUẬT (15 câu) =================
-      {
-        id: 'B1-1',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 1',
-        question: 'Khái niệm Nhà nước được hiểu như thế nào?',
-        options: {
-          A: 'Nhà nước là một tổ chức xã hội.',
-          B: 'Nhà nước là một tổ chức chính trị.',
-          C: 'Nhà nước là một tổ chức chính trị - xã hội.',
-          D: 'Nhà nước là bộ máy quyền lực đặc biệt, được tổ chức chặt chẽ để thực thi chủ quyền quốc gia, tổ chức và quản lý xã hội bằng pháp luật, phục vụ lợi ích giai cấp, lợi ích xã hội và thực thi các cam kết quốc tế.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B1-2',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 2',
-        question: 'Nhà nước xã hội chủ nghĩa được hiểu như thế nào?',
-        options: {
-          A: 'Là tổ chức mà thông qua đó, Đảng của giai cấp công nhân thực hiện vai trò lãnh đạo của mình đối với toàn xã hội.',
-          B: 'Là một tổ chức chính trị thuộc kiến trúc thượng tầng dựa trên cơ sở kinh tế của chủ nghĩa xã hội.',
-          C: 'Là một Nhà nước kiểu mới, thay thế Nhà nước tư sản nhờ kết quả của cuộc cách mạng xã hội chủ nghĩa.',
-          D: 'Là hệ thống các cơ quan Nhà nước từ trung ương đến địa phương, thực hiện được mọi chức năng, nhiệm vụ của mình và thực sự là công cụ quyền lực của Nhân dân, do Nhân dân và vì Nhân dân.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B1-3',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 3',
-        question: 'Nguyên tắc chính trong tổ chức và hoạt động của bộ máy Nhà nước Việt Nam là:',
-        options: {
-          A: 'Đảng lãnh đạo.',
-          B: 'Tập trung - dân chủ.',
-          C: 'Đảm bảo sự tham gia của nhân dân vào việc quản lý Nhà nước.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B1-4',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 4',
-        question: 'Trong hệ thống chính trị nước ta, cơ quan lập pháp là cơ quan nào?',
-        options: {
-          A: 'Quốc hội.',
-          B: 'Chính phủ.',
-          C: 'Tòa án nhân dân.',
-          D: 'Viện kiểm sát nhân dân.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B1-5',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 5',
-        question: 'Trong hệ thống chính trị nước ta, cơ quan hành pháp của Nhà nước là cơ quan nào?',
-        options: {
-          A: 'Quốc hội và Hội đồng nhân dân các cấp.',
-          B: 'Chủ tịch nước.',
-          C: 'Tòa án nhân dân và Viện kiểm sát nhân dân.',
-          D: 'Chính phủ và Ủy ban nhân dân các cấp.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B1-6',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 6',
-        question: 'Trong hệ thống chính trị nước ta, cơ quan nào đóng vai trò quan trọng nhất trong việc bảo vệ pháp luật?',
-        options: {
-          A: 'Quốc hội.',
-          B: 'Chính phủ.',
-          C: 'Tòa án.',
-          D: 'Viện Kiểm sát.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B1-7',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 7',
-        question: 'Cơ quan Thường trực của Quốc hội là:',
-        options: {
-          A: 'Chính phủ.',
-          B: 'Ủy ban Thường vụ Quốc hội.',
-          C: 'Hội đồng nhân dân các cấp.',
-          D: 'Ủy ban nhân dân các cấp.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B1-8',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 8',
-        question: 'Cơ quan quản lý Nhà nước địa phương là:',
-        options: {
-          A: 'Ủy ban nhân dân các cấp.',
-          B: 'Hội đồng nhân dân các cấp.',
-          C: 'Tòa án nhân dân cấp tỉnh, thành phố thuộc trung ương.',
-          D: 'Viện kiểm sát nhân dân cấp tỉnh, thành phố thuộc trung ương.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B1-9',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 9',
-        question: 'Quy phạm pháp luật là những quy tắc xử sự mang tính bắt buộc thể hiện ý chí của:',
-        options: {
-          A: 'Nhà nước.',
-          B: 'Tổ chức xã hội.',
-          C: 'Tổ chức chính trị - xã hội.',
-          D: 'Tổ chức kinh tế.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B1-10',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 10',
-        question: 'Các bộ phận hợp thành quy phạm pháp luật, đó là:',
-        options: {
-          A: 'Giả định, quy định và chế tài.',
-          B: 'Giả định, quy định và chế định.',
-          C: 'Giả sử, quy định và chế định.',
-          D: 'Giả sử, quy định và chế tài.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B1-11',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 11',
-        question: 'Bộ phận nào của quy phạm pháp luật dự kiến trước những điều kiện, hoàn cảnh có thể xảy ra trong cuộc sống mà chủ thể sẽ gặp phải hoặc dự kiến trước những điều kiện, hoàn cảnh, để áp dụng các biện pháp tác động của Nhà nước?',
-        options: {
-          A: 'Giả định.',
-          B: 'Quy định.',
-          C: 'Chế tài.',
-          D: 'Chế định pháp luật.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B1-12',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 12',
-        question: 'Bộ phận nào của quy phạm pháp luật nêu lên cách thức xử sự cho chủ thể được làm, không được làm, phải làm?',
-        options: {
-          A: 'Giả định.',
-          B: 'Quy định.',
-          C: 'Chế tài.',
-          D: 'Chế định pháp luật.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B1-13',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 13',
-        question: 'Bộ phận đảm bảo cho quy phạm pháp luật được thực hiện nghiêm chỉnh:',
-        options: {
-          A: 'Giả định.',
-          B: 'Quy định.',
-          C: 'Chế tài.',
-          D: 'Chế định pháp luật.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B1-14',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 14',
-        question: 'Tập hợp một nhóm quy phạm pháp luật có đặc điểm giống nhau để điều chỉnh nhóm quan hệ xã hội tương ứng trong phạm vi một ngành luật hoặc nhiều ngành luật, đó chính là:',
-        options: {
-          A: 'Quy phạm pháp luật.',
-          B: 'Chế định pháp luật.',
-          C: 'Ngành luật.',
-          D: 'Hệ thống pháp luật.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B1-15',
-        topic: 1,
-        topicLabel: 'Bài 1: Nhà nước & Pháp luật',
-        qNum: 'Câu 15',
-        question: 'Nhà nước pháp quyền là:',
-        options: {
-          A: 'Nhà nước cai trị bằng pháp luật và không chịu sự ràng buộc bởi pháp luật.',
-          B: 'Nhà nước quản lý xã hội bằng pháp luật và không bị hạn chế bởi pháp luật.',
-          C: 'Nhà nước chịu sự ràng buộc bởi pháp luật và không cai trị bằng pháp luật.',
-          D: 'Nhà nước quản lý xã hội bằng pháp luật và bị ràng buộc bởi luật pháp.'
-        },
-        answer: 'D'
-      },
-
-      // ================= BÀI 2: HIẾN PHÁP (15 câu) =================
-      {
-        id: 'B2-1',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 1',
-        question: 'Bản Hiến pháp đầu tiên của nước ta được ban hành năm nào?',
-        options: {
-          A: '1945.',
-          B: '1946.',
-          C: '1947.',
-          D: '1948.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B2-2',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 2',
-        question: 'Hiến pháp Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 được Quốc hội khóa XIII thông qua ngày 28 tháng 11 năm 2013 và có hiệu lực từ ngày nào?',
-        options: {
-          A: '28 tháng 11 năm 2013.',
-          B: '01 tháng 01 năm 2014.',
-          C: '01 tháng 06 năm 2014.',
-          D: '01 tháng 12 năm 2014.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B2-3',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 3',
-        question: 'Người ký bản Hiến pháp là:',
-        options: {
-          A: 'Chủ tịch Quốc hội.',
-          B: 'Chủ tịch nước.',
-          C: 'Tổng Bí thư.',
-          D: 'Thủ tướng Chính phủ.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B2-4',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 4',
-        question: 'Hiệu lực của Hiến pháp được quy định như thế nào?',
-        options: {
-          A: 'Hiến pháp là luật cơ bản của nước Cộng hòa xã hội chủ nghĩa Việt Nam, có hiệu lực pháp lý cao nhất.',
-          B: 'Mọi văn bản pháp luật khác phải phù hợp với Hiến pháp.',
-          C: 'Mọi hành vi vi phạm Hiến pháp đều bị xử lý.',
-          D: 'Tất cả các ý trên.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B2-5',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 5',
-        question: 'Hiến pháp do cơ quan nào xây dựng?',
-        options: {
-          A: 'Quốc hội.',
-          B: 'Chủ tịch nước.',
-          C: 'Tổng Bí thư.',
-          D: 'Chính phủ.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B2-6',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 6',
-        question: 'Hiến pháp được sửa đổi khi có bao nhiêu đại biểu Quốc hội biểu quyết tán thành?',
-        options: {
-          A: '1/3.',
-          B: '2/3.',
-          C: 'Ít nhất 1/3.',
-          D: 'Ít nhất 2/3.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B2-7',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 7',
-        question: 'Theo Hiến pháp năm 2013, tổ chức nào tập hợp, phát huy sức mạnh đại đoàn kết dân tộc, thực hiện dân chủ, tăng cường đồng thuận xã hội?',
-        options: {
-          A: 'Hội Nông dân Việt Nam.',
-          B: 'Hội Liên hiệp phụ nữ Việt Nam.',
-          C: 'Mặt trận Tổ quốc Việt Nam.',
-          D: 'Công đoàn Việt Nam.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B2-8',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 8',
-        question: 'Theo Hiến pháp năm 2013, cơ quan quyền lực Nhà nước cao nhất của nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam là cơ quan nào?',
-        options: {
-          A: 'Chính phủ.',
-          B: 'Quốc hội.',
-          C: 'Viện kiểm sát nhân dân tối cao.',
-          D: 'Tòa án nhân dân tối cao.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B2-9',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 9',
-        question: 'Hiến pháp là ngành luật độc lập trong hệ thống pháp luật Việt Nam vì:',
-        options: {
-          A: 'Có đối tượng điều chỉnh riêng.',
-          B: 'Có phương pháp điều chỉnh riêng.',
-          C: 'Có đối tượng điều chỉnh riêng và phương pháp điều chỉnh riêng.',
-          D: 'Hiến pháp chi phối các ngành luật khác.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B2-10',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 10',
-        question: 'Đối tượng điều chỉnh của ngành luật Hiến pháp là:',
-        options: {
-          A: 'Tất cả các quan hệ xã hội.',
-          B: 'Các quan hệ xã hội liên quan đến Nhà nước.',
-          C: 'Các quan hệ xã hội cơ bản nhất, quan trọng nhất liên quan đến việc tổ chức quyền lực Nhà nước.',
-          D: 'Các quan hệ xã hội có một bên trong quan hệ là cơ quan Nhà nước.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B2-11',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 11',
-        question: 'Hiến pháp Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 có bao nhiêu chương và bao nhiêu điều?',
-        options: {
-          A: '11 chương, 120 điều.',
-          B: '12 chương, 121 điều.',
-          C: '13 chương, 122 điều.',
-          D: '14 chương, 123 điều.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B2-12',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 12',
-        question: 'Theo Hiến pháp năm 2013, công dân có quyền khiếu nại, tố cáo với cơ quan nhà nước có thẩm quyền về những việc làm trái pháp luật của cơ quan nhà nước, tổ chức kinh tế, tổ chức xã hội, đơn vị vũ trang nhân dân hoặc bất cứ cá nhân nào được quy định tại:',
-        options: {
-          A: 'Điều 20, 21 Hiến pháp 2013.',
-          B: 'Điều 30, 31 Hiến pháp 2013.',
-          C: 'Điều 40, 41 Hiến pháp 2013.',
-          D: 'Điều 50, 51 Hiến pháp 2013.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B2-13',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 13',
-        question: 'Theo Hiến pháp năm 2013, công dân có quyền học tập, quyền nghiên cứu khoa học và công nghệ, quyền sáng tạo văn học nghệ thuật và thụ hưởng lợi ích từ hoạt động đó; có quyền xác định dân tộc của mình, sử dụng ngôn ngữ mẹ đẻ, lựa chọn ngôn ngữ để giao tiếp được quy định tại:',
-        options: {
-          A: 'Điều 19 đến Điều 23 Hiến pháp 2013.',
-          B: 'Điều 29 đến Điều 33 Hiến pháp 2013.',
-          C: 'Điều 39 đến Điều 43 Hiến pháp 2013.',
-          D: 'Điều 49 đến Điều 53 Hiến pháp 2013.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B2-14',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 14',
-        question: 'Theo Hiến pháp năm 2013, công dân có nghĩa vụ: Trung thành với Tổ quốc. Thực hiện nghĩa vụ quân sự và tham gia xây dựng quốc phòng toàn dân. Tuân theo Hiến pháp và pháp luật. Tham gia bảo vệ an ninh quốc gia, trật tự, an toàn xã hội và chấp hành những quy tắc sinh hoạt công cộng. Bảo vệ môi trường. Nộp thuế theo luật định được quy định tại:',
-        options: {
-          A: 'Điều 15 đến Điều 18 Hiến pháp 2013.',
-          B: 'Điều 25 đến Điều 28 Hiến pháp 2013.',
-          C: 'Điều 35 đến Điều 38 Hiến pháp 2013.',
-          D: 'Điều 43 đến Điều 47 Hiến pháp 2013.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B2-15',
-        topic: 2,
-        topicLabel: 'Bài 2: Hiến pháp',
-        qNum: 'Câu 15',
-        question: 'Chính phủ chịu trách nhiệm và báo cáo trước:',
-        options: {
-          A: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Chủ tịch Quốc hội.',
-          B: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội.',
-          C: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Quốc hội, Ủy ban thường vụ Quốc hội, Chủ tịch nước.',
-          D: 'Chính phủ chịu trách nhiệm trước Quốc hội và báo cáo công tác trước Ủy ban thường vụ Quốc hội.'
-        },
-        answer: 'C'
-      },
-
-      // ================= BÀI 3: PHÁP LUẬT LAO ĐỘNG (24 câu đầy đủ từ tài liệu) =================
-      {
-        id: 'B3-1',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 1',
-        question: 'Trình bày khái niệm Luật Lao động:',
-        options: {
-          A: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực lao động.',
-          B: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực kinh tế.',
-          C: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực dân sự.',
-          D: 'Tổng thể các quy phạm pháp luật do Nhà nước ban hành, điều chỉnh nhóm quan hệ xã hội trong lĩnh vực hình sự.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-2',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 2',
-        question: 'Các nguyên tắc của Bộ Luật Lao động năm 2019 là gì?',
-        options: {
-          A: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động.',
-          B: 'Tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ luật lao động, khuyến khích những thỏa thuận có lợi hơn cho người lao động; trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.',
-          C: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động, tôn trọng sự thỏa thuận hợp pháp của các bên chủ thể quan hệ luật lao động, khuyến khích những thỏa thuận có lợi hơn cho người lao động; trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.',
-          D: 'Bảo vệ quyền và lợi ích hợp pháp của các bên chủ thể quan hệ pháp luật lao động, trả lương theo lao động và thực hiện bảo hiểm xã hội đối với người lao động.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-3',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 3',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, "Người lao động" được hiểu như thế nào?',
-        options: {
-          A: 'Là người từ đủ 14 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động theo sự thỏa thuận với người sử dụng lao động.',
-          B: 'Là người từ đủ 15 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động, được trả lương và chịu sự quản lý, điều hành của người sử dụng lao động.',
-          C: 'Là người từ đủ 16 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động, được trả lương và chịu sự quản lý, điều hành của người sử dụng lao động.',
-          D: 'Là người từ đủ 18 tuổi trở lên, có khả năng lao động, làm việc theo hợp đồng lao động theo sự thỏa thuận với người sử dụng lao động.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B3-4',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 4',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, "Người sử dụng lao động" được hiểu như thế nào?',
-        options: {
-          A: 'Là doanh nghiệp, cơ quan, tổ chức, hợp tác xã, hộ gia đình, cá nhân có thuê mướn, sử dụng lao động theo hợp đồng lao động; nếu là cá nhân thì phải có năng lực hành vi dân sự đầy đủ.',
-          B: 'Là tập hợp có tổ chức của người lao động cùng làm việc cho một người sử dụng lao động hoặc trong một bộ phận thuộc cơ cấu tổ chức của người sử dụng lao động.',
-          C: 'Là doanh nghiệp, cơ quan, tổ chức, hợp tác xã có thuê mướn, sử dụng lao động theo hợp đồng lao động.',
-          D: 'Là cá nhân có thuê mướn, sử dụng lao động theo hợp đồng lao động và phải có năng lực hành vi dân sự đầy đủ.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-5',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 5',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hợp đồng lao động có hiệu lực khi nào?',
-        options: {
-          A: 'Có hiệu lực kể từ ngày các bên giao kết, trừ trường hợp hai bên có thỏa thuận khác hoặc pháp luật có quy định khác.',
-          B: 'Có hiệu lực sau 07 ngày kể từ ngày ký kết.',
-          C: 'Có hiệu lực sau 15 ngày kể từ ngày ký kết.',
-          D: 'Có hiệu lực kể từ ngày người lao động bắt đầu thử việc.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-13',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 13',
-        question: 'Trong những trường hợp sau, trường hợp nào là tạm hoãn thực hiện hợp đồng lao động?',
-        options: {
-          A: 'Người lao động thực hiện nghĩa vụ quân sự, nghĩa vụ tham gia Dân quân tự vệ.',
-          B: 'Người lao động bị tạm giữ, tạm giam theo quy định của pháp luật về tố tụng hình sự.',
-          C: 'Lao động nữ mang thai theo quy định tại Điều 138 của Bộ luật Lao động hiện hành.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-14',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 14',
-        question: 'Trong trường hợp nào người lao động được quyền đơn phương chấm dứt hợp đồng lao động?',
-        options: {
-          A: 'Bản thân hoặc gia đình thật sự có hoàn cảnh khó khăn không thể tiếp tục thực hiện hợp đồng.',
-          B: 'Được bầu làm nhiệm vụ chuyên trách ở các cơ quan dân cử hoặc được bổ nhiệm giữ chức vụ trong bộ máy Nhà nước.',
-          C: 'Người lao động nữ có thai phải nghỉ việc theo chỉ định của thầy thuốc.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-15',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 15',
-        question: 'Trong trường hợp nào người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động?',
-        options: {
-          A: 'Người lao động thường xuyên không hoàn thành công việc theo hợp đồng.',
-          B: 'Người lao động nữ có thai phải nghỉ việc theo chỉ định của thầy thuốc.',
-          C: 'Người lao động thực hiện nghĩa vụ quân sự.',
-          D: 'Cả A, B và C đều sai.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-16',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 16',
-        question: 'Điều kiện để người sử dụng lao động đơn phương chấm dứt hợp đồng lao động:',
-        options: {
-          A: 'Trước khi đơn phương chấm dứt hợp đồng lao động thì người sử dụng lao động phải trao đổi, nhất trí với Ban chấp hành công đoàn cơ sở.',
-          B: 'Người sử dụng lao động phải báo cho người lao động biết trước một khoảng thời gian luật định.',
-          C: 'Cả hai điều kiện A và B.',
-          D: 'Cả A, B và C đều sai.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-17',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 17',
-        question: 'Trong trường hợp nào thì người sử dụng lao động không được đơn phương chấm dứt hợp đồng lao động?',
-        options: {
-          A: 'Người lao động nữ đang nuôi con từ đủ 12 tháng tuổi đến dưới 36 tháng tuổi.',
-          B: 'Người lao động đang nghỉ hàng năm, nghỉ việc riêng và những trường hợp nghỉ khác được người sử dụng lao động cho phép.',
-          C: 'Cả A và B đều đúng.',
-          D: 'Cả A và B đều sai.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B3-18',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 18',
-        question: 'Hậu quả pháp lý trong trường hợp người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật:',
-        options: {
-          A: 'Người lao động không được trợ cấp thôi việc và phải bồi thường cho người sử dụng lao động nửa tháng tiền lương và phụ cấp lương (nếu có).',
-          B: 'Bồi thường chi phí đào tạo (nếu có) cho người sử dụng lao động.',
-          C: 'Nếu vi phạm quy định về thời hạn báo trước, phải bồi thường cho người sử dụng lao động một khoản tiền lương tương ứng với tiền lương của người lao động trong những ngày không báo trước.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-19',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 19',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, tiền lương của người lao động được trả như thế nào?',
-        options: {
-          A: 'Do hai bên thỏa thuận trong hợp đồng, mức lương không được thấp hơn mức lương tối thiểu do Nhà nước quy định.',
-          B: 'Trả theo năng suất lao động, chất lượng, hiệu quả công việc, do hai bên thỏa thuận.',
-          C: 'Trả theo năng suất, chất lượng, hiệu quả công việc, mức lương không thể thấp hơn mức tối thiểu do Nhà nước quy định.',
-          D: 'Theo năng suất, chất lượng, hiệu quả công việc do hai bên thỏa thuận trong hợp đồng nhưng không được thấp hơn mức tối thiểu do Nhà nước quy định.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-20',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 20',
-        question: 'Người lao động làm việc vào ban đêm được trả lương như thế nào?',
-        options: {
-          A: 'Được trả thêm ít nhất bằng 10% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
-          B: 'Được trả thêm ít nhất bằng 20% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
-          C: 'Được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.',
-          D: 'Được trả thêm ít nhất bằng 40% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm theo ban ngày.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-21',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 21',
-        question: 'Người lao động làm thêm giờ vào ngày lễ, ngày nghỉ có hưởng lương thì được trả lương như thế nào?',
-        options: {
-          A: 'Ít nhất bằng 150% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
-          B: 'Ít nhất bằng 200% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
-          C: 'Ít nhất bằng 250% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.',
-          D: 'Ít nhất bằng 300% tiền lương tính theo đơn giá tiền lương hoặc tiền lương của công việc đang làm.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-22',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 22',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người lao động (làm công việc trong điều kiện bình thường) có đủ 12 tháng làm việc cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động bao nhiêu ngày?',
-        options: {
-          A: '12 ngày làm việc.',
-          B: '14 ngày làm việc.',
-          C: '16 ngày làm việc.',
-          D: '18 ngày làm việc.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-23',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 23',
-        question: 'Các chế độ bảo hiểm xã hội hiện hành?',
-        options: {
-          A: 'Ốm đau, tai nạn lao động, nghỉ mất sức, thai sản, hưu trí, tử tuất.',
-          B: 'Ốm đau, thai sản, tai nạn lao động, bệnh nghề nghiệp, hưu trí, nghỉ mát.',
-          C: 'Nghỉ ốm, nghỉ thai sản, nghỉ mát, tai nạn lao động, nghỉ hưu.',
-          D: 'Ốm đau, tai nạn lao động, bệnh nghề nghiệp, thai sản, hưu trí, tử tuất.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-24',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 24',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, những hình thức xử lý kỷ luật lao động nào?',
-        options: {
-          A: 'Cảnh cáo; kéo dài thời gian nâng lương và sa thải.',
-          B: 'Khiển trách; hạ bậc lương hoặc chuyển sang làm công việc khác có mức lương thấp hơn và sa thải.',
-          C: 'Khiển trách; kéo dài thời hạn nâng lương không quá 06 tháng; cách chức và sa thải.',
-          D: 'Khiển trách; kéo dài thời gian nâng lương không quá sáu tháng hoặc cách chức.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-25',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 25',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, thời hiệu xử lý vi phạm kỷ luật lao động được quy định như thế nào?',
-        options: {
-          A: 'Tối đa là 03 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 06 tháng.',
-          B: 'Tối đa là 03 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 09 tháng.',
-          C: 'Tối đa là 06 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 09 tháng.',
-          D: 'Tối đa là 06 tháng kể từ ngày xảy ra vi phạm, trường hợp đặc biệt không được quá 12 tháng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-26',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 26',
-        question: 'Thủ tục xem xét kỷ luật lao động:',
-        options: {
-          A: 'Phải ghi thành văn bản, có đại diện công đoàn và cơ quan thương binh xã hội tham dự.',
-          B: 'Phải có hồ sơ xử lý kỷ luật, phải ghi thành văn bản, có đại diện công đoàn tham dự và sự có mặt của đương sự.',
-          C: 'Phải ghi thành văn bản, có mặt đương sự, đại diện công đoàn và cơ quan thương binh xã hội tham dự.',
-          D: 'Phải có mặt đương sự, đại diện công đoàn, đại diện cơ quan thương binh xã hội tham dự.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B3-27',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 27',
-        question: 'Có mấy loại tranh chấp lao động trong quan hệ giữa người lao động với người sử dụng lao động?',
-        options: {
-          A: 'Hai loại: Tranh chấp lao động cá nhân và tranh chấp lao động tập thể.',
-          B: 'Ba loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động ngành.',
-          C: 'Bốn loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động giản đơn, tranh chấp lao động phức tạp.',
-          D: 'Năm loại: Tranh chấp lao động cá nhân, tranh chấp lao động tập thể, tranh chấp lao động ngành, tranh chấp lao động liên ngành, tranh chấp lao động vùng.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-28',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 28',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, hình thức hợp đồng bao gồm:',
-        options: {
-          A: 'Hợp đồng lao động phải được giao kết bằng văn bản trong mọi trường hợp.',
-          B: 'Hợp đồng lao động phải được giao kết bằng lời nói trong mọi trường hợp.',
-          C: 'Hợp đồng lao động phải được giao kết bằng văn bản trừ trường hợp công việc tạm thời có thời hạn dưới 01 tháng.',
-          D: 'Hợp đồng lao động phải được giao kết bằng văn bản trừ trường hợp công việc tạm thời có thời hạn dưới 03 tháng.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-29',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 29',
-        question: 'Trong những trường hợp sau, trường hợp nào là đương nhiên chấm dứt hợp đồng lao động?',
-        options: {
-          A: 'Người lao động bị kết án tù giam.',
-          B: 'Người lao động bị tạm giữ, tạm giam.',
-          C: 'Người lao động đi làm nghĩa vụ quân sự.',
-          D: 'Cả A, B và C đều sai.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-30',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 30',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, thời giờ làm việc của người lao động được quy định như sau:',
-        options: {
-          A: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nặng nhọc, độc hại nguy hiểm 6 đến 7 giờ một ngày, hai bên có thể thỏa thuận làm thêm giờ.',
-          B: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nặng nhọc 6 đến 7 giờ một ngày, hai bên có thể thỏa thuận làm thêm giờ nhưng không quá 200 giờ một năm.',
-          C: 'Trong điều kiện độc hại từ 6 đến 7 giờ một ngày, điều kiện bình thường 8 giờ một ngày, điều kiện khác hai bên có thể thỏa thuận nhưng không quá 200 giờ.',
-          D: 'Trong điều kiện lao động bình thường 8 giờ 1 ngày, điều kiện nguy hiểm 6 đến 7 giờ một ngày, điều kiện khác thì hai bên thỏa thuận.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B3-31',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 31',
-        question: 'Thời gian thử việc của người lao động đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ được quy định như thế nào?',
-        options: {
-          A: 'Không quá 180 ngày làm việc.',
-          B: 'Không quá 60 ngày làm việc.',
-          C: 'Không quá 30 ngày làm việc.',
-          D: 'Không quá 06 ngày làm việc.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-32',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 32',
-        question: 'Người lao động làm việc theo ca được nghỉ ít nhất bao nhiêu giờ trước khi chuyển sang ca làm việc khác?',
-        options: {
-          A: '8 giờ.',
-          B: '10 giờ.',
-          C: '12 giờ.',
-          D: '16 giờ.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B3-33',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 33',
-        question: 'Những công việc nào sau đây không được sử dụng lao động nữ?',
-        options: {
-          A: 'Công việc có ảnh hưởng xấu tới chức năng sinh đẻ và nuôi con theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành.',
-          B: 'Công việc phải ngâm mình thường xuyên dưới nước, nơi ô nhiễm môi trường.',
-          C: 'Công việc làm thường xuyên dưới hầm mỏ.',
-          D: 'Công việc có ảnh hưởng xấu tới chức năng sinh đẻ và nuôi con theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành; công việc phải ngâm mình thường xuyên dưới nước; công việc làm thường xuyên dưới hầm mỏ.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-34',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 34',
-        question: 'Các hình thức xử lý vi phạm pháp luật Lao động đối với người sử dụng lao động:',
-        options: {
-          A: 'Phạt tiền, đình chỉ thu hồi giấy phép, buộc bồi thường, đóng cửa doanh nghiệp, khiển trách.',
-          B: 'Cảnh cáo, phạt tiền, đình chỉ thu hồi giấy phép, đóng cửa doanh nghiệp.',
-          C: 'Đình chỉ thu hồi giấy phép, đóng cửa doanh nghiệp, cảnh cáo, khiển trách, phạt tiền.',
-          D: 'Cảnh cáo, phạt tiền, đình chỉ thu hồi giấy phép, buộc bồi thường thiệt hại, đóng cửa doanh nghiệp.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B3-35',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 35',
-        question: 'Nguồn thu của quỹ bảo hiểm xã hội:',
-        options: {
-          A: 'Người lao động đóng 10,5% tiền lương, người sử dụng lao động đóng 21,5% tổng quỹ lương, ngân sách Nhà nước, các nguồn thu khác.',
-          B: 'Người lao động đóng tối đa 5% tiền lương, người sử dụng lao động đóng 15% tổng quỹ lương, ngân sách Nhà nước, các nguồn thu khác.',
-          C: 'Người lao động đóng 5% tiền lương, người sử dụng lao động đóng tối đa 15%, các nguồn thu khác.',
-          D: 'Người lao động đóng 5% tiền lương, người sử dụng lao động đóng 15%, ngân sách Nhà nước, các nguồn thu khác.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-36',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 36',
-        question: 'Trường hợp phải ngừng việc, người lao động được trả lương thế nào?',
-        options: {
-          A: 'Nếu do lỗi của người sử dụng lao động thì người lao động được trả đủ lương, nếu do lỗi của người lao động thì hai bên thỏa thuận.',
-          B: 'Nếu do lỗi của người lao động thì người lao động không được trả lương, nếu do lỗi của người sử dụng lao động thì người lao động được trả đủ lương, do khách quan (mất điện, nước...) thì hai bên thỏa thuận.',
-          C: 'Nếu do lỗi của người lao động thì người lao động không được trả lương, do khách quan thì không được hưởng lương.',
-          D: 'Nếu do sự cố điện nước hoặc các nguyên nhân bất khả kháng thì người sử dụng lao động phải trả đủ lương.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B3-37',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 37',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người sử dụng lao động phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng lao động xác định thời hạn trước khi hợp đồng lao động hết hạn bao nhiêu ngày?',
-        options: {
-          A: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 15 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
-          B: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 30 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
-          C: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 45 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.',
-          D: 'Phải thông báo bằng văn bản cho người lao động biết thời điểm chấm dứt hợp đồng ít nhất 60 ngày trước ngày hợp đồng lao động xác định thời hạn hết hạn.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B3-38',
-        topic: 3,
-        topicLabel: 'Bài 3: Pháp luật Lao động',
-        qNum: 'Câu 38',
-        question: 'Theo quy định của Bộ Luật Lao động năm 2019, người sử dụng lao động và người lao động đóng bảo hiểm xã hội trong trường hợp nào?',
-        options: {
-          A: 'Loại bắt buộc áp dụng cho tất cả các doanh nghiệp sử dụng 10 lao động trở lên, loại không bắt buộc áp dụng cho các doanh nghiệp từ 10 lao động trở xuống.',
-          B: 'Loại bắt buộc và loại không bắt buộc. Đối với loại bắt buộc thì người sử dụng lao động và người lao động đều phải đóng bảo hiểm.',
-          C: 'Loại bắt buộc và loại không bắt buộc. Đối với loại không bắt buộc thì người lao động tự lo về bảo hiểm.',
-          D: 'Loại bắt buộc có 10 lao động trở lên thì người sử dụng lao động, người lao động phải đóng bảo hiểm; không bắt buộc có 10 lao động trở xuống thì bảo hiểm được tính vào lương, do người lao động tự đóng.'
-        },
-        answer: 'B'
-      },
-
-      // ================= BÀI 4: PHÁP LUẬT PHÒNG, CHỐNG THAM NHŨNG (15 câu) =================
-      {
-        id: 'B4-1',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 1',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 có hiệu lực khi nào?',
-        options: {
-          A: 'Từ ngày 01 tháng 01 năm 2019.',
-          B: 'Từ ngày 01 tháng 7 năm 2019.',
-          C: 'Từ ngày 01 tháng 09 năm 2019.',
-          D: 'Từ ngày 01 tháng 12 năm 2019.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B4-2',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 2',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, tham nhũng được hiểu như thế nào?',
-        options: {
-          A: 'Tham nhũng là hành vi của một cá nhân đã lợi dụng vị trí công tác của mình để vụ lợi.',
-          B: 'Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.',
-          C: 'Tham nhũng là hành vi vi phạm chế độ công vụ để hưởng lợi bất chính.',
-          D: 'Tham nhũng là hành vi cửa quyền, hách dịch, đòi hỏi, gây khó khăn, phiền hà của người có chức vụ, quyền hạn trong khi thực hiện nhiệm vụ, công vụ.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B4-3',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 3',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thế nào là vụ lợi?',
-        options: {
-          A: 'Vụ lợi là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó để tham nhũng.',
-          B: 'Vụ lợi là việc công chức lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
-          C: 'Vụ lợi là việc người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn nhằm đạt được lợi ích vật chất hoặc lợi ích phi vật chất không chính đáng.',
-          D: 'Vụ lợi là hành vi lợi dụng chức vụ, quyền hạn đó để tham nhũng.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B4-4',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 4',
-        question: 'Chủ thể nào sau đây không được quy định là người có chức vụ, quyền hạn?',
-        options: {
-          A: 'Cán bộ, công chức, viên chức.',
-          B: 'Sĩ quan, quân nhân chuyên nghiệp, công nhân, viên chức quốc phòng trong cơ quan, đơn vị thuộc Quân đội nhân dân.',
-          C: 'Người đại diện phần vốn Nhà nước tại doanh nghiệp.',
-          D: 'Người lao động trong cơ quan, đơn vị, doanh nghiệp.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B4-5',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 5',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, hành vi nào sau đây không phải là hành vi tham nhũng?',
-        options: {
-          A: 'Tham ô tài sản.',
-          B: 'Nhận hối lộ; đưa hối lộ, môi giới hối lộ để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi.',
-          C: 'Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản.',
-          D: 'Không thực hiện kịp thời trách nhiệm giải trình.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B4-6',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 6',
-        question: 'Công dân có quyền gì trong công tác phòng, chống tham nhũng?',
-        options: {
-          A: 'Công dân chỉ có quyền phát hiện và báo tin về hành vi tham nhũng.',
-          B: 'Công dân chỉ có quyền giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
-          C: 'Công dân chỉ có quyền phát hiện, kiến nghị với cơ quan Nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.',
-          D: 'Công dân có quyền phát hiện, phản ánh, tố cáo, tố giác, báo tin về hành vi tham nhũng và được bảo vệ, khen thưởng theo quy định của pháp luật; có quyền kiến nghị với cơ quan nhà nước hoàn thiện pháp luật về phòng, chống tham nhũng và giám sát việc thực hiện pháp luật về phòng, chống tham nhũng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B4-7',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 7',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, khi phát hiện có dấu hiệu tham nhũng trong cơ quan, tổ chức, đơn vị thì cán bộ, công chức, viên chức phải báo cáo với ai?',
-        options: {
-          A: 'Báo cáo ngay cho cơ quan thanh tra.',
-          B: 'Báo cáo ngay với người đứng đầu cơ quan, tổ chức, đơn vị đó; trường hợp người đứng đầu cơ quan, tổ chức, đơn vị có liên quan đến hành vi tham nhũng thì phải báo cáo với người đứng đầu cơ quan, tổ chức, đơn vị có thẩm quyền quản lý cán bộ.',
-          C: 'Báo cáo ngay cho cơ quan cảnh sát điều tra.',
-          D: 'Báo cáo ngay cho lãnh đạo trực tiếp của mình.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B4-8',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 8',
-        question: 'Trong phòng chống tham nhũng, công tác kiểm tra của cơ quan, tổ chức, đơn vị bao gồm những hình thức nào?',
-        options: {
-          A: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng.',
-          B: 'Chỉ kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
-          C: 'Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng; kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng.',
-          D: 'Kiểm tra thường xuyên và kiểm tra đột xuất.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B4-9',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 9',
-        question: 'Khi phát hiện có hành vi tham nhũng, người đứng đầu cơ quan quản lý Nhà nước phải làm gì?',
-        options: {
-          A: 'Kịp thời xử lý theo thẩm quyền hoặc báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
-          B: 'Kịp thời xử lý theo thẩm quyền.',
-          C: 'Báo cho cơ quan có thẩm quyền xử lý theo quy định của pháp luật.',
-          D: 'Họp cơ quan và xử lý nội bộ.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B4-10',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 10',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định, việc xử lý tài sản tham nhũng như thế nào?',
-        options: {
-          A: 'Tài sản tham nhũng phải được thu hồi theo quy định của pháp luật.',
-          B: 'Tài sản tham nhũng phải được trả lại cho chủ sở hữu, người quản lý hợp pháp theo quy định của pháp luật.',
-          C: 'Tài sản tham nhũng phải được tịch thu theo quy định của pháp luật.',
-          D: 'Tài sản tham nhũng phải được thu hồi, trả lại cho chủ sở hữu, người quản lý hợp pháp hoặc tịch thu theo quy định của pháp luật.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B4-11',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 11',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người kê khai tài sản, thu nhập phải có nghĩa vụ gì?',
-        options: {
-          A: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình.',
-          B: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng.',
-          C: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, con chưa thành niên.',
-          D: 'Người có nghĩa vụ kê khai phải kê khai tài sản, thu nhập và biến động về tài sản, thu nhập của mình, của vợ hoặc chồng, con chưa thành niên.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B4-12',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 12',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, người đứng đầu, cấp phó của người đứng đầu cơ quan, tổ chức, đơn vị không được bố trí những người nào giữ chức vụ quản lý về tổ chức nhân sự, kế toán, làm thủ quỹ, thủ kho trong cơ quan, tổ chức, đơn vị hoặc giao dịch, mua bán hàng hóa, dịch vụ, ký kết hợp đồng cho cơ quan, tổ chức, đơn vị đó?',
-        options: {
-          A: 'Vợ hoặc chồng.',
-          B: 'Vợ hoặc chồng, bố, mẹ, con, anh, chị, em ruột.',
-          C: 'Bố, mẹ, con, anh, chị, em ruột.',
-          D: 'Bố, mẹ, con, anh, chị, em vợ.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'B4-13',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 13',
-        question: 'Luật Phòng, chống tham nhũng năm 2018 quy định việc tặng quà của cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được hiểu như thế nào?',
-        options: {
-          A: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn không được sử dụng tài chính công, tài sản công làm quà tặng, trừ trường hợp tặng quà vì mục đích từ thiện, đối ngoại và trong trường hợp cần thiết khác theo quy định của pháp luật.',
-          B: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng vì mục đích từ thiện và đối ngoại.',
-          C: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn được sử dụng tài chính công, tài sản công làm quà tặng.',
-          D: 'Cơ quan, tổ chức, đơn vị, người có chức vụ, quyền hạn tuyệt đối không được sử dụng tài chính công, tài sản công làm quà tặng.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B4-14',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 14',
-        question: 'Theo quy định của Luật Phòng, chống tham nhũng năm 2018, thời hạn định kỳ chuyển đổi vị trí công tác là bao nhiêu năm?',
-        options: {
-          A: 'Từ đủ 02 năm đến 05 năm theo đặc thù của từng ngành, lĩnh vực.',
-          B: 'Từ đủ 03 năm đến 06 năm theo đặc thù của từng ngành, lĩnh vực.',
-          C: 'Từ đủ 04 năm đến 07 năm theo đặc thù của từng ngành, lĩnh vực.',
-          D: 'Từ đủ 05 năm đến 08 năm theo đặc thù của từng ngành, lĩnh vực.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B4-15',
-        topic: 4,
-        topicLabel: 'Bài 4: Phòng, chống tham nhũng',
-        qNum: 'Câu 15',
-        question: 'Tài sản, thu nhập phải kê khai bao gồm những gì?',
-        options: {
-          A: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên.',
-          B: 'Chỉ kê khai quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng.',
-          C: 'Quyền sử dụng đất, nhà ở, công trình xây dựng và tài sản khác gắn liền với đất, nhà ở, công trình xây dựng; kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50.000.000 đồng trở lên; tài sản, tài khoản ở nước ngoài; tổng thu nhập giữa 02 lần kê khai.',
-          D: 'Chỉ kê khai tài sản, tài khoản ở nước ngoài.'
-        },
-        answer: 'C'
-      },
-
-      // ================= BÀI 5: PHÁP LUẬT BẢO VỆ QUYỀN LỢI NGƯỜI TIÊU DÙNG (7 câu) =================
-      {
-        id: 'B5-1',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 1',
-        question: 'Luật Bảo vệ quyền lợi người tiêu dùng 2023 đã được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam khóa XV, kỳ họp thứ 5 thông qua ngày tháng năm nào?',
-        options: {
-          A: 'Ngày 20/06/2023.',
-          B: 'Ngày 01/07/2024.',
-          C: 'Ngày 20/07/2023.',
-          D: 'Ngày 20/08/2013.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'B5-2',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 2',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, nguyên tắc bảo vệ quyền lợi người tiêu dùng được quy định bao gồm:',
-        options: {
-          A: 'Bảo vệ quyền lợi người tiêu dùng là trách nhiệm của Nhà nước, tổ chức, cá nhân và toàn xã hội.',
-          B: 'Quyền, lợi ích hợp pháp của người tiêu dùng được công nhận, tôn trọng, bảo đảm và bảo vệ theo quy định của pháp luật.',
-          C: 'Bảo vệ quyền lợi người tiêu dùng phải được chủ động thực hiện kịp thời, công bằng, minh bạch, đúng pháp luật.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B5-3',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 3',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng 2023, người tiêu dùng là những ai?',
-        options: {
-          A: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân.',
-          B: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của gia đình.',
-          C: 'Người tiêu dùng là người mua, sử dụng sản phẩm, hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của cá nhân, gia đình, cơ quan, tổ chức và không vì mục đích thương mại.',
-          D: 'Là người mua sử dụng hàng hóa, dịch vụ cho mục đích tiêu dùng, sinh hoạt của tổ chức.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B5-4',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 4',
-        question: 'Theo Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, quyền của người tiêu dùng được quy định như thế nào?',
-        options: {
-          A: 'Được bảo đảm an toàn tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, bảo vệ thông tin, quyền, lợi ích hợp pháp khác khi tham gia giao dịch, sử dụng sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh cung cấp.',
-          B: 'Được cung cấp hóa đơn, chứng từ, tài liệu liên quan đến giao dịch; thông tin kịp thời, chính xác, đầy đủ về sản phẩm, hàng hóa, dịch vụ, nội dung giao dịch, nguồn gốc, xuất xứ sản phẩm, hàng hóa, dịch vụ và về tổ chức, cá nhân kinh doanh.',
-          C: 'Lựa chọn sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh theo nhu cầu, điều kiện thực tế của mình; quyết định tham gia hoặc không tham gia giao dịch; thỏa thuận các nội dung giao dịch với tổ chức, cá nhân kinh doanh; được cung cấp sản phẩm, hàng hóa, dịch vụ đúng với nội dung đã giao kết.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B5-5',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 5',
-        question: 'Theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng năm 2023, người tiêu dùng có nghĩa vụ gì?',
-        options: {
-          A: 'Kiểm tra sản phẩm, hàng hóa trước khi nhận theo quy định của pháp luật; lựa chọn tiêu dùng sản phẩm, hàng hóa có nguồn gốc, xuất xứ rõ ràng.',
-          B: 'Tiêu dùng không vi phạm pháp luật, không trái với thuần phong mỹ tục và đạo đức xã hội, không xâm phạm đến lợi ích quốc gia, dân tộc, lợi ích công cộng, không gây nguy hại đến tính mạng, sức khỏe, tài sản của mình và của người khác.',
-          C: 'Chịu trách nhiệm về việc cung cấp không chính xác hoặc không đầy đủ về thông tin liên quan đến giao dịch giữa người tiêu dùng và tổ chức, cá nhân kinh doanh theo quy định của pháp luật.',
-          D: 'Cả A, B và C đều đúng.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'B5-6',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 6',
-        question: 'Khi giao dịch, sử dụng hàng hóa, dịch vụ, người tiêu dùng được quyền cung cấp những thông tin nào?',
-        options: {
-          A: 'Được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ.',
-          B: 'Được quyền cung cấp nội dung giao dịch hàng hóa, dịch vụ; nguồn gốc, xuất xứ hàng hóa.',
-          C: 'Câu A, B đều đúng.',
-          D: 'Câu A, B đều sai.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'B5-7',
-        topic: 5,
-        topicLabel: 'Bài 5: Bảo vệ quyền lợi NTD',
-        qNum: 'Câu 7',
-        question: 'Luật Bảo vệ quyền lợi người tiêu dùng quy định về trách nhiệm của tổ chức, cá nhân kinh doanh với người tiêu dùng trong giao dịch trên không gian mạng:',
-        options: {
-          A: 'Xây dựng, công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng, trong đó phân định rõ trách nhiệm của các bên tham gia giao dịch.',
-          B: 'Cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu.',
-          C: 'Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán.',
-          D: 'Cả A và B đều đúng.'
-        },
-        answer: 'D'
-      }
+    const FILTERS = [
+      { id: 'all', name: 'Tất cả (40)' },
+      { id: 'part-1', name: 'Phần I: Nhiều lựa chọn (32)' },
+      { id: 'part-2', name: 'Phần II: Đúng - Sai (8)' },
+      { id: 'lesson-6', name: 'Bài 6 (6)' },
+      { id: 'lesson-7', name: 'Bài 7 (8)' },
+      { id: 'lesson-8', name: 'Bài 8 (8)' },
+      { id: 'lesson-9', name: 'Bài 9 (7)' },
+      { id: 'lesson-10', name: 'Bài 10 (4)' },
+      { id: 'lesson-11', name: 'Bài 11 (7)' }
     ];
 
     const LETTERS = ['A', 'B', 'C', 'D'];
 
-    // Hàm trộn mảng Fisher-Yates (không làm biến đổi mảng gốc)
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & LOGIC XÁO TRỘN
+    // =========================================================================
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      selectedFilter: 'all',
+      searchQuery: '',
+      // Part I: { [qId]: 'A'|'B'|'C'|'D' }
+      // Part II: { [qId]: { a: true|false, b: ..., c: ..., d: ... } }
+      userAnswers: {},
+      darkMode: false,
+      quizQuestionOrder: [],
+      quizOptionOrders: {},
+      onlyWrongQuizIds: null // null | Set<string>
+    };
+
     function shuffleArray(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1797,307 +1720,512 @@
       return copy;
     }
 
-    // Tạo bản trình bày câu hỏi: ở chế độ luyện thi thì trộn cả thứ tự câu và thứ tự 4 đáp án,
-    // đồng thời gắn cờ isCorrect theo nội dung đáp án đúng gốc.
-    function buildQuizSessionQuestions(baseList) {
-      const shuffledQuestions = shuffleArray(baseList);
-      return shuffledQuestions.map(q => {
-        const correctOriginalText = q.options[q.answer];
-        const rawEntries = LETTERS.map(origKey => ({
-          text: q.options[origKey],
-          isCorrect: q.options[origKey] === correctOriginalText
-        }));
-        const shuffledEntries = shuffleArray(rawEntries);
-        const mappedOptions = shuffledEntries.map((entry, idx) => ({
-          letter: LETTERS[idx],
-          text: entry.text,
-          isCorrect: entry.isCorrect
-        }));
-        return {
-          ...q,
-          shuffledOptions: mappedOptions
-        };
+    function randomizeQuiz(targetIds = null) {
+      const ids = targetIds || QUESTIONS.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        if (q.part === 1) {
+          nextOptionOrders[q.id] = shuffleArray(LETTERS);
+        }
       });
+      state.quizOptionOrders = nextOptionOrders;
     }
 
-    const state = {
-      mode: 'review', // 'review' | 'quiz'
-      selectedTopic: 'all',
-      searchQuery: '',
-      userAnswers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
-      quizSession: []
-    };
-
-    const questionsContainer = document.getElementById('questionsContainer');
-    const topicTabsContainer = document.getElementById('topicTabs');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const modeReviewBtn = document.getElementById('modeReviewBtn');
-    const modeQuizBtn = document.getElementById('modeQuizBtn');
-    const quizStatsBar = document.getElementById('quizStatsBar');
-    const statAnswered = document.getElementById('statAnswered');
-    const statCorrect = document.getElementById('statCorrect');
-    const statWrong = document.getElementById('statWrong');
-    const progressBar = document.getElementById('progressBar');
-    const shuffleQuizBtn = document.getElementById('shuffleQuizBtn');
-    const resetQuizBtn = document.getElementById('resetQuizBtn');
-    const resultCountText = document.getElementById('resultCountText');
-    const emptyState = document.getElementById('emptyState');
-    const resetFilterBtn = document.getElementById('resetFilterBtn');
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeLabel = document.getElementById('themeLabel');
-
-    function syncThemeLabel() {
-      const isDark = document.documentElement.classList.contains('dark');
-      themeLabel.textContent = isDark ? 'Giao diện Sáng' : 'Giao diện Tối';
-    }
-
-    function initTheme() {
-      const savedTheme = localStorage.getItem('law_quiz_theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
       } else {
-        document.documentElement.classList.remove('dark');
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
       }
-      syncThemeLabel();
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      localStorage.setItem('law_quiz_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      syncThemeLabel();
-    });
-
-    function renderTopicTabs() {
-      topicTabsContainer.innerHTML = TOPICS.map(t => {
-        const isActive = state.selectedTopic === t.id;
-        return `<button type="button" data-topic="${t.id}" class="topic-tab ${isActive ? 'active' : ''}">${t.name}</button>`;
-      }).join('');
-
-      document.querySelectorAll('.topic-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-topic');
-          state.selectedTopic = val === 'all' ? 'all' : Number(val);
-          if (state.mode === 'quiz') {
-            startNewQuizSession();
-          } else {
-            renderTopicTabs();
-            renderQuestions();
-          }
-        });
-      });
-    }
-
-    function getSourceListForCurrentMode() {
-      if (state.mode === 'quiz') {
-        return state.quizSession;
-      }
-      return QUESTIONS.map(q => ({
-        ...q,
-        shuffledOptions: LETTERS.map(letter => ({
-          letter,
-          text: q.options[letter],
-          isCorrect: letter === q.answer
-        }))
-      }));
     }
 
     function getFilteredQuestions() {
-      const keyword = state.searchQuery.trim().toLowerCase();
-      const source = getSourceListForCurrentMode();
-      return source.filter(item => {
-        const matchTopic = state.selectedTopic === 'all' || item.topic === state.selectedTopic;
-        if (!matchTopic) return false;
-        if (!keyword) return true;
+      const q = state.searchQuery.trim().toLowerCase();
 
-        const inQuestion = item.question.toLowerCase().includes(keyword) || item.qNum.toLowerCase().includes(keyword);
-        const inOptions = item.shuffledOptions.some(opt => opt.text.toLowerCase().includes(keyword));
-        return inQuestion || inOptions;
+      const matched = QUESTIONS.filter(item => {
+        if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
+          return state.onlyWrongQuizIds.has(item.id);
+        }
+
+        if (state.selectedFilter === 'part-1' && item.part !== 1) return false;
+        if (state.selectedFilter === 'part-2' && item.part !== 2) return false;
+        if (state.selectedFilter.startsWith('lesson-')) {
+          const lessonNum = Number(state.selectedFilter.split('-')[1]);
+          if (item.lesson !== lessonNum) return false;
+        }
+
+        if (!q || state.mode === 'quiz') return true;
+
+        const inTitle = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        if (item.part === 1) {
+          const inOpts = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+          return inTitle || inOpts;
+        } else {
+          const inPassage = (item.passage && item.passage.toLowerCase().includes(q)) ||
+            (item.passageItems && item.passageItems.some(p => p.toLowerCase().includes(q))) ||
+            (item.source && item.source.toLowerCase().includes(q));
+          const inStmts = item.statements.some(st => st.text.toLowerCase().includes(q));
+          return inTitle || inPassage || inStmts;
+        }
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderTopicTabs() {
+      const tabsEl = document.getElementById('topicTabs');
+      tabsEl.innerHTML = '';
+
+      FILTERS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = !state.onlyWrongQuizIds && state.selectedFilter === f.id;
+        btn.className = `topic-tab${isActive ? ' active' : ''}`;
+        btn.textContent = f.name;
+        btn.addEventListener('click', () => {
+          state.selectedFilter = f.id;
+          state.onlyWrongQuizIds = null;
+          if (state.mode === 'quiz') {
+            state.userAnswers = {};
+            randomizeQuiz();
+          }
+          renderAll();
+        });
+        tabsEl.appendChild(btn);
       });
     }
 
-    function startNewQuizSession() {
-      state.userAnswers = {};
-      state.quizSession = buildQuizSessionQuestions(QUESTIONS);
+    function isQuestionHasWrong(item) {
+      const ans = state.userAnswers[item.id];
+      if (!ans) return false;
+      if (item.part === 1) {
+        return ans !== item.answer;
+      } else {
+        return item.statements.some(st => typeof ans[st.key] === 'boolean' && ans[st.key] !== st.answer);
+      }
+    }
+
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const wrongBanner = document.getElementById('wrongModeBanner');
+
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        wrongBanner.classList.add('hidden');
+        return;
+      }
+
+      statsBar.classList.remove('hidden');
+      wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
+
+      let totalItems = 0;
+      let answeredItems = 0;
+      let correctItems = 0;
+      let wrongItems = 0;
+      let wrongQuestionsCount = 0;
+
+      filteredList.forEach(item => {
+        if (isQuestionHasWrong(item)) {
+          wrongQuestionsCount++;
+        }
+
+        if (item.part === 1) {
+          totalItems += 1;
+          const chosen = state.userAnswers[item.id];
+          if (chosen) {
+            answeredItems += 1;
+            if (chosen === item.answer) {
+              correctItems += 1;
+            } else {
+              wrongItems += 1;
+            }
+          }
+        } else {
+          totalItems += item.statements.length;
+          const ansMap = state.userAnswers[item.id] || {};
+          item.statements.forEach(st => {
+            if (typeof ansMap[st.key] === 'boolean') {
+              answeredItems += 1;
+              if (ansMap[st.key] === st.answer) {
+                correctItems += 1;
+              } else {
+                wrongItems += 1;
+              }
+            }
+          });
+        }
+      });
+
+      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
+      const accuracy = answeredItems > 0 ? Math.round((correctItems / answeredItems) * 100) : 0;
+
+      document.getElementById('statAnswered').textContent = `${answeredItems}/${totalItems}`;
+      document.getElementById('statCorrect').textContent = String(correctItems);
+      document.getElementById('statWrong').textContent = String(wrongItems);
+      document.getElementById('statRate').textContent = `${accuracy}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrongQuestionsCount})`;
+      retryWrongBtn.disabled = wrongQuestionsCount === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
+      const searchWrap = document.getElementById('searchWrap');
+
+      searchWrap.classList.toggle('hidden', state.mode === 'quiz');
+
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
+
+      const modeLabel = state.mode === 'review' ? 'Ôn tập (Xem đáp án)' : 'Luyện thi (Ngẫu nhiên)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const badgesWrap = document.createElement('div');
+        badgesWrap.className = 'q-badges';
+
+        const partBadge = document.createElement('span');
+        partBadge.className = 'q-badge part-badge';
+        partBadge.textContent = item.part === 1 ? 'Phần I • Nhiều lựa chọn' : 'Phần II • Đúng - Sai';
+
+        const lessonBadge = document.createElement('span');
+        lessonBadge.className = 'q-badge';
+        lessonBadge.textContent = item.lessonLabel;
+
+        badgesWrap.appendChild(partBadge);
+        badgesWrap.appendChild(lessonBadge);
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badgesWrap);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        card.appendChild(header);
+        card.appendChild(title);
+
+        if (item.part === 1) {
+          const optionsDiv = document.createElement('div');
+          optionsDiv.className = 'options-list';
+
+          const optionKeysInDisplayOrder =
+            state.mode === 'quiz'
+              ? (state.quizOptionOrders[item.id] || LETTERS)
+              : LETTERS;
+
+          const chosenOriginalKey = state.userAnswers[item.id] || null;
+          const correctAnswerText = item.options[item.answer];
+
+          optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+            const displayLetter = LETTERS[displayIdx];
+            const optionText = item.options[originalKey];
+            const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+            const isChosenOption = originalKey === chosenOriginalKey;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn';
+
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'opt-letter';
+            letterSpan.textContent = displayLetter;
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'opt-text';
+            textSpan.textContent = optionText;
+
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'opt-tag';
+
+            if (state.mode === 'review') {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else {
+                btn.classList.add('dimmed');
+              }
+            } else {
+              if (!chosenOriginalKey) {
+                btn.classList.add('interactive');
+                btn.addEventListener('click', () => {
+                  state.userAnswers[item.id] = originalKey;
+                  renderQuestions();
+                });
+              } else {
+                btn.disabled = true;
+                if (isCorrectOption) {
+                  btn.classList.add('correct');
+                  tagSpan.textContent = 'Đáp án đúng';
+                } else if (isChosenOption) {
+                  btn.classList.add('wrong');
+                  tagSpan.textContent = 'Bạn chọn sai';
+                } else {
+                  btn.classList.add('dimmed');
+                }
+              }
+            }
+
+            btn.appendChild(letterSpan);
+            btn.appendChild(textSpan);
+            if (tagSpan.textContent) {
+              btn.appendChild(tagSpan);
+            }
+
+            optionsDiv.appendChild(btn);
+          });
+
+          card.appendChild(optionsDiv);
+        } else {
+          // PHẦN II: TƯ LIỆU + 4 Ý ĐÚNG - SAI (a, b, c, d)
+          const passageBox = document.createElement('div');
+          passageBox.className = 'passage-box';
+
+          if (item.passageType === 'quote') {
+            const p = document.createElement('p');
+            p.className = 'passage-quote';
+            p.textContent = item.passage;
+            passageBox.appendChild(p);
+          } else if (item.passageType === 'list') {
+            const ul = document.createElement('ul');
+            ul.className = 'passage-list';
+            item.passageItems.forEach(line => {
+              const li = document.createElement('li');
+              li.textContent = line;
+              ul.appendChild(li);
+            });
+            passageBox.appendChild(ul);
+          }
+
+          if (item.source) {
+            const src = document.createElement('div');
+            src.className = 'passage-source';
+            src.textContent = item.source;
+            passageBox.appendChild(src);
+          }
+
+          card.appendChild(passageBox);
+
+          const tfList = document.createElement('div');
+          tfList.className = 'tf-list';
+
+          const ansMap = state.userAnswers[item.id] || {};
+
+          item.statements.forEach(st => {
+            const row = document.createElement('div');
+            row.className = 'tf-row';
+
+            const stmtDiv = document.createElement('div');
+            stmtDiv.className = 'tf-statement';
+
+            const keySpan = document.createElement('span');
+            keySpan.className = 'tf-key';
+            keySpan.textContent = `${st.key})`;
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = st.text;
+
+            stmtDiv.appendChild(keySpan);
+            stmtDiv.appendChild(textSpan);
+
+            const controlsDiv = document.createElement('div');
+            controlsDiv.className = 'tf-controls';
+
+            const chosenVal = typeof ansMap[st.key] === 'boolean' ? ansMap[st.key] : null;
+
+            [
+              { label: 'Đúng', val: true },
+              { label: 'Sai', val: false }
+            ].forEach(choice => {
+              const pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'tf-pill';
+
+              if (state.mode === 'review') {
+                pill.disabled = true;
+                if (choice.val === st.answer) {
+                  pill.classList.add('pill-correct');
+                  pill.textContent = `✓ ${choice.label}`;
+                  row.classList.add('correct');
+                } else {
+                  pill.classList.add('pill-dimmed');
+                  pill.textContent = choice.label;
+                }
+              } else {
+                if (chosenVal === null) {
+                  pill.classList.add('interactive');
+                  pill.textContent = choice.label;
+                  pill.addEventListener('click', () => {
+                    if (!state.userAnswers[item.id]) {
+                      state.userAnswers[item.id] = {};
+                    }
+                    state.userAnswers[item.id][st.key] = choice.val;
+                    renderQuestions();
+                  });
+                } else {
+                  pill.disabled = true;
+                  const isRowCorrect = chosenVal === st.answer;
+                  if (isRowCorrect) {
+                    row.classList.add('correct');
+                  } else {
+                    row.classList.add('wrong');
+                  }
+
+                  if (choice.val === st.answer) {
+                    pill.classList.add('pill-correct');
+                    pill.textContent = `✓ ${choice.label}`;
+                  } else if (choice.val === chosenVal) {
+                    pill.classList.add('pill-wrong');
+                    pill.textContent = `✕ ${choice.label}`;
+                  } else {
+                    pill.classList.add('pill-dimmed');
+                    pill.textContent = choice.label;
+                  }
+                }
+              }
+
+              controlsDiv.appendChild(pill);
+            });
+
+            row.appendChild(stmtDiv);
+            row.appendChild(controlsDiv);
+            tfList.appendChild(row);
+          });
+
+          card.appendChild(tfList);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
       renderTopicTabs();
       renderQuestions();
     }
 
-    function updateQuizStats(filteredList) {
-      const total = filteredList.length;
-      let answered = 0;
-      let correct = 0;
-      let wrong = 0;
-
-      filteredList.forEach(q => {
-        const userLetter = state.userAnswers[q.id];
-        if (userLetter) {
-          answered++;
-          const chosenOpt = q.shuffledOptions.find(o => o.letter === userLetter);
-          if (chosenOpt && chosenOpt.isCorrect) {
-            correct++;
-          } else {
-            wrong++;
-          }
-        }
-      });
-
-      statAnswered.textContent = `${answered}/${total}`;
-      statCorrect.textContent = correct;
-      statWrong.textContent = wrong;
-      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      progressBar.style.width = `${pct}%`;
-    }
-
-    function renderQuestions() {
-      const filtered = getFilteredQuestions();
-      resultCountText.textContent = `Đang hiển thị ${filtered.length} câu hỏi`;
-
-      if (state.mode === 'quiz') {
-        updateQuizStats(filtered);
-      }
-
-      if (filtered.length === 0) {
-        questionsContainer.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      const isReview = state.mode === 'review';
-
-      questionsContainer.innerHTML = filtered.map((q, index) => {
-        const userChoice = state.userAnswers[q.id];
-
-        const optionsHtml = q.shuffledOptions.map(opt => {
-          const isUserSelected = userChoice === opt.letter;
-          let extraClass = '';
-          let tagHtml = '';
-
-          if (isReview) {
-            if (opt.isCorrect) {
-              extraClass = 'correct';
-              tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
-            } else {
-              extraClass = 'dimmed';
-            }
-          } else {
-            extraClass = 'interactive';
-            if (userChoice) {
-              if (opt.isCorrect) {
-                extraClass = 'correct';
-                tagHtml = `<span class="opt-tag">✓ Đúng</span>`;
-              } else if (isUserSelected && !opt.isCorrect) {
-                extraClass = 'wrong';
-                tagHtml = `<span class="opt-tag">✕ Bạn chọn</span>`;
-              } else {
-                extraClass = 'dimmed';
-              }
-            }
-          }
-
-          return `
-            <button
-              type="button"
-              data-qid="${q.id}"
-              data-opt="${opt.letter}"
-              ${isReview ? 'disabled' : ''}
-              class="opt-btn ${extraClass}"
-            >
-              <span class="opt-letter">${opt.letter}</span>
-              <span class="opt-text">${opt.text}</span>
-              ${tagHtml}
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <article class="q-card">
-            <div class="q-header">
-              <span class="q-badge">${q.topicLabel}</span>
-              <span class="q-index">#${index + 1}</span>
-            </div>
-            <h2 class="q-title">
-              <span class="q-num">${q.qNum}:</span>${q.question}
-            </h2>
-            <div class="options-list">
-              ${optionsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      if (!isReview) {
-        document.querySelectorAll('.opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const qId = btn.getAttribute('data-qid');
-            const optLetter = btn.getAttribute('data-opt');
-            state.userAnswers[qId] = optLetter;
-            renderQuestions();
-          });
-        });
-      }
-    }
-
-    function setMode(newMode) {
-      state.mode = newMode;
-      if (newMode === 'review') {
-        modeReviewBtn.classList.add('active');
-        modeQuizBtn.classList.remove('active');
-        quizStatsBar.classList.add('hidden');
-        renderQuestions();
-      } else {
-        modeQuizBtn.classList.add('active');
-        modeReviewBtn.classList.remove('active');
-        quizStatsBar.classList.remove('hidden');
-        startNewQuizSession();
-      }
-    }
-
-    modeReviewBtn.addEventListener('click', () => setMode('review'));
-    modeQuizBtn.addEventListener('click', () => setMode('quiz'));
-
-    shuffleQuizBtn.addEventListener('click', () => {
-      startNewQuizSession();
+    // =========================================================================
+    // SỰ KIỆN ĐIỀU KHIỂN
+    // =========================================================================
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      state.onlyWrongQuizIds = null;
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderAll();
     });
 
-    resetQuizBtn.addEventListener('click', () => {
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.onlyWrongQuizIds = null;
       state.userAnswers = {};
-      renderQuestions();
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderAll();
     });
 
-    searchInput.addEventListener('input', (e) => {
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
       state.searchQuery = e.target.value;
       clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
       renderQuestions();
     });
 
     clearSearchBtn.addEventListener('click', () => {
-      state.searchQuery = '';
       searchInput.value = '';
+      state.searchQuery = '';
       clearSearchBtn.classList.add('hidden');
       renderQuestions();
     });
 
-    resetFilterBtn.addEventListener('click', () => {
-      state.selectedTopic = 'all';
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const currentList = getFilteredQuestions();
+      const wrongIds = currentList
+        .filter(item => isQuestionHasWrong(item))
+        .map(item => item.id);
+
+      if (wrongIds.length === 0) return;
+
+      state.onlyWrongQuizIds = new Set(wrongIds);
+      state.userAnswers = {};
+      randomizeQuiz(wrongIds);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.selectedFilter = 'all';
+      state.onlyWrongQuizIds = null;
       state.searchQuery = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       if (state.mode === 'quiz') {
-        startNewQuizSession();
-      } else {
-        renderTopicTabs();
-        renderQuestions();
+        state.userAnswers = {};
+        randomizeQuiz();
       }
+      renderAll();
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      renderTopicTabs();
-      renderQuestions();
-    });
+    // Khởi chạy ứng dụng
+    randomizeQuiz();
+    applyTheme();
+    renderAll();
   </script>
 </body>
 </html>
