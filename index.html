@@ -1,25 +1,24 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Trắc Nghiệm lớp 12</title>
+  <title>Ôn Tập Trắc Nghiệm SQL Server - Đề 1</title>
   <style>
-    /* =======================================================================
-       BIẾN MÀU GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
-       ======================================================================= */
+    /* =====================================================================
+       BẢNG MÀU & GIAO DIỆN SÁNG / TỐI (LIGHT & DARK MODE)
+       ===================================================================== */
     :root {
-      --bg: #f6f7fb;
+      --bg: #f4f7fb;
       --surface: #ffffff;
-      --surface-2: #f1f3f8;
-      --text: #111827;
-      --text-muted: #525866;
-      --border: #dfe3ec;
-      --primary: #b91c1c;
-      --primary-hover: #991b1b;
-      --primary-soft: #fef2f2;
-      --accent: #b45309;
-      --accent-soft: #fffbeb;
+      --surface-2: #edf2f7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4ee;
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --primary-soft: #e0f2fe;
       --success-bg: #ecfdf5;
       --success-border: #10b981;
       --success-text: #047857;
@@ -32,17 +31,15 @@
     }
 
     html.dark {
-      --bg: #0b0d12;
-      --surface: #141821;
-      --surface-2: #1d2330;
+      --bg: #070d16;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
       --text: #f8fafc;
-      --text-muted: #9ca3af;
-      --border: #2a3140;
-      --primary: #ef4444;
-      --primary-hover: #f87171;
-      --primary-soft: rgba(239, 68, 68, 0.16);
-      --accent: #fbbf24;
-      --accent-soft: rgba(245, 158, 11, 0.15);
+      --text-muted: #94a3b8;
+      --border: #243247;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.16);
       --success-bg: rgba(16, 185, 129, 0.15);
       --success-border: #10b981;
       --success-text: #34d399;
@@ -83,21 +80,21 @@
       display: none !important;
     }
 
-    /* =======================================================================
-       THANH ĐIỀU HƯỚNG CỐ ĐỊNH TRÊN CÙNG (MOBILE-FIRST)
-       ======================================================================= */
+    /* =====================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER)
+       ===================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.06);
       padding-top: env(safe-area-inset-top);
     }
 
     .container {
-      max-width: 940px;
+      max-width: 920px;
       width: 100%;
       margin: 0 auto;
       padding: 0 12px;
@@ -143,13 +140,13 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
+      box-shadow: 0 2px 6px rgba(3, 105, 161, 0.25);
     }
 
     .brand h1 {
@@ -258,9 +255,7 @@
       color: var(--primary);
     }
 
-    /* =======================================================================
-       Ô TÌM KIẾM & BỘ LỌC PHẦN / BÀI HỌC
-       ======================================================================= */
+    /* Ô tìm kiếm dùng font-size 16px trên mobile để tránh iOS tự zoom */
     .search-wrap {
       position: relative;
       width: 100%;
@@ -319,53 +314,7 @@
       font-size: 14px;
     }
 
-    .topic-tabs {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 4px;
-      scrollbar-width: none;
-    }
-
-    .topic-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .topic-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      padding: 8px 13px;
-      min-height: 42px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .topic-tab {
-        padding: 7px 14px;
-        min-height: 36px;
-        font-size: 13px;
-      }
-    }
-
-    .topic-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* =======================================================================
-       THANH THỐNG KÊ CHẾ ĐỘ LUYỆN THI
-       ======================================================================= */
+    /* Thanh thống kê chế độ Luyện thi */
     .quiz-bar {
       padding-top: 9px;
       border-top: 1px solid var(--border);
@@ -510,9 +459,9 @@
       cursor: not-allowed;
     }
 
-    /* =======================================================================
-       NỘI DUNG CÂU HỎI & PHƯƠNG ÁN TRẢ LỜI
-       ======================================================================= */
+    /* =====================================================================
+       NỘI DUNG CÂU HỎI & LỰA CHỌN ĐÁP ÁN
+       ===================================================================== */
     main {
       flex: 1;
       padding: 16px 0 32px;
@@ -579,13 +528,6 @@
       flex-wrap: wrap;
     }
 
-    .q-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .q-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -594,11 +536,6 @@
       font-weight: 600;
       background: var(--primary-soft);
       color: var(--primary);
-    }
-
-    .q-badge.part-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
     }
 
     .q-index {
@@ -626,38 +563,6 @@
       color: var(--primary);
       font-weight: 700;
       margin-right: 4px;
-    }
-
-    .passage-box {
-      background: var(--surface-2);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .passage-quote {
-      margin: 0;
-      font-style: italic;
-    }
-
-    .passage-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .passage-source {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-      text-align: right;
     }
 
     .options-list {
@@ -794,122 +699,6 @@
       color: var(--danger-text);
     }
 
-    /* Phần II: Câu hỏi Đúng - Sai */
-    .tf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tf-row {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .tf-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 14px;
-        gap: 14px;
-      }
-    }
-
-    .tf-row.correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
-
-    .tf-row.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-
-    .tf-statement {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 14px;
-      line-height: 1.55;
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .tf-key {
-      font-weight: 700;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .tf-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .tf-pill {
-      flex: 1;
-      min-width: 78px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-    }
-
-    @media (min-width: 640px) {
-      .tf-pill {
-        flex: initial;
-        min-height: 38px;
-        padding: 6px 14px;
-      }
-    }
-
-    .tf-pill.interactive:hover,
-    .tf-pill.interactive:active {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .tf-pill:disabled {
-      cursor: default;
-    }
-
-    .tf-pill.pill-correct {
-      background: var(--success-border);
-      border-color: var(--success-border);
-      color: #ffffff;
-    }
-
-    .tf-pill.pill-wrong {
-      background: var(--danger-border);
-      border-color: var(--danger-border);
-      color: #ffffff;
-    }
-
-    .tf-pill.pill-dimmed {
-      opacity: 0.55;
-    }
-
     .empty-state {
       text-align: center;
       padding: 44px 16px;
@@ -931,9 +720,9 @@
       cursor: pointer;
     }
 
-    /* =======================================================================
-       CHÂN TRANG CHỈ GIỮ NÚT LÊN ĐẦU TRANG
-       ======================================================================= */
+    /* =====================================================================
+       CHÂN TRANG CHỈ CÓ NÚT LÊN ĐẦU TRANG
+       ===================================================================== */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -969,10 +758,10 @@
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
             </svg>
           </div>
-          <h1>Ôn Tập Trắc Nghiệm lớp 12</h1>
+          <h1>Ôn Tập Trắc Nghiệm SQL Server - Đề 1</h1>
         </div>
 
         <div class="controls-row">
@@ -997,12 +786,10 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="Tìm kiếm từ khóa câu hỏi, tư liệu hoặc đáp án..."
+          placeholder="Tìm kiếm từ khóa câu hỏi hoặc đáp án..."
         />
         <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
       </div>
-
-      <div id="topicTabs" class="topic-tabs"></div>
 
       <div id="quizStatsBar" class="quiz-bar hidden">
         <div class="quiz-stats">
@@ -1034,8 +821,8 @@
 
       <div id="emptyState" class="empty-state hidden">
         <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
-        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại chủ đề khác.</div>
-        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại bộ lọc</button>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử nhập từ khóa khác để tìm kiếm.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại tìm kiếm</button>
       </div>
     </div>
   </main>
@@ -1046,665 +833,620 @@
 
   <script>
     // =========================================================================
-    // CƠ SỞ DỮ LIỆU 40 CÂU HỎI ĐỀ CƯƠNG ÔN TẬP LỊCH SỬ 12 (PHẦN I & PHẦN II)
+    // CƠ SỞ DỮ LIỆU 50 CÂU HỎI TRẮC NGHIỆM SQL SERVER (ĐỀ 1)
     // =========================================================================
     const QUESTIONS = [
-      // ----------------- PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (32 CÂU) -----------------
       {
-        id: 'P1-1',
-        part: 1,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 1 (Bài 6)',
-        question: 'Sự kiện quốc tế nào sau đây tạo ra thời cơ khách quan thuận lợi để nhân dân Việt Nam vùng lên Tổng khởi nghĩa giành chính quyền vào tháng 8 năm 1945?',
+        id: 'DE1-1',
+        qNum: 'Câu 1',
+        question: 'Quy tắc bắt buộc khi sử dụng mệnh đề phân nhóm GROUP BY kết hợp với các hàm thống kê gộp (như SUM, COUNT, AVG) trong câu lệnh SELECT là gì?',
         options: {
-          A: 'Phát xít Đức đầu hàng quân Đồng minh không điều kiện.',
-          B: 'Quân phiệt Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.',
-          C: 'Hồng quân Liên Xô mở chiến dịch công phá thủ đô Béc-lin.',
-          D: 'Quân đội Trung Hoa Dân quốc tiến vào miền Bắc Việt Nam.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-2',
-        part: 1,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 2 (Bài 6)',
-        question: 'Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp tại Tân Trào (Tuyên Quang) từ ngày 14 đến ngày 15-8-1945 đã thông qua quyết định quan trọng nào?',
-        options: {
-          A: 'Phát động cao trào kháng Nhật cứu nước trên cả nước.',
-          B: 'Thành lập Ủy ban Dân tộc Giải phóng Việt Nam.',
-          C: 'Phát động Tổng khởi nghĩa giành chính quyền trong cả nước.',
-          D: 'Thông qua đường lối kháng chiến toàn dân, toàn diện.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-3',
-        part: 1,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 3 (Bài 6)',
-        question: 'Trong Cách mạng tháng Tám năm 1945, thắng lợi ở những đô thị lớn nào có ý nghĩa quyết định đối với sự thành công của Tổng khởi nghĩa trên phạm vi cả nước?',
-        options: {
-          A: 'Hà Nội, Huế, Sài Gòn.',
-          B: 'Hải Phòng, Đà Nẵng, Cần Thơ.',
-          C: 'Thái Nguyên, Bắc Giang, Hải Dương.',
-          D: 'Vinh, Quy Nhơn, Nha Trang.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-4',
-        part: 1,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 4 (Bài 6)',
-        question: 'Nguyên nhân chủ quan mang tính quyết định nhất làm nên thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam là',
-        options: {
-          A: 'tinh thần đoàn kết chiến đấu của nhân dân ba nước Đông Dương.',
-          B: 'sự ủng hộ và giúp đỡ trực tiếp về vũ khí của phe Đồng minh.',
-          C: 'truyền thống yêu nước nồng nàn của các tầng lớp địa chủ phong kiến.',
-          D: 'sự lãnh đạo sáng suốt của Đảng Cộng sản Đông Dương, đứng đầu là Hồ Chí Minh.'
+          A: 'Khi đã sử dụng mệnh đề GROUP BY thì tuyệt đối không được phép sử dụng mệnh đề lọc WHERE',
+          B: 'Mệnh đề GROUP BY chỉ cho phép phân nhóm tối đa trên một cột duy nhất của bảng dữ liệu',
+          C: 'Các hàm thống kê gộp như COUNT, SUM, AVG bắt buộc phải được viết lặp lại ở trong mệnh đề GROUP BY',
+          D: 'Các cột nằm trong mệnh đề SELECT (không nằm trong hàm gộp) bắt buộc phải có mặt trong GROUP BY'
         },
         answer: 'D'
       },
       {
-        id: 'P1-5',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 5 (Bài 7)',
-        question: 'Sau Cách mạng tháng Tám năm 1945, thực dân Pháp đã có hành động nào nhằm quay trở lại xâm lược Việt Nam lần thứ hai?',
+        id: 'DE1-2',
+        qNum: 'Câu 2',
+        question: 'Trong lập trình T-SQL trên SQL Server, biến cục bộ (Local Variable) và biến toàn cục (Global Variable / System Function) được phân biệt bằng ký hiệu tiếp đầu ngữ nào?',
         options: {
-          A: 'Đổ bộ quân trực tiếp lên cảng Hải Phòng và đánh chiếm Hà Nội.',
-          B: 'Gửi tối hậu thư đòi giải tán lực lượng tự vệ chiến đấu ở Bắc Bộ.',
-          C: 'Ký với Chính phủ Trung Hoa Dân quốc Hiệp ước Hoa - Pháp.',
-          D: 'Nổ súng đánh chiếm trụ sở Ủy ban nhân dân Nam Bộ ở Sài Gòn.'
+          A: 'Biến cục bộ bắt đầu bằng dấu $, còn biến toàn cục bắt đầu bằng dấu #',
+          B: 'Biến cục bộ bắt đầu bằng hai dấu @@, còn biến toàn cục bắt đầu bằng một dấu @',
+          C: 'Biến cục bộ bắt đầu bằng dấu &, còn biến toàn cục bắt đầu bằng dấu %',
+          D: 'Biến cục bộ bắt đầu bằng một dấu @, còn biến toàn cục bắt đầu bằng hai dấu @@'
         },
         answer: 'D'
       },
       {
-        id: 'P1-6',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 6 (Bài 7)',
-        question: 'Đường lối kháng chiến chống thực dân Pháp (1945 - 1954) của Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa được xác định là',
+        id: 'DE1-3',
+        qNum: 'Câu 3',
+        question: 'Trong câu lệnh SELECT ho, ten, gioitinh, tuoi FROM Sinhvien ORDER BY 3, 4, các con số 3, 4 nằm sau từ khóa ORDER BY có ý nghĩa gì?',
         options: {
-          A: 'toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế.',
-          B: 'đánh nhanh thắng nhanh, tập trung lực lượng vào các đô thị lớn.',
-          C: 'chỉ sử dụng đấu tranh ngoại giao để buộc thực dân Pháp rút quân.',
-          D: 'dựa hoàn toàn vào viện trợ quân sự từ các nước xã hội chủ nghĩa.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-7',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 7 (Bài 7)',
-        question: 'Chiến dịch quân sự nào của quân dân Việt Nam trong năm 1947 đã làm phá sản hoàn toàn chiến lược “đánh nhanh thắng nhanh” của thực dân Pháp?',
-        options: {
-          A: 'Chiến dịch Biên giới thu - đông.',
-          B: 'Chiến dịch Việt Bắc thu - đông.',
-          C: 'Chiến dịch Thượng Lào xuân - hè.',
-          D: 'Chiến dịch Điện Biên Phủ.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-8',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 8 (Bài 7)',
-        question: 'Thắng lợi của chiến dịch Biên giới thu - đông năm 1950 có ý nghĩa chiến lược nào đối với cuộc kháng chiến chống thực dân Pháp?',
-        options: {
-          A: 'Buộc thực dân Pháp phải ký Hiệp định Giơ-ne-vơ chấm dứt chiến tranh.',
-          B: 'Làm sụp đổ hoàn toàn kế hoạch Na-va của Pháp và Mỹ.',
-          C: 'Mở đường liên lạc quốc tế và giúp quân dân Việt Nam giành quyền chủ động trên chiến trường chính Bắc Bộ.',
-          D: 'Giải phóng hoàn toàn các tỉnh đồng bằng Bắc Bộ và khu vực Tây Nguyên.'
+          A: 'Chia kết quả hiển thị thành 3 nhóm lớn và mỗi nhóm lớn có tối đa 4 sinh viên',
+          B: 'Chỉ lấy ra dòng dữ liệu thứ 3 và dòng dữ liệu thứ 4 trong tập kết quả truy vấn',
+          C: 'Sắp xếp kết quả theo cột thứ 3 (gioitinh) và cột thứ 4 (tuoi) trong danh sách chọn',
+          D: 'Sắp xếp các sinh viên có độ tuổi nằm trong khoảng từ 3 tuổi cho đến 4 tuổi'
         },
         answer: 'C'
       },
       {
-        id: 'P1-9',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 9 (Bài 7)',
-        question: 'Thắng lợi quân sự đỉnh cao nào của quân dân Việt Nam đã giáng đòn quyết định, làm xoay chuyển cục diện chiến tranh và tạo cơ sở cho việc ký kết Hiệp định Giơ-ne-vơ năm 1954?',
+        id: 'DE1-4',
+        qNum: 'Câu 4',
+        question: 'Thành phần nào trong SQL Server là tập hợp các đối tượng lập trình và công cụ đồ họa dùng để sao chép, di chuyển và chuyển đổi dữ liệu?',
         options: {
-          A: 'Chiến dịch Hòa Bình đông - xuân 1951 - 1952.',
-          B: 'Chiến dịch Tây Bắc thu - đông năm 1952.',
-          C: 'Chiến dịch Điện Biên Phủ năm 1954.',
-          D: 'Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-10',
-        part: 1,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 10 (Bài 7)',
-        question: 'Một trong những ý nghĩa quốc tế tiêu biểu của cuộc kháng chiến chống thực dân Pháp (1945 - 1954) của nhân dân Việt Nam là',
-        options: {
-          A: 'trực tiếp làm sụp đổ hoàn toàn chế độ phân biệt chủng tộc ở châu Phi.',
-          B: 'mở đầu thời kỳ sụp đổ của chủ nghĩa thực dân mới trên phạm vi toàn thế giới.',
-          C: 'giúp Việt Nam hoàn thành triệt để cuộc cách mạng dân tộc dân chủ trên cả nước.',
-          D: 'giáng đòn nặng nề vào tham vọng xâm lược và nô dịch của chủ nghĩa thực dân cũ.'
+          A: 'Dịch vụ tìm kiếm Full Text Search Service',
+          B: 'Dịch vụ thông báo Notification Services',
+          C: 'Dịch vụ cân bằng tải mạng Service Broker',
+          D: 'Dịch vụ tích hợp Integration Services'
         },
         answer: 'D'
       },
       {
-        id: 'P1-11',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 11 (Bài 8)',
-        question: 'Sau Hiệp định Giơ-ne-vơ năm 1954 về Đông Dương, đặc điểm lớn nhất của tình hình Việt Nam là',
+        id: 'DE1-5',
+        qNum: 'Câu 5',
+        question: 'Khi cần thêm một cột mới có tên là email với kiểu dữ liệu VARCHAR(20) vào bảng Sinhvien đã tồn tại, ta dùng câu lệnh nào?',
         options: {
-          A: 'đất nước tạm thời bị chia cắt làm hai miền với hai chế độ chính trị - xã hội khác nhau.',
-          B: 'cả nước cùng bước vào thời kỳ quá độ lên chủ nghĩa xã hội.',
-          C: 'miền Nam được hoàn toàn giải phóng, miền Bắc tiếp tục kháng chiến chống Pháp.',
-          D: 'quân đội Mỹ rút toàn bộ khỏi miền Nam, chấm dứt can thiệp vào Đông Dương.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-12',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 12 (Bài 8)',
-        question: 'Phong trào “Đồng khởi” (1959 - 1960) ở miền Nam Việt Nam bùng nổ mạnh mẽ nhất ở tỉnh nào sau đây?',
-        options: {
-          A: 'Tây Ninh.',
-          B: 'Bến Tre.',
-          C: 'Quảng Trị.',
-          D: 'Bình Định.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-13',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 13 (Bài 8)',
-        question: 'Chiến thắng quân sự nào của quân dân miền Nam trong năm 1963 đã mở ra khả năng đánh bại chiến lược “Chiến tranh đặc biệt” của đế quốc Mỹ?',
-        options: {
-          A: 'Chiến thắng Ấp Bắc (Mĩ Tho).',
-          B: 'Chiến thắng Vạn Tường (Quảng Ngãi).',
-          C: 'Chiến thắng Núi Thành (Quảng Nam).',
-          D: 'Chiến thắng Đường 14 - Phước Long.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-14',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 14 (Bài 8)',
-        question: 'Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968 đã tạo ra bước ngoặt quan trọng nào cho cuộc kháng chiến chống Mỹ, cứu nước?',
-        options: {
-          A: 'Buộc Mỹ phải ký Hiệp định Pa-ri và rút hết quân viễn chinh về nước.',
-          B: 'Làm lung lay ý chí xâm lược của quân Mỹ, buộc Mỹ phải xuống thang chiến tranh và chấp nhận đàm phán ở Pa-ri.',
-          C: 'Giải phóng hoàn toàn miền Nam, thống nhất đất nước về mặt lãnh thổ.',
-          D: 'Đánh bại hoàn toàn chiến lược “Việt Nam hóa chiến tranh” của chính quyền Ních-xơn.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-15',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 15 (Bài 8)',
-        question: 'Thắng lợi của quân dân miền Bắc trong trận “Điện Biên Phủ trên không” cuối năm 1972 có ý nghĩa trực tiếp là',
-        options: {
-          A: 'làm phá sản hoàn toàn chiến lược “Chiến tranh cục bộ” của đế quốc Mỹ.',
-          B: 'mở ra thời cơ chiến lược để giải phóng hoàn toàn Tây Nguyên và Huế - Đà Nẵng.',
-          C: 'buộc Mỹ phải ngừng viện trợ kinh tế cho chính quyền Sài Gòn ngay lập tức.',
-          D: 'buộc chính quyền Mỹ phải ký Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'P1-16',
-        part: 1,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 16 (Bài 8)',
-        question: 'Chiến dịch nào đã kết thúc thắng lợi hoàn toàn cuộc Tổng tiến công và nổi dậy Xuân 1975, giải phóng miền Nam, thống nhất đất nước?',
-        options: {
-          A: 'Chiến dịch Tây Nguyên.',
-          B: 'Chiến dịch Huế - Đà Nẵng.',
-          C: 'Chiến dịch Hồ Chí Minh.',
-          D: 'Chiến dịch Đường 9 - Nam Lào.'
+          A: 'UPDATE TABLE Sinhvien ADD email VARCHAR(20)',
+          B: 'MODIFY TABLE Sinhvien INSERT email VARCHAR(20)',
+          C: 'ALTER TABLE Sinhvien ADD email VARCHAR(20)',
+          D: 'ALTER TABLE Sinhvien ADD COLUMN email VARCHAR(20)'
         },
         answer: 'C'
       },
       {
-        id: 'P1-17',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 17 (Bài 9)',
-        question: 'Sau đại thắng mùa Xuân năm 1975, quân dân Việt Nam phải tiến hành cuộc chiến đấu bảo vệ biên giới Tây Nam chống lại sự xâm lược của lực lượng nào?',
+        id: 'DE1-6',
+        qNum: 'Câu 6',
+        question: 'Khi thiết lập khóa ngoại (Foreign Key) tham chiếu đến khóa chính của một bảng khác, yêu cầu bắt buộc giữa hai cột này là gì?',
         options: {
-          A: 'Quân đội thực dân Pháp.',
-          B: 'Tập đoàn Pôn Pốt (Khơ-me Đỏ).',
-          C: 'Quân đội viễn chinh Mỹ.',
-          D: 'Lực lượng phỉ Vàng Pao.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-18',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 18 (Bài 9)',
-        question: 'Ngày 17-2-1979, cuộc chiến đấu bảo vệ biên giới phía Bắc của quân dân Việt Nam bùng nổ khi quân đội Trung Quốc mở cuộc tấn công vào',
-        options: {
-          A: 'các tỉnh duyên hải miền Trung từ Thanh Hóa đến Bình Thuận.',
-          B: 'khu vực biên giới Tây Nam thuộc tỉnh Tây Ninh và An Giang.',
-          C: 'vùng đồng bằng châu thổ sông Hồng và thủ đô Hà Nội.',
-          D: 'toàn tuyến biên giới phía Bắc từ Lai Châu đến Quảng Ninh.'
+          A: 'Phải có cùng tên cột và cùng nằm trong một bảng',
+          B: 'Phải được thiết lập thuộc tính tự động tăng Identity',
+          C: 'Phải có kiểu dữ liệu là chuỗi ký tự độ dài cố định',
+          D: 'Phải có cùng kiểu dữ liệu và cùng kích thước lưu trữ'
         },
         answer: 'D'
       },
       {
-        id: 'P1-19',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 19 (Bài 9)',
-        question: 'Cuộc chiến đấu của quân dân Việt Nam ở biên giới Tây Nam và biên giới phía Bắc (1975 - 1979) đều mang tính chất là',
+        id: 'DE1-7',
+        qNum: 'Câu 7',
+        question: 'Sự khác biệt cốt lõi về chức năng giữa mệnh đề WHERE và mệnh đề HAVING trong một câu lệnh truy vấn SELECT có phân nhóm là gì?',
         options: {
-          A: 'cuộc chiến tranh giải phóng dân tộc nhằm lật đổ ách thống trị của chủ nghĩa thực dân.',
-          B: 'cuộc xung đột sắc tộc nội bộ diễn ra ở các tỉnh vùng núi biên giới.',
-          C: 'cuộc chiến tranh tự vệ chính nghĩa nhằm bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ của Tổ quốc.',
-          D: 'cuộc chiến tranh giành ảnh hưởng về kinh tế tại khu vực Đông Nam Á.'
+          A: 'WHERE cho phép sử dụng trực tiếp các hàm gộp (SUM, COUNT), còn HAVING thì không cho phép',
+          B: 'HAVING có thể sử dụng độc lập ở mọi câu lệnh SELECT mà không cần có mệnh đề GROUP BY',
+          C: 'WHERE lọc các dòng dữ liệu trước khi phân nhóm, còn HAVING lọc các nhóm sau khi đã GROUP BY',
+          D: 'HAVING lọc các dòng dữ liệu trước khi phân nhóm, còn WHERE lọc các nhóm sau khi đã GROUP BY'
         },
         answer: 'C'
       },
       {
-        id: 'P1-20',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 20 (Bài 9)',
-        question: 'Trong công cuộc bảo vệ chủ quyền biển, đảo từ sau năm 1975 đến nay, chủ trương nhất quán của Nhà nước Việt Nam là',
+        id: 'DE1-8',
+        qNum: 'Câu 8',
+        question: 'Trong mệnh đề WHERE, biểu thức điều kiện WHERE cuoiky BETWEEN 5 AND 7 tương đương với biểu thức so sánh logic nào sau đây?',
         options: {
-          A: 'giải quyết các tranh chấp bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế.',
-          B: 'sử dụng vũ lực để giải quyết dứt điểm mọi tranh chấp trên Biển Đông.',
-          C: 'từ bỏ chủ quyền đối với các quần đảo xa bờ để giữ gìn ổn định khu vực.',
-          D: 'liên minh quân sự với các cường quốc bên ngoài để đối đầu trên biển.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-21',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 21 (Bài 9)',
-        question: 'Một trong những bài học lịch sử xuyên suốt làm nên thắng lợi của các cuộc kháng chiến bảo vệ Tổ quốc ở Việt Nam từ năm 1945 đến nay là',
-        options: {
-          A: 'luôn ưu tiên phát triển kinh tế đối ngoại trước khi củng cố quốc phòng.',
-          B: 'tập trung toàn bộ lực lượng quân sự tại các đô thị lớn để phòng thủ.',
-          C: 'phát huy sức mạnh khối đại đoàn kết toàn dân tộc kết hợp với sức mạnh thời đại.',
-          D: 'chỉ tiến hành đấu tranh vũ trang, không kết hợp với đấu tranh ngoại giao.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-22',
-        part: 1,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 22 (Bài 9)',
-        question: 'Việc vận dụng bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại trong giai đoạn hiện nay có ý nghĩa như thế nào đối với sự nghiệp bảo vệ Tổ quốc?',
-        options: {
-          A: 'Giúp Việt Nam tranh thủ nguồn lực bên ngoài để phát triển kinh tế, nâng cao tiềm lực quốc phòng và vị thế quốc tế.',
-          B: 'Giúp Việt Nam phụ thuộc hoàn toàn vào hệ thống an ninh của các tổ chức quốc tế.',
-          C: 'Cho phép Việt Nam cắt giảm toàn bộ ngân sách dành cho quốc phòng và an ninh.',
-          D: 'Hạn chế sự giao lưu văn hóa với các nước để giữ gìn bản sắc truyền thống.'
-        },
-        answer: 'A'
-      },
-      {
-        id: 'P1-23',
-        part: 1,
-        lesson: 10,
-        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
-        qNum: 'Câu 23 (Bài 10)',
-        question: 'Công cuộc Đổi mới ở Việt Nam được Đảng Cộng sản Việt Nam chính thức đề ra tại Đại hội đại biểu toàn quốc lần thứ mấy?',
-        options: {
-          A: 'Đại hội lần thứ IV (năm 1976).',
-          B: 'Đại hội lần thứ V (năm 1982).',
-          C: 'Đại hội lần thứ VII (năm 1991).',
-          D: 'Đại hội lần thứ VI (năm 1986).'
+          A: 'Tương đương với: WHERE cuoiky >= 5 OR cuoiky <= 7',
+          B: 'Tương đương với: WHERE cuoiky = 5 OR cuoiky = 7',
+          C: 'Tương đương với: WHERE cuoiky > 5 AND cuoiky < 7',
+          D: 'Tương đương với: WHERE cuoiky >= 5 AND cuoiky <= 7'
         },
         answer: 'D'
       },
       {
-        id: 'P1-24',
-        part: 1,
-        lesson: 10,
-        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
-        qNum: 'Câu 24 (Bài 10)',
-        question: 'Bối cảnh lịch sử nào ở trong nước đã đặt ra yêu cầu cấp bách buộc Đảng và Nhà nước Việt Nam phải tiến hành công cuộc Đổi mới từ năm 1986?',
+        id: 'DE1-9',
+        qNum: 'Câu 9',
+        question: 'Câu lệnh SELECT ho, ten, diemhp INTO Hocbong FROM Sinhvien, Diem WHERE ... sẽ thực hiện công việc gì khi được chạy?',
         options: {
-          A: 'Nền kinh tế phát triển quá nóng dẫn đến dư thừa hàng hóa tiêu dùng.',
-          B: 'Đất nước lâm vào tình trạng khủng hoảng kinh tế - xã hội trầm trọng.',
-          C: 'Việt Nam đã hoàn thành sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.',
-          D: 'Việt Nam vừa gia nhập Tổ chức Thương mại Thế giới (WTO).'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-25',
-        part: 1,
-        lesson: 10,
-        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
-        qNum: 'Câu 25 (Bài 10)',
-        question: 'Theo đường lối Đổi mới được đề ra từ năm 1986, trọng tâm của công cuộc Đổi mới ở Việt Nam được xác định là đổi mới về',
-        options: {
-          A: 'quốc phòng.',
-          B: 'văn hóa.',
-          C: 'thể chế chính trị.',
-          D: 'kinh tế.'
-        },
-        answer: 'D'
-      },
-      {
-        id: 'P1-26',
-        part: 1,
-        lesson: 10,
-        lessonLabel: 'Bài 10: Công cuộc Đổi mới (từ 1986)',
-        qNum: 'Câu 26 (Bài 10)',
-        question: 'Trong giai đoạn từ năm 1996 đến năm 2006, công cuộc Đổi mới ở Việt Nam bước vào thời kỳ đẩy mạnh',
-        options: {
-          A: 'cơ chế quản lý tập trung quan liêu bao cấp.',
-          B: 'cải cách ruộng đất trên phạm vi cả nước.',
-          C: 'công nghiệp hóa, hiện đại hóa đất nước.',
-          D: 'kinh tế tự cung tự cấp ở khu vực nông thôn.'
-        },
-        answer: 'C'
-      },
-      {
-        id: 'P1-27',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 27 (Bài 11)',
-        question: 'Một trong những thành tựu nổi bật về kinh tế của Việt Nam sau gần 40 năm thực hiện công cuộc Đổi mới là',
-        options: {
-          A: 'trở thành quốc gia có quy mô GDP đứng đầu khu vực châu Á - Thái Bình Dương.',
-          B: 'thoát khỏi tình trạng kém phát triển, vươn lên trở thành nước đang phát triển có thu nhập trung bình.',
-          C: 'xóa bỏ hoàn toàn sự chênh lệch mức sống giữa các vùng miền trên cả nước.',
-          D: 'chuyển dịch cơ cấu kinh tế theo hướng tăng nhanh tỉ trọng ngành nông nghiệp.'
-        },
-        answer: 'B'
-      },
-      {
-        id: 'P1-28',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 28 (Bài 11)',
-        question: 'Về đối ngoại và hội nhập quốc tế, từ năm 1995 đến năm 2007, Việt Nam đã đạt được những dấu mốc quan trọng nào sau đây?',
-        options: {
-          A: 'Gia nhập ASEAN (1995) và trở thành thành viên của Tổ chức Thương mại Thế giới WTO (2007).',
-          B: 'Gia nhập Liên hợp quốc (1977) và ký kết Hiệp định thương mại Việt - Mỹ (2000).',
-          C: 'Thiết lập quan hệ ngoại giao với Liên Xô (1950) và gia nhập Phong trào Không liên kết (1976).',
-          D: 'Trở thành Ủy viên thường trực Hội đồng Bảo an Liên hợp quốc (2008).'
+          A: 'Tạo ra một bảng mới hoàn toàn có tên Hocbong chứa cấu trúc và dữ liệu từ kết quả truy vấn',
+          B: 'Xóa bỏ bảng Sinhvien và bảng Diem rồi đổi tên chúng thành một bảng duy nhất là Hocbong',
+          C: 'Chèn thêm dữ liệu vào cuối bảng Hocbong đã được tạo sẵn từ trước trong cơ sở dữ liệu',
+          D: 'Chỉ tạo ra một khung nhìn ảo tạm thời trên bộ nhớ RAM chứ không lưu thành bảng trong CSDL'
         },
         answer: 'A'
       },
       {
-        id: 'P1-29',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 29 (Bài 11)',
-        question: 'Thành tựu cơ bản về văn hóa - xã hội của Việt Nam trong thời kỳ Đổi mới được thể hiện rõ nét qua việc',
+        id: 'DE1-10',
+        qNum: 'Câu 10',
+        question: 'Hệ quản trị cơ sở dữ liệu Microsoft SQL Server hoạt động chính yếu dựa trên mô hình kiến trúc mạng nào sau đây?',
         options: {
-          A: 'công tác xóa đói giảm nghèo đạt kết quả ấn tượng, chỉ số phát triển con người (HDI) không ngừng nâng cao.',
-          B: 'miễn toàn bộ học phí cho tất cả các bậc học từ mầm non đến sau đại học từ năm 1986.',
-          C: 'xóa bỏ hoàn toàn các hình thức khám chữa bệnh tư nhân trên cả nước.',
-          D: 'tỉ lệ dân số sống ở khu vực nông thôn tăng lên trên 80% tổng dân số.'
+          A: 'Mô hình máy khách - máy chủ Client/Server',
+          B: 'Mô hình tính toán độc lập trên máy đơn lẻ',
+          C: 'Mô hình truyền thông tuần tự điểm nối điểm',
+          D: 'Mô hình mạng ngang hàng phân tán Peer-to-Peer'
         },
         answer: 'A'
       },
       {
-        id: 'P1-30',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 30 (Bài 11)',
-        question: 'Về chính trị, thành tựu quan trọng của Việt Nam trong quá trình thực hiện công cuộc Đổi mới từ năm 1986 đến nay là',
+        id: 'DE1-11',
+        qNum: 'Câu 11',
+        question: 'Biến toàn cục hệ thống nào trong SQL Server dùng để lưu giữ mã số lỗi của câu lệnh T-SQL vừa mới được thực thi?',
         options: {
-          A: 'thực hiện chế độ đa nguyên chính trị, đa đảng đối lập trong quản lý nhà nước.',
-          B: 'xóa bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam đối với hệ thống chính trị.',
-          C: 'giữ vững ổn định chính trị - xã hội, củng cố quốc phòng - an ninh và xây dựng Nhà nước pháp quyền xã hội chủ nghĩa.',
-          D: 'tách rời nhiệm vụ phát triển kinh tế với nhiệm vụ củng cố an ninh quốc phòng.'
+          A: 'Biến toàn cục hệ thống @@VERSION',
+          B: 'Biến toàn cục hệ thống @@SERVERNAME',
+          C: 'Biến toàn cục hệ thống @@FETCH_STATUS',
+          D: 'Biến toàn cục hệ thống @@ERROR'
         },
-        answer: 'C'
+        answer: 'D'
       },
       {
-        id: 'P1-31',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 31 (Bài 11)',
-        question: 'Bài học kinh nghiệm hàng đầu được rút ra từ thực tiễn công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay là',
+        id: 'DE1-12',
+        qNum: 'Câu 12',
+        question: 'Trong cấu trúc vòng lặp WHILE của T-SQL, hai từ khóa điều khiển BREAK và CONTINUE có tác dụng khác nhau như thế nào?',
         options: {
-          A: 'thực hiện đổi mới toàn diện nhưng ưu tiên xóa bỏ hoàn toàn kinh tế nhà nước.',
-          B: 'kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác - Lê-nin và tư tưởng Hồ Chí Minh.',
-          C: 'sao chép nguyên mẫu mô hình phát triển kinh tế của các nước phương Tây.',
-          D: 'chỉ tập trung thu hút vốn đầu tư nước ngoài, hạn chế phát triển nội lực trong nước.'
+          A: 'Cả hai từ khóa BREAK và CONTINUE đều có tác dụng tắt máy chủ SQL Server ngay khi vòng lặp thực hiện được một vòng',
+          B: 'CONTINUE giúp thoát khỏi vòng lặp WHILE ngay lập tức; còn BREAK quay trở lại đầu vòng lặp WHILE để kiểm tra lại điều kiện',
+          C: 'BREAK dùng để tạm dừng vòng lặp trong 5 giây rồi chạy tiếp; còn CONTINUE dùng để hủy bỏ toàn bộ giao tác đang mở',
+          D: 'BREAK giúp thoát khỏi vòng lặp WHILE ngay lập tức; còn CONTINUE quay trở lại đầu vòng lặp WHILE và bỏ qua các lệnh phía sau nó'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-13',
+        qNum: 'Câu 13',
+        question: 'Thành phần nào của SQL Server đóng vai trò là dịch vụ cân bằng tải, giúp thực hiện nhiều thao tác dữ liệu bằng cách dùng hàng đợi lưu tạm thời?',
+        options: {
+          A: 'Thành phần dịch vụ tìm kiếm Full Text Search',
+          B: 'Thành phần dịch vụ sao lưu Replication',
+          C: 'Thành phần dịch vụ thông báo Notification',
+          D: 'Thành phần dịch vụ cân bằng tải Service Broker'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-14',
+        qNum: 'Câu 14',
+        question: 'Khi sử dụng mệnh đề ORDER BY để sắp xếp kết quả truy vấn, số lượng cột tối đa được phép đưa vào danh sách sắp xếp là bao nhiêu cột và chiều mặc định là gì?',
+        options: {
+          A: 'Tối đa 16 cột, mặc định là sắp xếp tăng dần (ASC)',
+          B: 'Tối đa 8 cột, mặc định là sắp xếp tăng dần (ASC)',
+          C: 'Tối đa 32 cột, mặc định là sắp xếp giảm dần (DESC)',
+          D: 'Tối đa 64 cột, mặc định là không sắp xếp theo thứ tự'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-15',
+        qNum: 'Câu 15',
+        question: 'Khi câu lệnh UPDATE được thực thi trên một bảng có gắn Trigger, dữ liệu chứa bên trong hai bảng logic INSERTED và DELETED sẽ như thế nào?',
+        options: {
+          A: 'Bảng INSERTED chứa toàn bộ dữ liệu của cả bảng gốc, còn bảng DELETED chỉ chứa duy nhất cột khóa chính của dòng vừa sửa',
+          B: 'Bảng DELETED chứa các dòng dữ liệu cũ trước khi sửa, còn bảng INSERTED chứa các dòng dữ liệu mới sau khi đã được cập nhật',
+          C: 'Bảng INSERTED chứa các dòng dữ liệu cũ trước khi sửa, còn bảng DELETED chứa các dòng dữ liệu mới sau khi đã được cập nhật',
+          D: 'Cả hai bảng INSERTED và DELETED đều hoàn toàn trống rỗng vì SQL Server tạo riêng một bảng thứ ba tên là UPDATED'
         },
         answer: 'B'
       },
       {
-        id: 'P1-32',
-        part: 1,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 32 (Bài 11)',
-        question: 'Phương châm “dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng” phản ánh bài học kinh nghiệm nào của công cuộc Đổi mới ở Việt Nam?',
+        id: 'DE1-16',
+        qNum: 'Câu 16',
+        question: 'Khi thực hiện truy vấn dữ liệu bằng lệnh SELECT, nếu muốn loại bỏ các dòng dữ liệu trùng lặp để chỉ hiển thị các dòng duy nhất trong kết quả, ta dùng từ khóa nào?',
         options: {
-          A: 'Đổi mới phải đi đôi với việc mở rộng quan hệ đối ngoại đa phương hóa.',
-          B: 'Đổi mới phải kết hợp chặt chẽ giữa tăng trưởng kinh tế và bảo vệ môi trường.',
-          C: 'Đổi mới phải dựa trên việc hiện đại hóa lực lượng vũ trang nhân dân.',
-          D: 'Đổi mới phải luôn quán triệt quan điểm “lấy dân làm gốc”, vì lợi ích của nhân dân.'
+          A: 'Sử dụng từ khóa ALL ngay sau từ khóa SELECT',
+          B: 'Sử dụng từ khóa UNIQUE ngay sau từ khóa FROM',
+          C: 'Sử dụng từ khóa DISTINCT ngay sau từ khóa SELECT',
+          D: 'Sử dụng từ khóa DIFFERENT ngay sau từ khóa WHERE'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-17',
+        qNum: 'Câu 17',
+        question: 'Theo tài liệu giáo trình, hạn chế nào sau đây là ĐÚNG khi nói về khả năng kích hoạt của đối tượng Trigger trong SQL Server?',
+        options: {
+          A: 'Trigger không được tạo trên bảng tạm hoặc bảng hệ thống, và lệnh TRUNCATE TABLE hay WRITETEXT không kích hoạt được Trigger DELETE',
+          B: 'Trên mỗi một bảng dữ liệu người dùng chỉ được phép tạo tối đa duy nhất một Trigger cho cả ba hành động INSERT, UPDATE, DELETE',
+          C: 'Khi một bảng đã có định nghĩa Trigger thì người dùng không thể thực hiện câu lệnh cập nhật UPDATE trên bảng đó nữa',
+          D: 'Trigger không thể truy vấn hay tham chiếu đến các bảng dữ liệu khác ngoài bảng mà Trigger đó đang được định nghĩa trực tiếp'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-18',
+        qNum: 'Câu 18',
+        question: 'Trong khai báo ràng buộc FOREIGN KEY, hành vi mặc định nào sẽ ngăn không cho phép xóa hoặc cập nhật bản ghi ở bảng cha nếu nó đang được tham chiếu bởi bản ghi ở bảng con?',
+        options: {
+          A: 'Tùy chọn mặc định có tên là NO ACTION',
+          B: 'Tùy chọn mặc định có tên là CASCADE',
+          C: 'Tùy chọn mặc định có tên là SET NULL',
+          D: 'Tùy chọn mặc định có tên là SET DEFAULT'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-19',
+        qNum: 'Câu 19',
+        question: 'Để thay đổi kiểu dữ liệu của cột ho trong bảng Sinhvien thành NVARCHAR(50) và cho phép nhận giá trị NULL, câu lệnh nào sau đây là đúng cú pháp?',
+        options: {
+          A: 'CHANGE TABLE Sinhvien ALTER ho NVARCHAR(50) NULL',
+          B: 'UPDATE TABLE Sinhvien SET COLUMN ho NVARCHAR(50) NULL',
+          C: 'ALTER TABLE Sinhvien ALTER COLUMN ho NVARCHAR(50) NULL',
+          D: 'ALTER TABLE Sinhvien MODIFY COLUMN ho NVARCHAR(50) NULL'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-20',
+        qNum: 'Câu 20',
+        question: 'Tính chất nào trong 4 tính chất ACID của giao tác quy định rằng: "Một giao dịch có nhiều thao tác thì hoặc là toàn bộ các thao tác đều được thực hiện thành công, hoặc không thao tác nào được thực hiện"?',
+        options: {
+          A: 'Tính Nhất quán (Consistency)',
+          B: 'Tính Bền vững (Durability)',
+          C: 'Tính Nguyên tố (Atomicity)',
+          D: 'Tính Cô lập (Isolation)'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-21',
+        qNum: 'Câu 21',
+        question: 'Để hiển thị danh sách sinh viên có họ tên KHÔNG bắt đầu bằng một trong các chữ cái N, L hoặc T, biểu thức điều kiện nào sau đây là chính xác?',
+        options: {
+          A: "WHERE HoTen NOT IN (N'N%', N'L%', N'T%')",
+          B: "WHERE HoTen LIKE N'[!NLT]%' AND HoTen IS NOT NULL",
+          C: "WHERE HoTen <> N'N%' AND HoTen <> N'L%'",
+          D: "WHERE HoTen NOT LIKE N'[NLT]%' (hoặc LIKE N'[^NLT]%')"
         },
         answer: 'D'
       },
-
-      // ----------------- PHẦN II: CÂU HỎI TRẮC NGHIỆM ĐÚNG - SAI (8 CÂU) -----------------
       {
-        id: 'P2-1',
-        part: 2,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 1 (Bài 6)',
-        question: 'Đọc đoạn tư liệu sau đây về Cách mạng tháng Tám năm 1945:',
-        passageType: 'quote',
-        passage: '“Giờ quyết định cho vận mệnh dân tộc ta đã đến. Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta... Chúng ta không thể chậm trễ. Tiến lên! Tiến lên! Dưới lá cờ Việt Minh, đồng bào hãy dũng cảm tiến lên!”',
-        source: '(Hồ Chí Minh, Thư kêu gọi Tổng khởi nghĩa, tháng 8-1945)',
-        statements: [
-          { key: 'a', text: 'Thư kêu gọi Tổng khởi nghĩa được Hồ Chí Minh viết ngay sau khi Nhật Bản tuyên bố đầu hàng quân Đồng minh.', answer: true },
-          { key: 'b', text: 'Nội dung đoạn trích thể hiện tinh thần chủ động, tự lực tự cường của dân tộc Việt Nam trong việc giành lấy độc lập.', answer: true },
-          { key: 'c', text: 'Thời cơ “ngàn năm có một” của Cách mạng tháng Tám xuất hiện khi quân đội Đồng minh đã tiến vào giải giáp quân Nhật ở Việt Nam.', answer: false },
-          { key: 'd', text: 'Cách mạng tháng Tám năm 1945 diễn ra trong bối cảnh nước Việt Nam Dân chủ Cộng hòa đã nhận được sự công nhận ngoại giao của các cường quốc.', answer: false }
-        ]
+        id: 'DE1-22',
+        qNum: 'Câu 22',
+        question: 'Trong cấu trúc vòng lặp WHILE, nếu muốn tạm dừng thực thi một khoảng thời gian trước khi xử lý tiếp các phát biểu sau đó, ta dùng lệnh nào?',
+        options: {
+          A: 'Sử dụng câu lệnh SLEEP TIME / PAUSE <TIME>',
+          B: 'Sử dụng câu lệnh WAITFOR DELAY / TIME <TIME>',
+          C: 'Sử dụng câu lệnh HOLD EXECUTION <TIME>',
+          D: 'Sử dụng câu lệnh STOP LOOP FOR <TIME>'
+        },
+        answer: 'B'
       },
       {
-        id: 'P2-2',
-        part: 2,
-        lesson: 6,
-        lessonLabel: 'Bài 6: Cách mạng tháng Tám 1945',
-        qNum: 'Câu 2 (Bài 6)',
-        question: 'Cho bảng tóm tắt một số sự kiện tiêu biểu trong Tổng khởi nghĩa tháng Tám năm 1945:',
-        passageType: 'list',
-        passageItems: [
-          'Ngày 16-8-1945: Một đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy tiến về giải phóng thị xã Thái Nguyên.',
-          'Ngày 19-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Hà Nội.',
-          'Ngày 23-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Huế.',
-          'Ngày 25-8-1945: Khởi nghĩa giành chính quyền thắng lợi ở Sài Gòn.',
-          'Ngày 2-9-1945: Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.'
-        ],
-        source: '(Nguồn: Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
-        statements: [
-          { key: 'a', text: 'Tổng khởi nghĩa tháng Tám năm 1945 diễn ra và giành thắng lợi trên phạm vi cả nước chỉ trong vòng nửa tháng.', answer: true },
-          { key: 'b', text: 'Sự kiện ngày 2-9-1945 đánh dấu việc hoàn thành triệt để cuộc cách mạng ruộng đất trên phạm vi cả nước.', answer: false },
-          { key: 'c', text: 'Thắng lợi ở Hà Nội, Huế, Sài Gòn đã đánh sụp bộ máy đầu não của chính quyền tay sai, tạo điều kiện cho các địa phương khác giành chính quyền.', answer: true },
-          { key: 'd', text: 'Tổng khởi nghĩa tháng Tám năm 1945 chỉ sử dụng hình thức đấu tranh vũ trang thuần túy, không có sự tham gia của quần chúng chính trị.', answer: false }
-        ]
+        id: 'DE1-23',
+        qNum: 'Câu 23',
+        question: 'Khi sử dụng toán tử LIKE để kiểm tra khuôn dạng chuỗi trong SQL Server, ký tự đại diện gạch dưới (_) có ý nghĩa là gì?',
+        options: {
+          A: 'Đại diện cho một chuỗi gồm không hoặc nhiều ký tự',
+          B: 'Đại diện cho một ký tự đơn bất kỳ tại vị trí đó',
+          C: 'Đại diện cho một khoảng trắng bắt buộc trong chuỗi',
+          D: 'Đại diện cho ký tự kết thúc của một dòng văn bản'
+        },
+        answer: 'B'
       },
       {
-        id: 'P2-3',
-        part: 2,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 3 (Bài 7)',
-        question: 'Đọc đoạn tư liệu sau đây về cuộc kháng chiến chống thực dân Pháp (1945 - 1954):',
-        passageType: 'quote',
-        passage: '“Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa! Không! Chúng ta thà hi sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.”',
-        source: '(Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến, ngày 19-12-1946)',
-        statements: [
-          { key: 'a', text: 'Trước ngày 19-12-1946, Chính phủ Việt Nam Dân chủ Cộng hòa chưa từng có bất kỳ biện pháp ngoại giao hòa hoãn nào với Pháp.', answer: false },
-          { key: 'b', text: 'Lời kêu gọi toàn quốc kháng chiến ra đời khi mọi khả năng hòa hoãn với thực dân Pháp đã không còn.', answer: true },
-          { key: 'c', text: 'Cuộc kháng chiến chống thực dân Pháp bùng nổ xuất phát từ hành động bội ước và dã tâm xâm lược trở lại của thực dân Pháp.', answer: true },
-          { key: 'd', text: 'Ngay từ những ngày đầu toàn quốc kháng chiến, quân dân Việt Nam đã mở các chiến dịch tiến công quy mô lớn để tiêu diệt toàn bộ quân Pháp ở Đông Dương.', answer: false }
-        ]
+        id: 'DE1-24',
+        qNum: 'Câu 24',
+        question: "Trong biểu thức tìm kiếm khuôn dạng WHERE ten LIKE N'[AB]%', ký tự đại diện [AB]% sẽ lọc ra những sinh viên có tên như thế nào?",
+        options: {
+          A: 'Tên bắt buộc phải có hai chữ cái đầu tiên là chữ AB',
+          B: 'Tên không được phép bắt đầu bằng chữ A hoặc chữ B',
+          C: 'Tên có ký tự đầu tiên bắt đầu bằng chữ A hoặc chữ B',
+          D: 'Tên có chứa chữ A ở đầu và chữ B ở vị trí cuối cùng'
+        },
+        answer: 'C'
       },
       {
-        id: 'P2-4',
-        part: 2,
-        lesson: 7,
-        lessonLabel: 'Bài 7: Kháng chiến chống Pháp (1945 - 1954)',
-        qNum: 'Câu 4 (Bài 7)',
-        question: 'Đọc đoạn tư liệu sau đây về chiến thắng Điện Biên Phủ năm 1954:',
-        passageType: 'quote',
-        passage: '“Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi của các lực lượng hòa bình, dân chủ và xã hội chủ nghĩa trên thế giới.”',
-        source: '(Hồ Chí Minh, Ba mươi năm hoạt động của Đảng)',
-        statements: [
-          { key: 'a', text: 'Chiến dịch Điện Biên Phủ năm 1954 đã đập tan hoàn toàn kế hoạch quân sự Na-va của thực dân Pháp và can thiệp Mỹ.', answer: true },
-          { key: 'b', text: 'Thắng lợi của chiến dịch Điện Biên Phủ trực tiếp đưa đến việc thực dân Pháp phải rút quân ngay lập tức mà không cần đàm phán ngoại giao.', answer: false },
-          { key: 'c', text: 'Trong chiến dịch Điện Biên Phủ, thực dân Pháp không nhận được bất kỳ sự viện trợ quân sự và tài chính nào từ đế quốc Mỹ.', answer: false },
-          { key: 'd', text: 'Thắng lợi này đã cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở các nước thuộc địa trên thế giới, đặc biệt là ở châu Á và châu Phi.', answer: true }
-        ]
+        id: 'DE1-25',
+        qNum: 'Câu 25',
+        question: 'Trong lý thuyết cơ sở dữ liệu, một Giao tác (Transaction) lý tưởng phải đảm bảo đầy đủ 4 tính chất viết tắt là ACID. Từ viết tắt ACID đại diện cho 4 thuật ngữ tiếng Anh nào?',
+        options: {
+          A: 'Atomicity (Tính nguyên tố), Consistency (Tính nhất quán), Isolation (Tính cô lập), Durability (Tính bền vững)',
+          B: 'Automatic (Tính tự động), Concurrent (Tính đồng thời), Immediate (Tính tức thời), Distributed (Tính phân tán)',
+          C: 'Access (Tính truy cập), Control (Tính điều khiển), Index (Tính chỉ mục), Database (Tính cơ sở dữ liệu)',
+          D: 'Accuracy (Tính chính xác), Completeness (Tính đầy đủ), Integration (Tính tích hợp), Dynamic (Tính năng động)'
+        },
+        answer: 'A'
       },
       {
-        id: 'P2-5',
-        part: 2,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 5 (Bài 8)',
-        question: 'Đọc đoạn tư liệu sau đây về cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975):',
-        passageType: 'quote',
-        passage: '“Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa. Hà Nội, Hải Phòng và một số thành phố, xí nghiệp có thể bị tàn phá, song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập, tự do. Đến ngày thắng lợi, nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn!”',
-        source: '(Hồ Chí Minh, Lời kêu gọi đồng bào và chiến sĩ cả nước, ngày 17-7-1966)',
-        statements: [
-          { key: 'a', text: 'Trong giai đoạn 1965 - 1968, miền Bắc hoàn toàn không chịu tác động của chiến tranh phá hoại từ không quân và hải quân Mỹ.', answer: false },
-          { key: 'b', text: 'Lời kêu gọi được ban hành trong bối cảnh đế quốc Mỹ đang đẩy mạnh chiến lược “Chiến tranh cục bộ” ở miền Nam và leo thang đánh phá miền Bắc.', answer: true },
-          { key: 'c', text: 'Lời kêu gọi trên được Chủ tịch Hồ Chí Minh đọc ngay sau khi Hiệp định Pa-ri về Việt Nam được ký kết.', answer: false },
-          { key: 'd', text: 'Chân lý “Không có gì quý hơn độc lập, tự do” trở thành nguồn sức mạnh tinh thần to lớn cổ vũ nhân dân hai miền Nam - Bắc vượt qua gian khổ.', answer: true }
-        ]
+        id: 'DE1-26',
+        qNum: 'Câu 26',
+        question: 'Ngôn ngữ truy vấn có cấu trúc SQL được phát triển từ ngôn ngữ SEQUEL bởi hãng công nghệ nào vào những năm 1970?',
+        options: {
+          A: 'Tập đoàn phần mềm Microsoft tại Washington',
+          B: 'Tập đoàn máy tính Apple tại thành phố Cupertino',
+          C: 'Tập đoàn công nghệ IBM tại bang California',
+          D: 'Tập đoàn cơ sở dữ liệu Oracle tại Redwood'
+        },
+        answer: 'C'
       },
       {
-        id: 'P2-6',
-        part: 2,
-        lesson: 8,
-        lessonLabel: 'Bài 8: Kháng chiến chống Mỹ (1954 - 1975)',
-        qNum: 'Câu 6 (Bài 8)',
-        question: 'Cho bảng tóm tắt các chiến lược chiến tranh của đế quốc Mỹ thực hiện ở miền Nam Việt Nam (1954 - 1975):',
-        passageType: 'list',
-        passageItems: [
-          'Giai đoạn 1954 - 1960: Chiến lược “Chiến tranh đơn phương” (sử dụng bộ máy chính quyền Ngô Đình Diệm và quân đội Sài Gòn).',
-          'Giai đoạn 1961 - 1965: Chiến lược “Chiến tranh đặc biệt” (quân đội Sài Gòn là chủ yếu, kết hợp cố vấn, vũ khí Mỹ và hệ thống “ấp chiến lược”).',
-          'Giai đoạn 1965 - 1968: Chiến lược “Chiến tranh cục bộ” (quân đội Mỹ trực tiếp tham chiến giữ vai trò nòng cốt).',
-          'Giai đoạn 1969 - 1973: Chiến lược “Việt Nam hóa chiến tranh” (rút dần quân Mỹ, tăng cường quân đội Sài Gòn và mở rộng chiến tranh ra toàn Đông Dương).'
-        ],
-        source: '(Nguồn: Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
-        statements: [
-          { key: 'a', text: 'Trong chiến lược “Chiến tranh đặc biệt”, quân đội viễn chinh Mỹ giữ vai trò nòng cốt trực tiếp mở các cuộc hành quân “tìm diệt”.', answer: false },
-          { key: 'b', text: 'Chiến lược “Việt Nam hóa chiến tranh” chỉ được đế quốc Mỹ triển khai giới hạn trong phạm vi lãnh thổ miền Nam Việt Nam.', answer: false },
-          { key: 'c', text: 'Điểm giống nhau cơ bản giữa các chiến lược chiến tranh của Mỹ ở miền Nam Việt Nam là đều nhằm biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự của Mỹ.', answer: true },
-          { key: 'd', text: 'Sự thay đổi liên tiếp các chiến lược chiến tranh cho thấy sự bị động, lúng túng và thất bại từng bước của đế quốc Mỹ trước cuộc kháng chiến của nhân dân Việt Nam.', answer: true }
-        ]
+        id: 'DE1-27',
+        qNum: 'Câu 27',
+        question: 'Trong câu lệnh SELECT, để lấy ra chính xác 10% số lượng bản ghi đầu tiên hiện có trong bảng Sinhvien, ta sử dụng cú pháp nào?',
+        options: {
+          A: 'SELECT TOP 10% * FROM Sinhvien',
+          B: 'SELECT TOP 10 PERCENT * FROM Sinhvien',
+          C: 'SELECT LIMIT 10 PERCENT * FROM Sinhvien',
+          D: 'SELECT FIRST 10 PERCENT * FROM Sinhvien'
+        },
+        answer: 'B'
       },
       {
-        id: 'P2-7',
-        part: 2,
-        lesson: 9,
-        lessonLabel: 'Bài 9: Bảo vệ Tổ quốc từ sau 1975',
-        qNum: 'Câu 7 (Bài 9)',
-        question: 'Đọc đoạn tư liệu sau đây về cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay:',
-        passageType: 'quote',
-        passage: '“Việc bảo vệ vững chắc độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Tổ quốc, bảo vệ chế độ xã hội chủ nghĩa và thành quả cách mạng từ sau năm 1975 là điều kiện tiên quyết để đất nước bước vào thời kỳ xây dựng và phát triển.”',
-        source: '(Tổng hợp từ Sách giáo khoa Lịch sử 12, Bộ Chân trời sáng tạo, NXB Giáo dục Việt Nam, 2024)',
-        statements: [
-          { key: 'a', text: 'Ngay sau khi đất nước thống nhất năm 1975, nhân dân Việt Nam tiếp tục phải đương đầu với các cuộc chiến tranh xâm lược ở biên giới Tây Nam và biên giới phía Bắc.', answer: true },
-          { key: 'b', text: 'Cuộc chiến đấu bảo vệ biên giới Tây Nam của quân dân Việt Nam đồng thời giúp nhân dân Cam-pu-chia thoát khỏi họa diệt chủng của tập đoàn Pôn Pốt.', answer: true },
-          { key: 'c', text: 'Sau năm 1975, vấn đề chủ quyền biển, đảo của Việt Nam trên Biển Đông hoàn toàn không còn bất kỳ tranh chấp nào.', answer: false },
-          { key: 'd', text: 'Trong cuộc đấu tranh bảo vệ biên giới phía Bắc (1979 - 1989), Việt Nam chủ trương từ bỏ con đường đàm phán ngoại giao để giải quyết xung đột.', answer: false }
-        ]
+        id: 'DE1-28',
+        qNum: 'Câu 28',
+        question: 'Đối tượng Trigger trong hệ quản trị cơ sở dữ liệu SQL Server được kích hoạt thực thi theo cơ chế nào sau đây?',
+        options: {
+          A: 'Được kích hoạt tự động mỗi khi người dùng thực hiện câu lệnh truy vấn SELECT để xem dữ liệu hoặc khi đăng nhập vào hệ thống',
+          B: 'Được người lập trình gọi thực thi trực tiếp thông qua câu lệnh EXECUTE <tên_trigger> kèm theo danh sách các tham số đầu vào',
+          C: 'Được thực hiện hoàn toàn tự động khi có các sự kiện thay đổi dữ liệu (INSERT, UPDATE hoặc DELETE) tác động lên bảng mà nó gắn liền',
+          D: 'Được dịch vụ SQL Server Agent tự động chạy định kỳ vào lúc 0 giờ sáng mỗi ngày để dọn dẹp các tập tin nhật ký giao dịch'
+        },
+        answer: 'C'
       },
       {
-        id: 'P2-8',
-        part: 2,
-        lesson: 11,
-        lessonLabel: 'Bài 11: Thành tựu & bài học Đổi mới',
-        qNum: 'Câu 8 (Bài 11)',
-        question: 'Đọc đoạn tư liệu sau đây về thành tựu của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay:',
-        passageType: 'quote',
-        passage: '“Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay.”',
-        source: '(Văn kiện Đại hội đại biểu toàn quốc lần thứ XIII của Đảng Cộng sản Việt Nam, năm 2021)',
-        statements: [
-          { key: 'a', text: 'Thành tựu của công cuộc Đổi mới chứng minh việc xóa bỏ hoàn toàn kinh tế tư nhân là động lực chính giúp tăng trưởng GDP.', answer: false },
-          { key: 'b', text: 'Từ một nước thiếu lương thực triền miên trước năm 1986, Việt Nam đã vươn lên trở thành một trong những nước xuất khẩu gạo hàng đầu thế giới.', answer: true },
-          { key: 'c', text: 'Đến nay, Việt Nam đã thiết lập quan hệ ngoại giao với hầu hết các quốc gia trên thế giới và có quan hệ Đối tác chiến lược toàn diện với nhiều cường quốc.', answer: true },
-          { key: 'd', text: 'Công cuộc Đổi mới từ năm 1986 đến nay đã giúp Việt Nam hoàn thành toàn bộ mục tiêu trở thành nước công nghiệp phát triển theo hướng hiện đại.', answer: false }
-        ]
+        id: 'DE1-29',
+        qNum: 'Câu 29',
+        question: 'Thành phần nào trong kiến trúc SQL Server đóng vai trò là phần lõi, có chức năng lưu trữ dữ liệu dưới dạng bảng và hỗ trợ các kết nối?',
+        options: {
+          A: 'Dịch vụ tích hợp dữ liệu Integration Services',
+          B: 'Dịch vụ báo cáo dữ liệu Reporting Services',
+          C: 'Thành phần lõi lưu trữ Database Engine',
+          D: 'Dịch vụ phân tích dữ liệu Analysis Services'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-30',
+        qNum: 'Câu 30',
+        question: 'Để tạo mới một bảng dữ liệu trong cơ sở dữ liệu SQL Server bằng ngôn ngữ T-SQL, ta sử dụng câu lệnh nào sau đây?',
+        options: {
+          A: 'Sử dụng câu lệnh CREATE TABLE <tên_bảng>',
+          B: 'Sử dụng câu lệnh ALTER TABLE <tên_bảng>',
+          C: 'Sử dụng câu lệnh INSERT TABLE <tên_bảng>',
+          D: 'Sử dụng câu lệnh MAKE TABLE <tên_bảng>'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-31',
+        qNum: 'Câu 31',
+        question: 'Trong lập trình giao tác T-SQL, các câu lệnh bắt đầu giao tác, xác nhận hoàn tất giao tác, hủy bỏ giao tác và đánh dấu vị trí lưu giao tác lần lượt là gì?',
+        options: {
+          A: 'BEGIN TRAN, COMMIT TRAN, ROLLBACK TRAN và SAVE TRAN',
+          B: 'OPEN TRAN, CLOSE TRAN, DELETE TRAN và STORE TRAN',
+          C: 'CREATE TRAN, ALTER TRAN, DROP TRAN và BACKUP TRAN',
+          D: 'START TRAN, FINISH TRAN, CANCEL TRAN và KEEP TRAN'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-32',
+        qNum: 'Câu 32',
+        question: 'Sự khác biệt về cơ chế hoạt động và phạm vi áp dụng giữa hai loại Trigger là AFTER (hoặc FOR) và INSTEAD OF trong SQL Server là gì?',
+        options: {
+          A: 'INSTEAD OF thực hiện sau khi thao tác kích hoạt đã chạy xong; còn AFTER sẽ hủy bỏ thao tác kích hoạt và chỉ dùng riêng cho đối tượng View',
+          B: 'AFTER chỉ bắt được sự kiện thêm mới INSERT; còn INSTEAD OF chỉ bắt được hai sự kiện là cập nhật UPDATE và xóa dữ liệu DELETE',
+          C: 'Cả hai loại AFTER và INSTEAD OF đều không được phép sử dụng lệnh ROLLBACK TRANSACTION ở bên trong phần thân của Trigger',
+          D: 'AFTER thực hiện sau khi thao tác kích hoạt đã chạy và không định nghĩa được cho View; còn INSTEAD OF chạy thay thế cho thao tác kích hoạt và dùng được cho View'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-33',
+        qNum: 'Câu 33',
+        question: 'Phát biểu nào sau đây là ĐÚNG khi nói về biến toàn cục (bắt đầu bằng @@) trong hệ quản trị cơ sở dữ liệu SQL Server?',
+        options: {
+          A: 'Người sử dụng có thể dùng lệnh SET @@ROWCOUNT = 100 để thay đổi trực tiếp số lượng dòng thực tế đang lưu trong bảng dữ liệu',
+          B: 'Là các biến hệ thống do SQL Server cung cấp và tự động cập nhật giá trị, người dùng không thể gán giá trị trực tiếp cho chúng',
+          C: 'Biến toàn cục sẽ tự động bị xóa khỏi hệ thống vĩnh viễn ngay sau khi người dùng thực hiện xong một câu lệnh SELECT',
+          D: 'Là các biến do người lập trình tự khai báo bằng lệnh DECLARE @@ten_bien và chỉ có tác dụng bên trong một thủ tục duy nhất'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'DE1-34',
+        qNum: 'Câu 34',
+        question: 'Trong khai báo ràng buộc FOREIGN KEY, tùy chọn nào sẽ tự động xóa hoặc cập nhật các bản ghi liên quan ở bảng con nếu bản ghi được tham chiếu ở bảng cha bị xóa hoặc cập nhật?',
+        options: {
+          A: 'Tùy chọn ON DELETE SET NULL / ON UPDATE SET NULL',
+          B: 'Tùy chọn ON DELETE NO ACTION / ON UPDATE NO ACTION',
+          C: 'Tùy chọn ON DELETE CASCADE / ON UPDATE CASCADE',
+          D: 'Tùy chọn ON DELETE RESTRICT / ON UPDATE RESTRICT'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-35',
+        qNum: 'Câu 35',
+        question: 'Ngôn ngữ truy vấn dữ liệu mở rộng được sử dụng chính thức trong hệ quản trị Microsoft SQL Server có tên gọi là gì?',
+        options: {
+          A: 'Ngôn ngữ truy vấn mở rộng Jet-SQL chuẩn',
+          B: 'Ngôn ngữ truy vấn mở rộng Transact-SQL',
+          C: 'Ngôn ngữ truy vấn mở rộng SQL*Plus chuẩn',
+          D: 'Ngôn ngữ truy vấn mở rộng PL/SQL chuẩn'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'DE1-36',
+        qNum: 'Câu 36',
+        question: 'Nếu bảng Nganh đang có khóa chính được tham chiếu bởi khóa ngoại fk_manganh của bảng Sinhvien, muốn xóa bảng Nganh thì ta phải làm gì trước?',
+        options: {
+          A: 'Phải xóa ràng buộc khóa ngoại fk_manganh ở bảng Sinhvien trước',
+          B: 'Phải thêm một khóa chính mới vào bảng Nganh trước khi xóa bảng',
+          C: 'Phải dùng lệnh SELECT để đọc hết dữ liệu của bảng Nganh ra ngoài',
+          D: 'Phải đổi tên bảng Nganh sang một tên khác rồi mới thực hiện xóa'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-37',
+        qNum: 'Câu 37',
+        question: 'Để xóa hoàn toàn một cột có tên là dienthoai ra khỏi cấu trúc của bảng Sinhvien, ta thực hiện câu lệnh T-SQL nào sau đây?',
+        options: {
+          A: 'ALTER TABLE Sinhvien DELETE COLUMN dienthoai',
+          B: 'DROP COLUMN dienthoai FROM TABLE Sinhvien',
+          C: 'ALTER TABLE Sinhvien DROP COLUMN dienthoai',
+          D: 'DELETE COLUMN dienthoai FROM Sinhvien'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'DE1-38',
+        qNum: 'Câu 38',
+        question: 'Trong biểu thức kiểm tra tuổi của sinh viên khi tạo ràng buộc CHECK, tổ hợp hàm nào được dùng để lấy năm hiện tại của hệ thống trừ đi năm sinh?',
+        options: {
+          A: 'Biểu thức YEAR(GETDATE()) - YEAR(ngaysinh) >= 18',
+          B: 'Biểu thức DAY(TODAY()) - DAY(ngaysinh) >= 18',
+          C: 'Biểu thức MONTH(GETDATE()) - MONTH(ngaysinh) >= 18',
+          D: 'Biểu thức DATE(NOW()) - DATE(ngaysinh) >= 18'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-39',
+        qNum: 'Câu 39',
+        question: 'Trong một hệ thống cơ sở dữ liệu Microsoft SQL Server, số lượng người dùng tối đa có thể cùng khai thác dữ liệu tại một thời điểm là bao nhiêu?',
+        options: {
+          A: 'Tối đa là 50000 người dùng khai thác cùng lúc',
+          B: 'Tối đa là 30000 người dùng khai thác cùng lúc',
+          C: 'Tối đa là 20000 người dùng khai thác cùng lúc',
+          D: 'Tối đa là 10000 người dùng khai thác cùng lúc'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'DE1-40',
+        qNum: 'Câu 40',
+        question: 'Để tạm thời vô hiệu hóa một ràng buộc có tên fk_manganh trên bảng Sinhvien mà không xóa bỏ nó, ta sử dụng cú pháp nào?',
+        options: {
+          A: 'ALTER TABLE Sinhvien STOP CONSTRAINT fk_manganh',
+          B: 'ALTER TABLE Sinhvien UNCHECK CONSTRAINT fk_manganh',
+          C: 'ALTER TABLE Sinhvien DISABLE CONSTRAINT fk_manganh',
+          D: 'ALTER TABLE Sinhvien NOCHECK CONSTRAINT fk_manganh'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-41',
+        qNum: 'Câu 41',
+        question: 'Trong SQL Server, dịch vụ nào giúp phân tích dữ liệu hiệu quả bằng kỹ thuật khai thác dữ liệu (datamining) và hình khối nhiều chiều (multi-dimension cubes)?',
+        options: {
+          A: 'Dịch vụ quản lý báo cáo Reporting Services',
+          B: 'Dịch vụ điều phối hàng đợi Service Broker',
+          C: 'Dịch vụ lưu trữ dữ liệu Database Engine',
+          D: 'Dịch vụ phân tích dữ liệu Analysis Services'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-42',
+        qNum: 'Câu 42',
+        question: 'Tính chất nào trong 4 tính chất ACID của giao tác quy định rằng: "Một giao tác khi đang thực hiện sẽ không làm ảnh hưởng và không bị ảnh hưởng bởi các giao tác khác đang thực hiện đồng thời"?',
+        options: {
+          A: 'Tính Nhất quán (Consistency)',
+          B: 'Tính Cô lập (Isolation)',
+          C: 'Tính Bền vững (Durability)',
+          D: 'Tính Nguyên tố (Atomicity)'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'DE1-43',
+        qNum: 'Câu 43',
+        question: 'Cho đoạn lệnh: DECLARE @Number int; SET @Number = 1; WHILE @Number < 5 BEGIN SET @Number = @Number + 1 END; SELECT @Number. Kết quả in ra của @Number là bao nhiêu?',
+        options: {
+          A: 'Kết quả in ra màn hình là số 6',
+          B: 'Kết quả in ra màn hình là số 4',
+          C: 'Kết quả in ra màn hình là số 1',
+          D: 'Kết quả in ra màn hình là số 5'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-44',
+        qNum: 'Câu 44',
+        question: 'Trong mệnh đề WHERE của câu lệnh SELECT, để kiểm tra giá trị của cột cuoiky có đang bị bỏ trống (chưa có điểm) hay không, cách viết nào sau đây là ĐÚNG?',
+        options: {
+          A: 'WHERE cuoiky IS NULL',
+          B: 'WHERE cuoiky == NULL',
+          C: 'WHERE cuoiky = NULL',
+          D: 'WHERE cuoiky LIKE NULL'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-45',
+        qNum: 'Câu 45',
+        question: 'Cú pháp nào sau đây là HỢP LỆ khi đặt bí danh (alias) có chứa khoảng trắng và tiếng Việt cho các cột trong danh sách chọn của lệnh SELECT?',
+        options: {
+          A: "SELECT malop == 'Mã lớp', tenlop / 'Tên lớp', makhoa : 'Mã khoa' FROM Lop",
+          B: "SELECT malop RENAME 'Mã lớp', tenlop RENAME 'Tên lớp' FROM Lop",
+          C: "SELECT ALIAS(malop, 'Mã lớp'), ALIAS(tenlop, 'Tên lớp') FROM Lop",
+          D: "SELECT 'Mã lớp' = malop, tenlop 'Tên lớp', makhoa AS 'Mã khoa' FROM Lop"
+        },
+        answer: 'D'
+      },
+      {
+        id: 'DE1-46',
+        qNum: 'Câu 46',
+        question: 'Biến toàn cục hệ thống nào trong SQL Server trả về số lượng dòng bị tác động bởi câu lệnh SQL vừa thực hiện liền trước đó?',
+        options: {
+          A: 'Biến toàn cục hệ thống @@ROWCOUNT',
+          B: 'Biến toàn cục hệ thống @@ERROR',
+          C: 'Biến toàn cục hệ thống @@IDENTITY',
+          D: 'Biến toàn cục hệ thống @@TRANCOUNT'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-47',
+        qNum: 'Câu 47',
+        question: 'Trong cấu trúc tổng quát của câu lệnh truy vấn SELECT, thứ tự xuất hiện đúng của các mệnh đề (nếu có đầy đủ) phải tuân theo trình tự nào sau đây?',
+        options: {
+          A: 'SELECT / FROM / INTO / WHERE / HAVING / GROUP BY / ORDER BY',
+          B: 'SELECT / INTO / FROM / WHERE / GROUP BY / HAVING / ORDER BY',
+          C: 'FROM / WHERE / SELECT / INTO / GROUP BY / HAVING / ORDER BY',
+          D: 'SELECT / WHERE / FROM / GROUP BY / ORDER BY / HAVING / INTO'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'DE1-48',
+        qNum: 'Câu 48',
+        question: 'Khi muốn xóa bỏ một ràng buộc có tên ck_ngaysinh đã được thiết lập trên bảng Sinhvien, ta sử dụng câu lệnh nào sau đây?',
+        options: {
+          A: 'ALTER TABLE Sinhvien DROP CONSTRAINT ck_ngaysinh',
+          B: 'DROP CONSTRAINT ck_ngaysinh ON TABLE Sinhvien',
+          C: 'REMOVE CONSTRAINT ck_ngaysinh FROM Sinhvien',
+          D: 'ALTER TABLE Sinhvien DELETE CONSTRAINT ck_ngaysinh'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-49',
+        qNum: 'Câu 49',
+        question: 'Khi một Trigger được kích hoạt trong SQL Server, hệ thống tự động tạo ra và quản lý hai bảng logic đặc biệt nào trong bộ nhớ để lưu trữ dữ liệu bị tác động?',
+        options: {
+          A: 'Hai bảng logic có tên là INSERTED và DELETED',
+          B: 'Hai bảng logic có tên là BEFORE_DATA và AFTER_DATA',
+          C: 'Hai bảng logic có tên là OLD_TABLE và NEW_TABLE',
+          D: 'Hai bảng logic có tên là UPDATED và SELECTED'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'DE1-50',
+        qNum: 'Câu 50',
+        question: 'Câu lệnh DROP TABLE <tên_bảng> trong SQL Server sẽ thực hiện thao tác nào sau đây đối với bảng được chỉ định?',
+        options: {
+          A: 'Chỉ xóa các ràng buộc khóa ngoại và chỉ mục mà không làm mất dữ liệu của bảng',
+          B: 'Chỉ xóa toàn bộ các dòng dữ liệu bên trong bảng nhưng vẫn giữ lại cấu trúc bảng',
+          C: 'Xóa vĩnh viễn cấu trúc bảng cùng toàn bộ dữ liệu, chỉ mục, trigger và ràng buộc',
+          D: 'Đưa bảng dữ liệu vào thùng rác tạm thời để người dùng có thể phục hồi lại sau'
+        },
+        answer: 'C'
       }
     ];
 
-    const FILTERS = [
-      { id: 'all', name: 'Tất cả (40)' },
-      { id: 'part-1', name: 'Phần I: Nhiều lựa chọn (32)' },
-      { id: 'part-2', name: 'Phần II: Đúng - Sai (8)' },
-      { id: 'lesson-6', name: 'Bài 6 (6)' },
-      { id: 'lesson-7', name: 'Bài 7 (8)' },
-      { id: 'lesson-8', name: 'Bài 8 (8)' },
-      { id: 'lesson-9', name: 'Bài 9 (7)' },
-      { id: 'lesson-10', name: 'Bài 10 (4)' },
-      { id: 'lesson-11', name: 'Bài 11 (7)' }
-    ];
-
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN CÂU HỎI + PHƯƠNG ÁN (A/B/C/D)
+    // =========================================================================
     const LETTERS = ['A', 'B', 'C', 'D'];
 
-    // =========================================================================
-    // TRẠNG THÁI ỨNG DỤNG & LOGIC XÁO TRỘN
-    // =========================================================================
     const state = {
       mode: 'review', // 'review' | 'quiz'
-      selectedFilter: 'all',
       searchQuery: '',
-      // Part I: { [qId]: 'A'|'B'|'C'|'D' }
-      // Part II: { [qId]: { a: true|false, b: ..., c: ..., d: ... } }
-      userAnswers: {},
+      userAnswers: {}, // { [questionId]: originalOptionKey }
       darkMode: false,
       quizQuestionOrder: [],
       quizOptionOrders: {},
@@ -1725,9 +1467,7 @@
       state.quizQuestionOrder = shuffleArray(ids);
       const nextOptionOrders = {};
       QUESTIONS.forEach(q => {
-        if (q.part === 1) {
-          nextOptionOrders[q.id] = shuffleArray(LETTERS);
-        }
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
       });
       state.quizOptionOrders = nextOptionOrders;
     }
@@ -1751,27 +1491,10 @@
         if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
           return state.onlyWrongQuizIds.has(item.id);
         }
-
-        if (state.selectedFilter === 'part-1' && item.part !== 1) return false;
-        if (state.selectedFilter === 'part-2' && item.part !== 2) return false;
-        if (state.selectedFilter.startsWith('lesson-')) {
-          const lessonNum = Number(state.selectedFilter.split('-')[1]);
-          if (item.lesson !== lessonNum) return false;
-        }
-
         if (!q || state.mode === 'quiz') return true;
-
-        const inTitle = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
-        if (item.part === 1) {
-          const inOpts = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
-          return inTitle || inOpts;
-        } else {
-          const inPassage = (item.passage && item.passage.toLowerCase().includes(q)) ||
-            (item.passageItems && item.passageItems.some(p => p.toLowerCase().includes(q))) ||
-            (item.source && item.source.toLowerCase().includes(q));
-          const inStmts = item.statements.some(st => st.text.toLowerCase().includes(q));
-          return inTitle || inPassage || inStmts;
-        }
+        const inQuestion = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+        return inQuestion || inOptions;
       });
 
       if (state.mode === 'quiz') {
@@ -1781,39 +1504,6 @@
       }
 
       return matched;
-    }
-
-    function renderTopicTabs() {
-      const tabsEl = document.getElementById('topicTabs');
-      tabsEl.innerHTML = '';
-
-      FILTERS.forEach(f => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isActive = !state.onlyWrongQuizIds && state.selectedFilter === f.id;
-        btn.className = `topic-tab${isActive ? ' active' : ''}`;
-        btn.textContent = f.name;
-        btn.addEventListener('click', () => {
-          state.selectedFilter = f.id;
-          state.onlyWrongQuizIds = null;
-          if (state.mode === 'quiz') {
-            state.userAnswers = {};
-            randomizeQuiz();
-          }
-          renderAll();
-        });
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function isQuestionHasWrong(item) {
-      const ans = state.userAnswers[item.id];
-      if (!ans) return false;
-      if (item.part === 1) {
-        return ans !== item.answer;
-      } else {
-        return item.statements.some(st => typeof ans[st.key] === 'boolean' && ans[st.key] !== st.answer);
-      }
     }
 
     function renderQuizStats(filteredList) {
@@ -1830,55 +1520,34 @@
       statsBar.classList.remove('hidden');
       wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
 
-      let totalItems = 0;
-      let answeredItems = 0;
-      let correctItems = 0;
-      let wrongItems = 0;
-      let wrongQuestionsCount = 0;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
 
       filteredList.forEach(item => {
-        if (isQuestionHasWrong(item)) {
-          wrongQuestionsCount++;
-        }
-
-        if (item.part === 1) {
-          totalItems += 1;
-          const chosen = state.userAnswers[item.id];
-          if (chosen) {
-            answeredItems += 1;
-            if (chosen === item.answer) {
-              correctItems += 1;
-            } else {
-              wrongItems += 1;
-            }
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.answer) {
+            correct++;
+          } else {
+            wrong++;
           }
-        } else {
-          totalItems += item.statements.length;
-          const ansMap = state.userAnswers[item.id] || {};
-          item.statements.forEach(st => {
-            if (typeof ansMap[st.key] === 'boolean') {
-              answeredItems += 1;
-              if (ansMap[st.key] === st.answer) {
-                correctItems += 1;
-              } else {
-                wrongItems += 1;
-              }
-            }
-          });
         }
       });
 
-      const pct = totalItems > 0 ? Math.round((answeredItems / totalItems) * 100) : 0;
-      const accuracy = answeredItems > 0 ? Math.round((correctItems / answeredItems) * 100) : 0;
+      const total = filteredList.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
 
-      document.getElementById('statAnswered').textContent = `${answeredItems}/${totalItems}`;
-      document.getElementById('statCorrect').textContent = String(correctItems);
-      document.getElementById('statWrong').textContent = String(wrongItems);
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
       document.getElementById('statRate').textContent = `${accuracy}%`;
       document.getElementById('progressBar').style.width = `${pct}%`;
 
-      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrongQuestionsCount})`;
-      retryWrongBtn.disabled = wrongQuestionsCount === 0;
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrong})`;
+      retryWrongBtn.disabled = wrong === 0;
     }
 
     function renderQuestions() {
@@ -1910,25 +1579,15 @@
         const header = document.createElement('div');
         header.className = 'q-header';
 
-        const badgesWrap = document.createElement('div');
-        badgesWrap.className = 'q-badges';
-
-        const partBadge = document.createElement('span');
-        partBadge.className = 'q-badge part-badge';
-        partBadge.textContent = item.part === 1 ? 'Phần I • Nhiều lựa chọn' : 'Phần II • Đúng - Sai';
-
-        const lessonBadge = document.createElement('span');
-        lessonBadge.className = 'q-badge';
-        lessonBadge.textContent = item.lessonLabel;
-
-        badgesWrap.appendChild(partBadge);
-        badgesWrap.appendChild(lessonBadge);
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = 'SQL Server • Đề 1';
 
         const indexTag = document.createElement('span');
         indexTag.className = 'q-index';
         indexTag.textContent = `#${idx + 1}`;
 
-        header.appendChild(badgesWrap);
+        header.appendChild(badge);
         header.appendChild(indexTag);
 
         const title = document.createElement('h2');
@@ -1941,207 +1600,81 @@
         title.appendChild(qNumSpan);
         title.appendChild(document.createTextNode(` ${item.question}`));
 
-        card.appendChild(header);
-        card.appendChild(title);
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
 
-        if (item.part === 1) {
-          const optionsDiv = document.createElement('div');
-          optionsDiv.className = 'options-list';
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
 
-          const optionKeysInDisplayOrder =
-            state.mode === 'quiz'
-              ? (state.quizOptionOrders[item.id] || LETTERS)
-              : LETTERS;
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+        const correctAnswerText = item.options[item.answer];
 
-          const chosenOriginalKey = state.userAnswers[item.id] || null;
-          const correctAnswerText = item.options[item.answer];
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+          const isChosenOption = originalKey === chosenOriginalKey;
 
-          optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
-            const displayLetter = LETTERS[displayIdx];
-            const optionText = item.options[originalKey];
-            const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
-            const isChosenOption = originalKey === chosenOriginalKey;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
 
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'opt-btn';
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
 
-            const letterSpan = document.createElement('span');
-            letterSpan.className = 'opt-letter';
-            letterSpan.textContent = displayLetter;
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
 
-            const textSpan = document.createElement('span');
-            textSpan.className = 'opt-text';
-            textSpan.textContent = optionText;
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
 
-            const tagSpan = document.createElement('span');
-            tagSpan.className = 'opt-tag';
-
-            if (state.mode === 'review') {
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
               btn.disabled = true;
               if (isCorrectOption) {
                 btn.classList.add('correct');
                 tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
               } else {
                 btn.classList.add('dimmed');
               }
-            } else {
-              if (!chosenOriginalKey) {
-                btn.classList.add('interactive');
-                btn.addEventListener('click', () => {
-                  state.userAnswers[item.id] = originalKey;
-                  renderQuestions();
-                });
-              } else {
-                btn.disabled = true;
-                if (isCorrectOption) {
-                  btn.classList.add('correct');
-                  tagSpan.textContent = 'Đáp án đúng';
-                } else if (isChosenOption) {
-                  btn.classList.add('wrong');
-                  tagSpan.textContent = 'Bạn chọn sai';
-                } else {
-                  btn.classList.add('dimmed');
-                }
-              }
             }
-
-            btn.appendChild(letterSpan);
-            btn.appendChild(textSpan);
-            if (tagSpan.textContent) {
-              btn.appendChild(tagSpan);
-            }
-
-            optionsDiv.appendChild(btn);
-          });
-
-          card.appendChild(optionsDiv);
-        } else {
-          // PHẦN II: TƯ LIỆU + 4 Ý ĐÚNG - SAI (a, b, c, d)
-          const passageBox = document.createElement('div');
-          passageBox.className = 'passage-box';
-
-          if (item.passageType === 'quote') {
-            const p = document.createElement('p');
-            p.className = 'passage-quote';
-            p.textContent = item.passage;
-            passageBox.appendChild(p);
-          } else if (item.passageType === 'list') {
-            const ul = document.createElement('ul');
-            ul.className = 'passage-list';
-            item.passageItems.forEach(line => {
-              const li = document.createElement('li');
-              li.textContent = line;
-              ul.appendChild(li);
-            });
-            passageBox.appendChild(ul);
           }
 
-          if (item.source) {
-            const src = document.createElement('div');
-            src.className = 'passage-source';
-            src.textContent = item.source;
-            passageBox.appendChild(src);
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
           }
 
-          card.appendChild(passageBox);
+          optionsDiv.appendChild(btn);
+        });
 
-          const tfList = document.createElement('div');
-          tfList.className = 'tf-list';
-
-          const ansMap = state.userAnswers[item.id] || {};
-
-          item.statements.forEach(st => {
-            const row = document.createElement('div');
-            row.className = 'tf-row';
-
-            const stmtDiv = document.createElement('div');
-            stmtDiv.className = 'tf-statement';
-
-            const keySpan = document.createElement('span');
-            keySpan.className = 'tf-key';
-            keySpan.textContent = `${st.key})`;
-
-            const textSpan = document.createElement('span');
-            textSpan.textContent = st.text;
-
-            stmtDiv.appendChild(keySpan);
-            stmtDiv.appendChild(textSpan);
-
-            const controlsDiv = document.createElement('div');
-            controlsDiv.className = 'tf-controls';
-
-            const chosenVal = typeof ansMap[st.key] === 'boolean' ? ansMap[st.key] : null;
-
-            [
-              { label: 'Đúng', val: true },
-              { label: 'Sai', val: false }
-            ].forEach(choice => {
-              const pill = document.createElement('button');
-              pill.type = 'button';
-              pill.className = 'tf-pill';
-
-              if (state.mode === 'review') {
-                pill.disabled = true;
-                if (choice.val === st.answer) {
-                  pill.classList.add('pill-correct');
-                  pill.textContent = `✓ ${choice.label}`;
-                  row.classList.add('correct');
-                } else {
-                  pill.classList.add('pill-dimmed');
-                  pill.textContent = choice.label;
-                }
-              } else {
-                if (chosenVal === null) {
-                  pill.classList.add('interactive');
-                  pill.textContent = choice.label;
-                  pill.addEventListener('click', () => {
-                    if (!state.userAnswers[item.id]) {
-                      state.userAnswers[item.id] = {};
-                    }
-                    state.userAnswers[item.id][st.key] = choice.val;
-                    renderQuestions();
-                  });
-                } else {
-                  pill.disabled = true;
-                  const isRowCorrect = chosenVal === st.answer;
-                  if (isRowCorrect) {
-                    row.classList.add('correct');
-                  } else {
-                    row.classList.add('wrong');
-                  }
-
-                  if (choice.val === st.answer) {
-                    pill.classList.add('pill-correct');
-                    pill.textContent = `✓ ${choice.label}`;
-                  } else if (choice.val === chosenVal) {
-                    pill.classList.add('pill-wrong');
-                    pill.textContent = `✕ ${choice.label}`;
-                  } else {
-                    pill.classList.add('pill-dimmed');
-                    pill.textContent = choice.label;
-                  }
-                }
-              }
-
-              controlsDiv.appendChild(pill);
-            });
-
-            row.appendChild(stmtDiv);
-            row.appendChild(controlsDiv);
-            tfList.appendChild(row);
-          });
-
-          card.appendChild(tfList);
-        }
-
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
         container.appendChild(card);
       });
-    }
-
-    function renderAll() {
-      renderTopicTabs();
-      renderQuestions();
     }
 
     // =========================================================================
@@ -2152,7 +1685,7 @@
       state.onlyWrongQuizIds = null;
       document.getElementById('modeReviewBtn').classList.add('active');
       document.getElementById('modeQuizBtn').classList.remove('active');
-      renderAll();
+      renderQuestions();
     });
 
     document.getElementById('modeQuizBtn').addEventListener('click', () => {
@@ -2162,7 +1695,7 @@
       document.getElementById('modeQuizBtn').classList.add('active');
       document.getElementById('modeReviewBtn').classList.remove('active');
       randomizeQuiz();
-      renderAll();
+      renderQuestions();
     });
 
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -2190,14 +1723,14 @@
       state.onlyWrongQuizIds = null;
       state.userAnswers = {};
       randomizeQuiz();
-      renderAll();
+      renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('retryWrongBtn').addEventListener('click', () => {
       const currentList = getFilteredQuestions();
       const wrongIds = currentList
-        .filter(item => isQuestionHasWrong(item))
+        .filter(item => state.userAnswers[item.id] && state.userAnswers[item.id] !== item.answer)
         .map(item => item.id);
 
       if (wrongIds.length === 0) return;
@@ -2205,12 +1738,11 @@
       state.onlyWrongQuizIds = new Set(wrongIds);
       state.userAnswers = {};
       randomizeQuiz(wrongIds);
-      renderAll();
+      renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('resetFilterBtn').addEventListener('click', () => {
-      state.selectedFilter = 'all';
       state.onlyWrongQuizIds = null;
       state.searchQuery = '';
       searchInput.value = '';
@@ -2219,13 +1751,14 @@
         state.userAnswers = {};
         randomizeQuiz();
       }
-      renderAll();
+      renderQuestions();
     });
 
     // Khởi chạy ứng dụng
     randomizeQuiz();
     applyTheme();
-    renderAll();
+    renderQuestions();
   </script>
 </body>
 </html>
+```
